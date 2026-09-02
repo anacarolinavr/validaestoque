@@ -1,0 +1,13 @@
+schema: "classroom50/repo-config/v1"
+classroom: "pbr-ads-2026-2-p1-tiaw-t1-722101"
+assignment: "pbr-ads-2026-2-p1-tiaw-t1-7"
+secret: "or4griud"
+owner:
+  username: "eduarda345priscilla-pixel"
+  id: 265671853
+  accepted_at: "2026-09-02T22:52:52Z"
+source:
+  owner: "ICEI-PUC-Minas-PBR-ADS"
+  owner_id: 166877437
+  repo: "TIAW-Template"
+  branch: "main"
