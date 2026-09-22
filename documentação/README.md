@@ -2,13 +2,15 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [NOME DO PROJETO]
-* **Repositório GitHub:** [LINK PARA O REPOSITÓRIO NO GITHUB]
+* **Projeto:** ValidaEstoque - Sistema de Gestão de Validade e Controle de Estoque
+* **Repositório GitHub:** [https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel](https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel)
 * **Membros da equipe:**
-
-  * [Fulano](https://github.com/fulano) ⚠️ EXEMPLO ⚠️
-  * [Beltrano](https://github.com/beltrano) ⚠️ EXEMPLO ⚠️
-  * [Cicrano](https://github.com/cicrano) ⚠️ EXEMPLO ⚠️
+  * Ana Carolina Viana Ribeiro
+  * Henrique Marques Pyramo
+  * Lucas Leite Silva
+  * Michael de Oliveira Faria
+  * Priscilla Eduarda Gonçalves Costa
+  * Wallace Gabriel Moreira Da Silva
 
 A documentação do projeto é estruturada da seguinte forma:
 
@@ -17,347 +19,156 @@ A documentação do projeto é estruturada da seguinte forma:
 3. Product Discovery
 4. Product Design (**A entrega da fase de Concepção finaliza aqui**)
 5. Metodologia
-6. Solução
-7. Referências Bibliográficas
+6. Solução Implementada
+7. Referências
 
-✅ [Documentação de Design Thinking (MIRO)](files/processo-dt.pdf)
+---
 
 # Contexto
 
-Detalhes sobre o espaço de problema, os objetivos do projeto, sua justificativa e público-alvo.
+Detalhes sobre o espaço do problema, os objetivos do projeto, sua justificativa e público-alvo.
 
 ## Problema
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Nesse momento você deve apresentar o problema que a sua aplicação deve resolver. No entanto, não é a hora de comentar sobre a aplicação. Descreva também o contexto em que essa aplicação será usada, se houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de fato existir, pois ainda não é a hora de apresentar requisitos detalhados ou projetos.
->
-> **Orientações**:
->
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
+Em pequenos e médios estabelecimentos, a conferência de estoque ainda é realizada de forma manual ou por meio de planilhas que ficam facilmente desatualizadas. Esse processo gera perdas financeiras severas pelo descarte de produtos vencidos e pela ruptura de estoque (quando o produto acaba sem que o gestor perceba). Como consequência, comerciantes perdem margem de lucro ao realizarem liquidações de última hora, perdem vendas por falta de itens e sofrem o prejuízo direto de descartar alimentos próprios para consumo.
 
 ## Objetivos
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+**Objetivo Geral:**
+Desenvolver uma aplicação web intuitiva para solucionar o problema de controle de estoque e monitoramento de prazos de validade, focada em pequenos e médios comércios varejistas de alimentos.
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
->
-> **Orientações**:
->
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+**Objetivos Específicos:**
+* Automatizar a visualização de produtos próximos ao vencimento através de um painel de alertas visuais (estilo farol de cores: verde, amarelo e vermelho).
+* Viabilizar o registro rápido de baixas e saídas de produtos, calculando a projeção de valores financeiros perdidos e otimizando o planejamento de novas compras.
+* Alinhar a gestão de recursos aos Objetivos de Desenvolvimento Sustentável da ONU (ODS 12 - Meta 12.3 e ODS 2), promovendo a redução do desperdício de alimentos.
 
 ## Justificativa
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+De acordo com dados do SEBRAE e pesquisas da ABRAS (Associação Brasileira de Supermercados), a perda de produtos por vencimento representa entre 2% e 4% do faturamento bruto de pequenos mercados de bairro. Além disso, a ruptura de estoque causa a perda de até 7% das vendas potenciais, desgastando a relação de confiança com o cliente.
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
->
-> O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
->
-> **Orientações**:
->
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+A automação simples e visual do saldo e das datas de validade reduz em até 80% as perdas por descarte, viabilizando ações preventivas (como liquidações ou doações). O projeto se justifica pela forte demanda por uma solução acessível, barata e sem a burocracia de sistemas ERP complexos.
 
 ## Público-Alvo
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+O público-alvo são gestores, proprietários e colaboradores (auxiliares de estoque e atendentes) de pequenos e médios comércios alimentícios locais.
+* **Perfil:** Profissionais entre 20 e 55 anos, com escolaridade de nível médio a superior.
+* **Relação com tecnologia:** Nível de conhecimento digital básico a intermediário. Habituados ao uso de smartphones e navegação web simples, demandam interfaces diretas e fluxos operacionais rápidos (com poucos cliques).
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Descreva o mercado para o qual a solução está sendo desenvolvida, detalhando um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc. Adicione informações sobre o público-alvo por meio de uma descrição textual ou por meio do mapa de stakeholders, ou como o grupo achar mais conveniente.
->
-> **Orientações**:
->
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+---
 
 # Product Discovery
 
 ## Etapa de Entendimento
 
-**✳️✳️✳️ APRESENTE OS ARTEFATOS DA ETAPA  ✳️✳️✳️**
+### Matriz CSD
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Nessa etapa, vamos trabalhar com a metdologia de Design Thinking para compreender com maior profundidade o problema a ser tratado. Nesse processo, vamos elaborar:
->
-> * **Matriz CSD**: também conhecida por Matriz de Alinhamento, é uma ferramenta utilizada no Design Thinking para organizar informações e facilitar o processo de tomada de decisão e solução de problemas;
-> * **Mapa de stakeholders**: ferramenta que nos permite compreender o grupo de pessoas e entidades que devemos estudar e conversar para entender mais sobre o problema
-> * **Entrevistas qualitativas**: série de entrevistas qualitativas para validar suposições e solucionar as dúvidas com as principais pessoas envolvidas;
-> * **Highlights de pesquisa**: um compilado do levantamento realizado por meio das entrevistas.
+| Certezas | Suposições | Dúvidas |
+| :--- | :--- | :--- |
+| • Produtos possuem prazo de validade e datas diferentes.<br>• Produtos vencidos geram prejuízos e riscos sanitários.<br>• A falta de produtos causa perda de vendas.<br>• O estoque sofre movimentações constantes.<br>• O projeto alinha-se à ODS 12 da ONU. | • Muitos ainda usam cadernos/planilhas manuais.<br>• A rotina impede checagem diária item a item.<br>• Alertas visuais coloridos reduzem o descarte significativamente.<br>• Pequenos comerciantes preferem interfaces simples a ERPs complexos. | • Quantos produtos vencidos são perdidos por mês?<br>• Qual a antecedência ideal para alertas de vencimento?<br>• Quanto em vendas é perdido por falta de estoque?<br>• Quais informações são essenciais no cadastro do produto? |
+
+### Mapa de Stakeholders
+* **Pessoas Fundamentais:** Funcionário do estoque, Gerente/Administrador, Proprietário do estabelecimento, Responsável pelas compras.
+* **Pessoas Importantes:** Caixas e atendentes, Funcionários de outros setores, Fornecedores, Clientes.
+* **Pessoas Influenciadoras:** Órgãos de fiscalização sanitária (Vigilância Sanitária), Setor Financeiro, Procon.
+
+---
 
 ## Etapa de Definição
 
 ### Personas
 
-**✳️✳️✳️ APRESENTE OS DIAGRAMAS DE PERSONAS ✳️✳️✳️**
+1. **Luciano (28 anos) - Auxiliar de Estoque:** Focado na rotina operacional. Seu objetivo é identificar validades críticas e organizar o PVPS (Primeiro que Vence, Primeiro que Sai). Precisa de uma interface visual com alertas por cores (verde, amarelo, vermelho) acessível por celular.
+2. **Fernanda (35 anos) - Gerente Operacional:** Analítica e focada em resultados. Seu objetivo é criar promoções antecipadas para itens próximos do vencimento. Precisa de relatórios consolidados, indicadores claros e dados em tempo real para tomada de decisão ágil.
+3. **Roberto (52 anos) - Proprietário:** Cauteloso com custos, pé no chão. Seu objetivo é reduzir o prejuízo financeiro direto e garantir a lucratividade. Precisa de painéis resumidos e diretos exibindo o impacto em valores financeiros (R$), com uso simples e direto.
+4. **João (22 anos) - Atendente e Operador de Caixa:** Ágil e dinâmico. Seu objetivo é dar baixa em mercadorias e registrar intenções de vendas perdidas instantaneamente. Precisa de um sistema fluido e veloz com poucos cliques para evitar filas.
 
-![Exemplo de proposta de valor](images/exemplo-persona.png)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Relacione as personas identificadas no seu projeto e os respectivos mapas de empatia. Lembre-se que você deve ser enumerar e descrever precisamente e de forma personalizada todos os principais envolvidos com a solução almeja.
->
-> **Orientações**:
->
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Criar personas (Hotmart)](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
+---
 
 # Product Design
 
-Nesse momento, vamos transformar os insights e validações obtidos em soluções tangíveis e utilizáveis. Essa fase envolve a definição de uma proposta de valor, detalhando a prioridade de cada ideia e a consequente criação de wireframes, mockups e protótipos de alta fidelidade, que detalham a interface e a experiência do usuário.
-
 ## Histórias de Usuários
 
-Com base na análise das personas foram identificadas as seguintes histórias de usuários:
-
-| EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE`        | PARA ...`MOTIVO/VALOR`               |
-| --------------------- | ------------------------------------------ | -------------------------------------- |
-| Usuário do sistema   | Registrar minhas tarefas ⚠️ EXEMPLO ⚠️ | Não esquecer de fazê-las             |
-| Administrador         | Alterar permissões ⚠️ EXEMPLO ⚠️      | Permitir que possam administrar contas |
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão das necessidades de cada persona. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
->
-> **Orientações**:
->
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
+| EU COMO... | QUERO/PRECISO ... | PARA ... |
+| :--- | :--- | :--- |
+| **Gerente Operacional** | Cadastrar, listar, editar e excluir produtos no catálogo | Ter um cadastro padronizado de todos os itens comercializados. |
+| **Auxiliar de Estoque** | Cadastrar novos lotes informando quantidade e data de vencimento | Identificar os lotes que vencem primeiro e organizar a prateleira no modelo PVPS. |
+| **Gerente Operacional** | Gerenciar categorias de produtos com cores identificadoras | Organizar o estoque por setores e facilitar as filtragens na busca. |
+| **Atendente / Auxiliar** | Registrar saídas de estoque informando o motivo (venda, descarte, avaria) | Atualizar o saldo físico e manter o histórico de perdas gravado. |
+| **Proprietário / Gerente** | Gerenciar contatos de fornecedores | Ter acesso rápido para reposição quando um item atingir o estoque mínimo. |
+| **Gerente Operacional** | Cadastrar promoções e descontos para lotes próximos ao vencimento | Estimular a venda rápida, evitando o descarte total do produto. |
+| **Atendente / Caixa** | Registrar a intenção de compra não atendida (venda perdida por falta de item) | Permitir que o sistema projete o valor financeiro perdido por falta de estoque. |
+| **Equipe Operacional** | Visualizar um painel principal com alertas em formato de Farol (Vermelho, Amarelo, Verde) | Identificar em segundos os produtos que exigem ação imediata. |
 
 ## Proposta de Valor
 
-**✳️✳️✳️ APRESENTE O DIAGRAMA DA PROPOSTA DE VALOR PARA CADA PERSONA ✳️✳️✳️**
-
-##### Proposta de valor para Persona XPTO ⚠️ EXEMPLO ⚠️
-
-![Exemplo de proposta de valor](images/exemplo-proposta-valor.png)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> O mapa da proposta de valor é uma ferramenta que nos ajuda a definir qual tipo de produto ou serviço melhor atende às personas definidas anteriormente.
+* **Produtos e Serviços:** Sistema de controle de estoque, cadastro de produtos/validades, registro de entradas/saídas, monitoramento e alertas automáticos, área para registrar destinos de descartes.
+* **Aliviadores de Dores:** Evita repor estoque antes da hora; facilita identificação de produtos a vencer; reduz tempo gasto em buscas; evita surpresas durante conferências; reduz erros de contagem.
+* **Criadores de Ganhos:** Reduz desperdícios; evita vencimentos sem uso; melhora planejamento de compras; economiza dinheiro; fornece visão geral rápida para tomada de decisão.
 
 ## Projeto de Interface
 
-Artefatos relacionados com a interface e a interacão do usuário na proposta de solução.
-
 ### Wireframes
-
-Estes são os protótipos de telas do sistema.
-
-**✳️✳️✳️ COLOQUE AQUI OS PROTÓTIPOS DE TELAS COM TÍTULO E DESCRIÇÃO ✳️✳️✳️**
-
-##### TELA XPTO ⚠️ EXEMPLO ⚠️
-
-Descrição para a tela XPTO
-
-![Exemplo de wireframe](images/exemplo-wireframe.png)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Wireframes são protótipos das telas da aplicação usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante ao layout de elementos fundamentais na interface.
->
-> **Orientações**:
->
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
+> **🚨 [PREENCHER AQUI] 🚨
+* **Telas do Sistema:** Protótipos desenvolvidos no Figma para estruturação visual das telas de catálogo, alertas e controle de saldo.
+  
+  ![Wireframes](images/exemplo-wireframe.png)
 
 ### User Flow
+> **🚨 [PREENCHER AQUI] 🚨
+* **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
 
-**✳️✳️✳️ COLOQUE AQUI O DIAGRAMA DE FLUXO DE TELAS ✳️✳️✳️**
-
-![Exemplo de fluxo de telas](images/exemplo-userflow.png)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapear todo fluxo de telas do site ou app. Essa técnica funciona para alinhar os caminhos e as possíveis ações que o usuário pode fazer junto com os membros de sua equipe.
->
-> **Orientações**:
->
-> - [User Flow: O Quê É e Como Fazer?](https://medium.com/7bits/fluxo-de-usu%C3%A1rio-user-flow-o-que-%C3%A9-como-fazer-79d965872534)
-> - [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
-> - [Top 25 User Flow Tools &amp; Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
+  ![User Flow](images/exemplo-userflow.png)
 
 ### Protótipo Interativo
+* ✅ **[Acesse o Protótipo Interativo no MarvelApp](https://marvelapp.com/prototype/d4e43j5)**
 
-**✳️✳️✳️ COLOQUE AQUI UM IFRAME COM SEU PROTÓTIPO INTERATIVO ✳️✳️✳️**
-
-✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/4hd6091?emb=1&iosapp=false&frameless=false)  ⚠️ EXEMPLO ⚠️
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Um protótipo interativo apresenta o projeto de interfaces e permite ao usuário navegar pelas funcionalidades como se estivesse lidando com o software pronto. Utilize as mesmas ferramentas de construção de wireframes para montagem do seu protótipo interativo. Inclua o link para o protótipo interativo do projeto.
+---
 
 # Metodologia
 
-Detalhes sobre a organização do grupo e o ferramental empregado.
-
 ## Ferramentas
 
-Relação de ferramentas empregadas pelo grupo durante o projeto.
-
-| Ambiente                    | Plataforma | Link de acesso                                     |
-| --------------------------- | ---------- | -------------------------------------------------- |
-| Processo de Design Thinking | Miro       | https://miro.com/XXXXXXX ⚠️ EXEMPLO ⚠️        |
-| Repositório de código     | GitHub     | https://github.com/XXXXXXX ⚠️ EXEMPLO ⚠️      |
-| Hospedagem do site          | Render     | https://site.render.com/XXXXXXX ⚠️ EXEMPLO ⚠️ |
-| Protótipo Interativo       | MarvelApp  | https://marvelapp.com/XXXXXXX ⚠️ EXEMPLO ⚠️   |
-|                             |            |                                                    |
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Liste as ferramentas empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível. Inclua itens como: (1) Editor de código, (2) )ferramentas de comunicação, (3) )ferramentas de diagramação, (4) )plataformas de hospedagem, entre outras.
+| Ambiente | Plataforma | Justificativa / Uso |
+| :--- | :--- | :--- |
+| **Editor de Código** | VS Code | Utilizado por ser leve, flexível e padrão recomendado na disciplina. |
+| **Comunicação** | WhatsApp | Utilizado para comunicação rápida e diária entre os membros do grupo. |
+| **Diagramação e Design** | Figma / Miro / MarvelApp | Miro para Matriz CSD/Stakeholders, Figma para Wireframes e MarvelApp para o protótipo interativo. |
+| **Repositório de Código** | GitHub | Plataforma utilizada para versionamento e entrega dos artefatos do projeto. |
 
 ## Gerenciamento do Projeto
 
-Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban).
+A equipe organizou-se utilizando a metodologia ágil **Scrum**, estruturada da seguinte forma:
 
-![Exemplo de Kanban](images/exemplo-kanban.png)
+* **Scrum Master:** Wallace Gabriel Moreira Da Silva
+* **Product Owner:** Priscilla Eduarda Gonçalves Costa
+* **Equipe de Desenvolvimento (Dev Team):** Ana Carolina, Henrique Marques, Lucas Leite, Michael de Oliveira, Priscilla Eduarda, Wallace Gabriel.
+* **Design/UI:** Henrique Marques, Priscilla Eduarda, Wallace Gabriel.
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Nesta parte do documento, você deve apresentar  o processo de trabalho baseado nas metodologias ágeis, a divisão de papéis e tarefas, as ferramentas empregadas e como foi realizada a gestão de configuração do projeto via GitHub.
->
-> Coloque detalhes sobre o processo de Design Thinking e a implementação do Framework Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
->
-> **Orientações**:
->
-> - [Sobre Projects - GitHub Docs](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
-> - [Gestão de projetos com GitHub | balta.io](https://balta.io/blog/gestao-de-projetos-com-github)
-> - [(460) GitHub Projects - YouTube](https://www.youtube.com/playlist?list=PLiO7XHcmTsldZR93nkTFmmWbCEVF_8F5H)
-> - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
+**Quadro Kanban:**
+> **🚨 [PREENCHER AQUI] 🚨
+Conferir com o professor se realmente não podemos usar o Azure DevOps, ou se podemos usar o Trello que a Priscilla fez
+
+---
 
 # Solução Implementada
 
-Esta seção apresenta todos os detalhes da solução criada no projeto.
+*(Esta seção será preenchida na etapa final do projeto)*
 
 ## Vídeo do Projeto
-
-O vídeo a seguir traz uma apresentação do problema que a equipe está tratando e a proposta de solução. ⚠️ EXEMPLO ⚠️
-
-[![Vídeo do projeto](images/video.png)](https://www.youtube.com/embed/70gGoFyGeqQ)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> O video de apresentação é voltado para que o público externo possa conhecer a solução. O formato é livre, sendo importante que seja apresentado o problema e a solução numa linguagem descomplicada e direta.
->
-> Inclua um link para o vídeo do projeto.
+*(A ser incluído na entrega final)*
 
 ## Funcionalidades
-
-Esta seção apresenta as funcionalidades da solução.Info
-
-##### Funcionalidade 1 - Cadastro de Contatos ⚠️ EXEMPLO ⚠️
-
-Permite a inclusão, leitura, alteração e exclusão de contatos para o sistema
-
-* **Estrutura de dados:** [Contatos](#ti_ed_contatos)
-* **Instruções de acesso:**
-  * Abra o site e efetue o login
-  * Acesse o menu principal e escolha a opção Cadastros
-  * Em seguida, escolha a opção Contatos
-* **Tela da funcionalidade**:
-
-![Tela de Funcionalidade](images/exemplo-funcionalidade.png)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente cada uma das funcionalidades que a aplicação fornece tanto para os usuários quanto aos administradores da solução.
->
-> Inclua, para cada funcionalidade, itens como: (1) titulos e descrição da funcionalidade; (2) Estrutura de dados associada; (3) o detalhe sobre as instruções de acesso e uso.
+*(A ser incluído na entrega final)*
 
 ## Estruturas de Dados
-
-Descrição das estruturas de dados utilizadas na solução com exemplos no formato JSON.Info
-
-##### Estrutura de Dados - Contatos   ⚠️ EXEMPLO ⚠️
-
-Contatos da aplicação
-
-```json
-  {
-    "id": 1,
-    "nome": "Leanne Graham",
-    "cidade": "Belo Horizonte",
-    "categoria": "amigos",
-    "email": "Sincere@april.biz",
-    "telefone": "1-770-736-8031",
-    "website": "hildegard.org"
-  }
-  
-```
-
-##### Estrutura de Dados - Usuários  ⚠️ EXEMPLO ⚠️
-
-Registro dos usuários do sistema utilizados para login e para o perfil do sistema
-
-```json
-  {
-    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
-    email: "admin@abc.com",
-    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
-    login: "admin",
-    nome: "Administrador do Sistema",
-    senha: "123"
-  }
-```
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente as estruturas de dados utilizadas na solução tanto para dados utilizados na essência da aplicação quanto outras estruturas que foram criadas para algum tipo de configuração
->
-> Nomeie a estrutura, coloque uma descrição sucinta e apresente um exemplo em formato JSON.
->
-> **Orientações:**
->
-> * [JSON Introduction](https://www.w3schools.com/js/js_json_intro.asp)
-> * [Trabalhando com JSON - Aprendendo desenvolvimento web | MDN](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/Objects/JSON)
+*(A ser incluído na entrega final)*
 
 ## Módulos e APIs
+*(A ser incluído na entrega final)*
 
-Esta seção apresenta os módulos e APIs utilizados na solução
-
-**Images**:
-
-* Unsplash - [https://unsplash.com/](https://unsplash.com/) ⚠️ EXEMPLO ⚠️
-
-**Fonts:**
-
-* Icons Font Face - [https://fontawesome.com/](https://fontawesome.com/) ⚠️ EXEMPLO ⚠️
-
-**Scripts:**
-
-* jQuery - [http://www.jquery.com/](http://www.jquery.com/) ⚠️ EXEMPLO ⚠️
-* Bootstrap 4 - [http://getbootstrap.com/](http://getbootstrap.com/) ⚠️ EXEMPLO ⚠️
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente os módulos e APIs utilizados no desenvolvimento da solução. Inclua itens como: (1) Frameworks, bibliotecas, módulos, etc. utilizados no desenvolvimento da solução; (2) APIs utilizadas para acesso a dados, serviços, etc.
+---
 
 # Referências
 
-As referências utilizadas no trabalho foram:
-
-* SOBRENOME, Nome do autor. Título da obra. 8. ed. Cidade: Editora, 2000. 287 p ⚠️ EXEMPLO ⚠️
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Inclua todas as referências (livros, artigos, sites, etc) utilizados no desenvolvimento do trabalho.
->
-> **Orientações**:
->
-> - [Formato ABNT](https://www.normastecnicas.com/abnt/trabalhos-academicos/referencias/)
-> - [Referências Bibliográficas da ABNT](https://comunidade.rockcontent.com/referencia-bibliografica-abnt/)
+* ABRAS - Associação Brasileira de Supermercados. **Pesquisa de Eficiência Operacional e Perdas no Varejo**.
+* SEBRAE. **Gestão de Estoque e Controle de Validade para Pequenos Negócios**.
