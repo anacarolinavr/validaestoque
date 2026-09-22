@@ -20,13 +20,13 @@ A documentação do projeto é estruturada da seguinte forma:
 4. Product Design (**A entrega da fase de Concepção finaliza aqui**)
 5. Metodologia
 6. Solução Implementada
-7. Referências
+7. Referências Bibliográficas
 
 ---
 
 # Contexto
 
-Detalhes sobre o espaço do problema, os objetivos do projeto, sua justificativa e público-alvo.
+Detalhes sobre o espaço de problema, os objetivos do projeto, sua justificativa e público-alvo.
 
 ## Problema
 
@@ -77,10 +77,63 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 
 ### Personas
 
-1. **Luciano (28 anos) - Auxiliar de Estoque:** Focado na rotina operacional. Seu objetivo é identificar validades críticas e organizar o PVPS (Primeiro que Vence, Primeiro que Sai). Precisa de uma interface visual com alertas por cores (verde, amarelo, vermelho) acessível por celular.
-2. **Fernanda (35 anos) - Gerente Operacional:** Analítica e focada em resultados. Seu objetivo é criar promoções antecipadas para itens próximos do vencimento. Precisa de relatórios consolidados, indicadores claros e dados em tempo real para tomada de decisão ágil.
-3. **Roberto (52 anos) - Proprietário:** Cauteloso com custos, pé no chão. Seu objetivo é reduzir o prejuízo financeiro direto e garantir a lucratividade. Precisa de painéis resumidos e diretos exibindo o impacto em valores financeiros (R$), com uso simples e direto.
-4. **João (22 anos) - Atendente e Operador de Caixa:** Ágil e dinâmico. Seu objetivo é dar baixa em mercadorias e registrar intenções de vendas perdidas instantaneamente. Precisa de um sistema fluido e veloz com poucos cliques para evitar filas.
+#### Persona 1: Luciano (28 anos)
+* **Trabalho:** Auxiliar de Estoque no comércio varejista alimentício
+* **Hobby:** Jogar futebol no final de semana, ouvir música no celular e assistir a jogos do seu time
+* **Objetos e Lugares:**
+  * **Objetos físicos:** Rótulos de embalagens, prancheta com papel, caixas de papelão, estilete, pallets e prateleiras do estoque
+  * **Objetos digitais:** Smartphone pessoal e um computador simples ou tablet do depósito
+  * **Quando, onde e como:** Utiliza no depósito e no salão de vendas da loja, durante o expediente, para conferir lotes, organizar o estoque e verificar prazos de validade
+* **Personalidade:** Prático, focado na rotina operacional, observador, gosta de manter as coisas em ordem e busca eficiência nas tarefas do dia a dia
+* **Objetivos Chave:** Identificar validades críticas de forma rápida, organizar a reposição dos itens no modelo PVPS ("Primeiro que Vence, Primeiro que Sai") e evitar broncas por mercadorias vencidas esquecidas nas prateleiras. Precisa do serviço para não ter que conferir centenas de rótulos manualmente todos os dias
+* **Sonhos:** Ser promovido no trabalho, obter estabilidade financeira e ser reconhecido pela sua eficiência e organização
+* **Como devemos tratá-lo:** Oferecer uma interface extremamente visual, simples e intuitiva, com uso claro de cores (verde, amarelo e vermelho) que facilitem a identificação rápida dos problemas. O sistema deve valorizar o tempo dele com fluxos com o mínimo de cliques possível
+* **Nunca devemos:** Apresentar telas poluídas, burocráticas, com excesso de texto ou navegação complexa; exigir preenchimentos longos e manuais que atrasem seu trabalho físico no depósito
+
+---
+
+#### Persona 2: Fernanda (35 anos)
+* **Trabalho:** Gerente Operacional em minimercado/mercearia
+* **Hobby:** Fazer caminhadas ao ar livre, ler livros de gestão/negócios e cozinhar para a família aos finais de semana
+* **Objetos e Lugares:**
+  * **Objetos físicos:** Calculadora, relatórios impressos, agenda de fornecedores e prateleiras da loja
+  * **Objetos digitais:** Notebook de trabalho, smartphone e planilhas eletrônicas
+  * **Quando, onde e como:** Utiliza no escritório da loja ou no balcão de atendimento, ao longo do dia, para planejar compras, monitorar perdas e elaborar estratégias de vendas
+* **Personalidade:** Analítica, organizada, focada em metas e resultados, proativa e orientada à resolução de problemas
+* **Objetivos Chave:** Visualizar relatórios de perdas em tempo real, criar promoções antecipadas para produtos próximos do vencimento e automatizar o controle de estoque mínimo. Precisa do serviço para ter previsibilidade operacional e tomar decisões ágeis antes que as mercadorias vençam
+* **Sonhos:** Otimizar ao máximo os processos da loja, zerar o desperdício de alimentos, aumentar a margem de lucro e evoluir na carreira de gestão
+* **Como devemos tratá-la:** Entregar um sistema que forneça dashboards consolidados, indicadores claros e dados estratégicos prontos para a tomada de decisão. Tratá-la com foco em eficiência, autonomia e controle operacional
+* **Nunca devemos:** Ocultar dados sobre perdas, entregar informações desatualizadas ou depender de processos manuais passados por papel que causem surpresas com lotes já vencidos
+
+---
+
+#### Persona 3: Roberto (52 anos)
+* **Trabalho:** Proprietário de uma mercearia/minimercado familiar de bairro
+* **Hobby:** Fazer churrasco para a família aos domingos, cuidar do jardim e conversar com vizinhos no bairro
+* **Objetos e Lugares:**
+  * **Objetos físicos:** Caderno de anotações, notas fiscais de fornecedores, caixas de mercadoria e o balcão da mercearia
+  * **Objetos digitais:** Smartphone pessoal e computador/sistema do caixa
+  * **Quando, onde e como:** Utiliza durante todo o dia na mercearia, alternando entre a atenção aos clientes no caixa, o recebimento de fornecedores e a checagem rápida do negócio no celular
+* **Personalidade:** Dedicado, acolhedor, cauteloso com custos, pé no chão e muito focado em manter o negócio sustentável para a família
+* **Objetivos Chave:** Reduzir o prejuízo financeiro causado pelo descarte de produtos e ter visibilidade direta do dinheiro acumulado em risco de vencimento. Precisa do serviço porque não tem tempo de vistoriar a loja inteira e necessita de uma solução simples, barata e sem burocracia
+* **Sonhos:** Garantir a lucratividade e a sobrevivência da sua mercearia, oferecer sempre produtos frescos e deixar um patrimônio seguro para os filhos
+* **Como devemos tratá-lo:** Apresentar painéis resumidos e diretos com o impacto em valores financeiros (R$), que possam ser acessados facilmente pelo celular ou pelo computador do caixa. Tratá-lo com objetividade e linguagem acessível, sem termos técnicos exagerados
+* **Nunca devemos:** Oferecer sistemas caros, complexos, burocráticos ou difíceis de operar, que o façam sentir que está perdendo tempo ou que o façam ver o lucro do mês sendo jogado no lixo por mercadorias vencidas
+
+---
+
+#### Persona 4: João (22 anos)
+* **Trabalho:** Atendente e Operador de Caixa
+* **Hobby:** Jogar videogame online, navegar em redes sociais e sair com amigos no fim de semana
+* **Objetos e Lugares:**
+  * **Objetos físicos:** Leitor de código de barras, máquina de cartão, comprovantes impressos e caixa registradora
+  * **Objetos digitais:** Monitor/terminal do PDV (Ponto de Venda) e smartphone nos intervalos
+  * **Quando, onde e como:** Utiliza no balcão de atendimento e caixa da loja durante o turno de trabalho, para registrar vendas, movimentações de saída e consultas rápidas
+* **Personalidade:** Ágil, dinâmico, comunicativo, prático e focado em resolver pendências rapidamente
+* **Objetivos Chave:** Dar baixa em produtos no estoque de forma instantânea e registrar intenções de vendas perdidas quando faltar produto. Precisa do serviço para atender os clientes com agilidade e encerrar o turno sem filas ou erros de divergência de saldo no sistema
+* **Sonhos:** Concluir seus estudos, crescer profissionalmente e manter um bom ritmo de trabalho sem estresse operacional
+* **Como devemos tratá-lo:** Disponibilizar uma interface leve, com busca rápida por nome ou código e poucos cliques para concluir ações. O sistema deve passar a sensação de fluidez e velocidade
+* **Nunca devemos:** Fornecer telas lentas, poluídas, com excesso de etapas de validação ou navegação confusa que gere filas no caixa e aumente a chance de dar baixa no produto errado
 
 ---
 
@@ -108,13 +161,13 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ## Projeto de Interface
 
 ### Wireframes
-> **🚨 [PREENCHER AQUI] 🚨
+> **🚨 [PREENCHER AQUI] 🚨**
 * **Telas do Sistema:** Protótipos desenvolvidos no Figma para estruturação visual das telas de catálogo, alertas e controle de saldo.
-  
+
   ![Wireframes](images/exemplo-wireframe.png)
 
 ### User Flow
-> **🚨 [PREENCHER AQUI] 🚨
+> **🚨 [PREENCHER AQUI] 🚨**
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
 
   ![User Flow](images/exemplo-userflow.png)
@@ -145,26 +198,118 @@ A equipe organizou-se utilizando a metodologia ágil **Scrum**, estruturada da s
 * **Design/UI:** Henrique Marques, Priscilla Eduarda, Wallace Gabriel.
 
 **Quadro Kanban:**
-> **🚨 [PREENCHER AQUI] 🚨
+> **🚨 [PREENCHER AQUI] 🚨**
 Conferir com o professor se realmente não podemos usar o Azure DevOps, ou se podemos usar o Trello que a Priscilla fez
 
 ---
 
+> **🚨 [PREENCHER A PARTIR DAQUI] 🚨
 # Solução Implementada
 
-*(Esta seção será preenchida na etapa final do projeto)*
+Esta seção apresenta todos os detalhes da solução criada no projeto.
 
 ## Vídeo do Projeto
-*(A ser incluído na entrega final)*
+
+O vídeo a seguir traz uma apresentação do problema que a equipe está tratando e a proposta de solução. ⚠️ EXEMPLO ⚠️
+
+[![Vídeo do projeto](images/video.png)](https://www.youtube.com/embed/70gGoFyGeqQ)
+
+> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
+>
+> O video de apresentação é voltado para que o público externo possa conhecer a solução. O formato é livre, sendo importante que seja apresentado o problema e a solução numa linguagem descomplicada e direta.
+>
+> Inclua um link para o vídeo do projeto.
 
 ## Funcionalidades
-*(A ser incluído na entrega final)*
+
+Esta seção apresenta as funcionalidades da solução.Info
+
+##### Funcionalidade 1 - Cadastro de Contatos ⚠️ EXEMPLO ⚠️
+
+Permite a inclusão, leitura, alteração e exclusão de contatos para o sistema
+
+* **Estrutura de dados:** [Contatos](#ti_ed_contatos)
+* **Instruções de acesso:**
+  * Abra o site e efetue o login
+  * Acesse o menu principal e escolha a opção Cadastros
+  * Em seguida, escolha a opção Contatos
+* **Tela da funcionalidade**:
+
+![Tela de Funcionalidade](images/exemplo-funcionalidade.png)
+
+> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
+>
+> Apresente cada uma das funcionalidades que a aplicação fornece tanto para os usuários quanto aos administradores da solução.
+>
+> Inclua, para cada funcionalidade, itens como: (1) titulos e descrição da funcionalidade; (2) Estrutura de dados associada; (3) o detalhe sobre as instruções de acesso e uso.
 
 ## Estruturas de Dados
-*(A ser incluído na entrega final)*
+
+Descrição das estruturas de dados utilizadas na solução com exemplos no formato JSON.Info
+
+##### Estrutura de Dados - Contatos   ⚠️ EXEMPLO ⚠️
+
+Contatos da aplicação
+
+```json
+  {
+    "id": 1,
+    "nome": "Leanne Graham",
+    "cidade": "Belo Horizonte",
+    "categoria": "amigos",
+    "email": "Sincere@april.biz",
+    "telefone": "1-770-736-8031",
+    "website": "hildegard.org"
+  }
+  
+```
+
+##### Estrutura de Dados - Usuários  ⚠️ EXEMPLO ⚠️
+
+Registro dos usuários do sistema utilizados para login e para o perfil do sistema
+
+```json
+  {
+    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
+    email: "admin@abc.com",
+    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
+    login: "admin",
+    nome: "Administrador do Sistema",
+    senha: "123"
+  }
+```
+
+> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
+>
+> Apresente as estruturas de dados utilizadas na solução tanto para dados utilizados na essência da aplicação quanto outras estruturas que foram criadas para algum tipo de configuração
+>
+> Nomeie a estrutura, coloque uma descrição sucinta e apresente um exemplo em formato JSON.
+>
+> **Orientações:**
+>
+> * [JSON Introduction](https://www.w3schools.com/js/js_json_intro.asp)
+> * [Trabalhando com JSON - Aprendendo desenvolvimento web | MDN](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/Objects/JSON)
 
 ## Módulos e APIs
-*(A ser incluído na entrega final)*
+
+Esta seção apresenta os módulos e APIs utilizados na solução
+
+**Images**:
+
+* Unsplash - [https://unsplash.com/](https://unsplash.com/) ⚠️ EXEMPLO ⚠️
+
+**Fonts:**
+
+* Icons Font Face - [https://fontawesome.com/](https://fontawesome.com/) ⚠️ EXEMPLO ⚠️
+
+**Scripts:**
+
+* jQuery - [http://www.jquery.com/](http://www.jquery.com/) ⚠️ EXEMPLO ⚠️
+* Bootstrap 4 - [http://getbootstrap.com/](http://getbootstrap.com/) ⚠️ EXEMPLO ⚠️
+
+> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
+>
+> Apresente os módulos e APIs utilizados no desenvolvimento da solução. Inclua itens como: (1) Frameworks, bibliotecas, módulos, etc. utilizados no desenvolvimento da solução; (2) APIs utilizadas para acesso a dados, serviços, etc.
 
 ---
 
