@@ -170,7 +170,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
 
-  ![User Flow](images/userflow.png)
+  ![User Flow](imagem/userflow.png)
 
 ### Protótipo Interativo
 * ✅ **[Acesse o Protótipo Interativo no MarvelApp](https://marvelapp.com/prototype/d4e43j5)**
