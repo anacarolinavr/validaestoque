@@ -161,7 +161,6 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ## Projeto de Interface
 
 ### Wireframes
-> **🚨 [PREENCHER AQUI] 🚨**
 * **Telas do Sistema:** Protótipos desenvolvidos no Figma para estruturação visual das telas de catálogo, alertas e controle de saldo.
 
   ![Wireframes](imagem/login.jpeg)
