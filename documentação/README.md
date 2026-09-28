@@ -164,6 +164,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 * **Telas do Sistema:** Protótipos desenvolvidos no Figma para estruturação visual das telas de catálogo, alertas e controle de saldo.
 
   ![Wireframes](imagem/login.jpeg)
+  ![Wireframes](imagem/promoções2.jpeg)
   ![Wireframes](imagem/produtos.jpeg)
   ![Wireframes](imagem/produtos2.jpeg)
   ![Wireframes](imagem/produtos3.jpeg)
@@ -180,7 +181,6 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
   ![Wireframes](imagem/promoções2.jpeg)
   ![Wireframes](imagem/promoções3.jpeg)
   ![Wireframes](imagem/relatorio.jpeg)
-  ![Wireframes](imagem/relatorio2.jpeg)
   ![Wireframes](imagem/relatorio3.jpeg)
 ### User Flow
 
