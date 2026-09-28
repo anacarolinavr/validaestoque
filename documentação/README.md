@@ -164,8 +164,25 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 > **🚨 [PREENCHER AQUI] 🚨**
 * **Telas do Sistema:** Protótipos desenvolvidos no Figma para estruturação visual das telas de catálogo, alertas e controle de saldo.
 
-  ![Wireframes](images/exemplo-wireframe.png)
-
+  ![Wireframes](images/login.jpeg)
+  ![Wireframes](images/produtos.jpeg)
+  ![Wireframes](images/produtos2.jpeg)
+  ![Wireframes](images/produtos3.jpeg)
+  ![Wireframes](images/lotes.jpeg)
+  ![Wireframes](images/lotes2.jpeg)
+  ![Wireframes](images/lotes3.jpeg)
+  ![Wireframes](images/categoria.jpeg)
+  ![Wireframes](images/categoria2.jpeg)
+  ![Wireframes](images/categoria3.jpeg)
+  ![Wireframes](images/fornecedores.jpeg)
+  ![Wireframes](images/fornecedores2.jpeg)
+  ![Wireframes](images/fornecedores3.jpeg)
+  ![Wireframes](images/promoções.jpeg)
+  ![Wireframes](images/promoções2.jpeg)
+  ![Wireframes](images/promoções3.jpeg)
+  ![Wireframes](images/relatorio.jpeg)
+  ![Wireframes](images/relatorio2.jpeg)
+  ![Wireframes](images/relatorio3.jpeg)
 ### User Flow
 
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
