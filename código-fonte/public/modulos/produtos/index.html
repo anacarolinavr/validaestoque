@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - ValidaEstoque</title>
+    <link rel="stylesheet" href="produtos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ValidaEstoque</h1>
+    </header>
+
+    <div class="pagina">
+
+        <aside>
+            <h2>Menu</h2>
+
+            <nav>
+                <a href="#">Produtos</a>
+                <a href="#">Lotes</a>
+                <a href="#">Categoria</a>
+                <a href="#">Fornecedores</a>
+                <a href="#">Promoções</a>
+                <a href="#">Relatórios</a>
+            </nav>
+        </aside>
+
+        <main>
+            <h2>Produtos</h2>
+
+            <div class="botoes">
+                <button id="btnAtualizar">Atualizar</button>
+                <button id="btnCadastrar">+ Cadastrar Produtos</button>
+            </div>
+            <div class="pesquisa">
+          <input type="text" id="campoPesquisa" placeholder="Pesquisar produto...">
+            </div>
+
+            <div id="mensagem">
+                Nenhum produto encontrado
+            </div>
+
+            <table id="tabelaProdutos">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Código</th>
+                        <th>Categoria</th>
+                        <th>Estoque</th>
+                        <th>Preço</th>
+                        <th>Fornecedor</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaProdutos">
+                </tbody>
+            </table>
+
+        </main>
+
+    </div>
+
+<script src="produtos.js"></script>
+
+</body>
+
+</html>
