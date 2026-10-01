@@ -4,47 +4,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Produtos - ValidaEstoque</title>
+
     <link rel="stylesheet" href="produtos.css">
 </head>
 
 <body>
 
-    <header>
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
         <h1>ValidaEstoque</h1>
     </header>
 
-    <div class="pagina">
+    <div class="container">
 
-        <aside>
+        <!-- Menu lateral -->
+        <aside class="menu-lateral">
+
             <h2>Menu</h2>
 
             <nav>
-                <a href="#">Produtos</a>
+                <a href="#" class="ativo">Produtos</a>
                 <a href="#">Lotes</a>
-                <a href="#">Categoria</a>
+                <a href="#">Categorias</a>
                 <a href="#">Fornecedores</a>
                 <a href="#">Promoções</a>
                 <a href="#">Relatórios</a>
             </nav>
+
         </aside>
 
-        <main>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo">
+
             <h2>Produtos</h2>
 
-            <div class="botoes">
-                <button id="btnAtualizar">Atualizar</button>
-                <button id="btnCadastrar">+ Cadastrar Produtos</button>
-            </div>
-            <div class="pesquisa">
-          <input type="text" id="campoPesquisa" placeholder="Pesquisar produto...">
+            <!-- Pesquisa e botões -->
+            <div class="acoes">
+
+                <div class="pesquisa">
+                    <input
+                        type="text"
+                        id="campoPesquisa"
+                        placeholder="Pesquisar produto..."
+                    >
+                </div>
+
+                <div class="botoes">
+                    <button id="btnAtualizar">
+                        Atualizar
+                    </button>
+
+                    <button id="btnCadastrar">
+                        + Cadastrar produtos
+                    </button>
+                </div>
+
             </div>
 
+
+            <!-- Mensagem quando não encontrar produtos -->
             <div id="mensagem">
                 Nenhum produto encontrado
             </div>
 
-            <table id="tabelaProdutos">
+
+            <!-- Tabela de produtos -->
+            <table>
+
                 <thead>
                     <tr>
                         <th>Produto</th>
@@ -57,14 +86,18 @@
                 </thead>
 
                 <tbody id="listaProdutos">
+                    <!-- Os produtos serão inseridos pelo JavaScript -->
                 </tbody>
+
             </table>
 
         </main>
 
     </div>
 
-<script src="produtos.js"></script>
+
+    <!-- JavaScript -->
+    <script src="produtos.js"></script>
 
 </body>
 

@@ -1,117 +1,176 @@
-* {
+*{
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #222222;
+    color: #4b5563;
+    background-color: white;
 }
 
 /* Cabeçalho */
-header {
+
+.cabecalho {
     height: 70px;
-    border-bottom: 1px solid #777777;
     display: flex;
     align-items: center;
-    padding-left: 40px;
+    padding-left: 249px;
+    border-bottom: 1px solid #dddddd;
 }
 
-header h1 {
-    font-size: 22px;
-    font-weight: normal;
+.cabecalho h1 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #566273;
 }
 
-/* Área da página */
-.pagina {
+/* Estrutura da página */
+
+.container {
     display: flex;
     min-height: calc(100vh - 70px);
 }
 
 /* Menu lateral */
-aside {
-    width: 170px;
-    background-color: #dddddd;
-    padding: 25px 20px;
+
+.menu-lateral {
+    width: 225px;
+    margin-left: 108px;
+    border-right: 1px solid #dddddd;
 }
 
-aside h2 {
-    margin-top: 0;
+.menu-lateral h2 {
+    margin: 0;
+    height: 145px;
+    padding-top: 34px;
+    text-align: center;
+    font-size: 36px;
     font-weight: normal;
+    background-color: #d1d1d1;
 }
 
-nav {
-    display: flex;
-    flex-direction: column;
-}
-
-nav a {
-    color: #222222;
+.menu-lateral a {
+    display: block;
+    padding: 20px 14px;
+    color: #4b5563;
     text-decoration: none;
-    margin-bottom: 15px;
+    border-bottom: 1px solid #dddddd;
 }
 
-nav a:first-child {
-    color: #b33b3b;
+.menu-lateral a:hover {
+    background-color: #f3f3f3;
+}
+
+.menu-lateral .ativo {
+    color: red;
 }
 
 /* Conteúdo */
-main {
+
+.conteudo {
     flex: 1;
-    padding: 45px;
+    padding: 32px 35px;
+    max-width: 1000px;
 }
 
-main h2 {
-    font-size: 24px;
-    font-weight: normal;
+.conteudo h2 {
+    margin: 0 0 50px 0;
+    font-size: 32px;
+    color: #4b5563;
 }
 
-/* Botões */
-.botoes {
-    text-align: right;
-    margin: 20px 0 30px 0;
-}
+/* Área acima da tabela */
 
-button {
-    padding: 8px 15px;
-    margin-left: 10px;
-    border: none;
-    cursor: pointer;
-    background-color: #dddddd;
-}
-
-/* Mensagem sem produtos */
-#mensagem {
-    border: 1px solid #cccccc;
-    padding: 10px;
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     margin-bottom: 20px;
 }
 
+.pesquisa {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    margin-right: 10px;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 42px;
+    padding: 0 30px;
+    border: 1px solid #9aa9bd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.botoes {
+    display: flex;
+    gap: 16px;
+}
+
+#btnAtualizar {
+    width: 155px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    background-color: #d43838;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#btnCadastrar {
+    width: 155px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4b5968;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Mensagem */
+
+#mensagem {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #dddddd;
+}
+
 /* Tabela */
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
 
+thead {
+    background-color: #aaaaaa;
+}
+
 th {
-    background-color: #dddddd;
-    text-align: left;
-    padding: 8px;
+    padding: 12px;
+    font-size: 17px;
+    text-align: center;
+    color: #4b5563;
+    border-right: 1px solid #555555;
 }
 
 td {
-    padding: 8px;
-    border-bottom: 1px solid #dddddd;
+    padding: 12px;
+    text-align: center;
+    color: #222222;
+    background-color: #d8d8d8;
+    border-right: 1px solid #666666;
+    border-bottom: 1px solid #bbbbbb;
 }
 
-/* Pesquisa */
-.pesquisa {
-    margin-bottom: 20px;
-}
-
-.pesquisa input {
-    width: 300px;
-    padding: 8px;
-    border: 1px solid #cccccc;
+th:last-child,
+td:last-child {
+    border-right: none;
 }
