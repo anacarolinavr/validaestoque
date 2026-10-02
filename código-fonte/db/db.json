@@ -47,32 +47,68 @@
       ]
     }
   ],
-  "produtos": [
-    {
-      "id": 1,
-      "nome": "Arroz 5kg",
-      "categoriaId": 1,
-      "fornecedorId": 1,
-      "codigoBarras": "7891234567890",
-      "precoCompra": 4.5,
-      "precoVenda": 6,
-      "unidadeMedida": "UN",
-      "estoqueMinimo": 20,
-      "ativo": true
-    },
-    {
-      "id": 2,
-      "nome": "Pão de Forma",
-      "categoriaId": 2,
-      "fornecedorId": 1,
-      "codigoBarras": "7899876543210",
-      "precoCompra": 5,
-      "precoVenda": 7.5,
-      "unidadeMedida": "UN",
-      "estoqueMinimo": 10,
-      "ativo": true
-    }
-  ],
+ "produtos": [
+  {
+    "id": 1,
+    "nome": "Arroz 5kg",
+    "categoriaId": 1,
+    "fornecedorId": 1,
+    "codigoBarras": "7891234567890",
+    "precoCompra": 4.5,
+    "precoVenda": 6,
+    "unidadeMedida": "UN",
+    "estoqueMinimo": 20,
+    "ativo": true
+  },
+  {
+    "id": 2,
+    "nome": "Pão de Forma",
+    "categoriaId": 2,
+    "fornecedorId": 1,
+    "codigoBarras": "7899876543210",
+    "precoCompra": 5,
+    "precoVenda": 7.5,
+    "unidadeMedida": "UN",
+    "estoqueMinimo": 10,
+    "ativo": true
+  },
+  {
+    "id": 3,
+    "nome": "Feijão 1kg",
+    "categoriaId": 1,
+    "fornecedorId": 1,
+    "codigoBarras": "7891111111111",
+    "precoCompra": 5.5,
+    "precoVenda": 8.5,
+    "unidadeMedida": "UN",
+    "estoqueMinimo": 15,
+    "ativo": true
+  },
+  {
+    "id": 4,
+    "nome": "Refrigerante 2L",
+    "categoriaId": 3,
+    "fornecedorId": 1,
+    "codigoBarras": "7892222222222",
+    "precoCompra": 6,
+    "precoVenda": 9.5,
+    "unidadeMedida": "UN",
+    "estoqueMinimo": 10,
+    "ativo": true
+  },
+  {
+    "id": 5,
+    "nome": "Leite Integral 1L",
+    "categoriaId": 4,
+    "fornecedorId": 1,
+    "codigoBarras": "7893333333333",
+    "precoCompra": 4,
+    "precoVenda": 6.5,
+    "unidadeMedida": "UN",
+    "estoqueMinimo": 12,
+    "ativo": true
+  }
+],
   "lotes": [
     {
       "id": 1,
