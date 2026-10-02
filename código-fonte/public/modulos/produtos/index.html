@@ -2,103 +2,82 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Produtos - ValidaEstoque</title>
+	<title>Produtos - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="produtos.css">
+	<link rel="stylesheet" href="produtos.css">
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
-    <header class="cabecalho">
-        <h1>ValidaEstoque</h1>
-    </header>
+	<!-- Cabeçalho -->
+	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
+	<div id="cabecalho-container"></div>
 
-    <div class="container">
+	<div class="layout-container">
+		<!-- Container vazio onde o JavaScript vai injetar o menu -->
+		<div id="menu-lateral-container"></div>
 
-        <!-- Menu lateral -->
-        <aside class="menu-lateral">
+		<!-- CONTEÚDO PRINCIPAL (Home) -->
+		<main class="main-content conteudo">
+			<h2>Produtos</h2>
 
-            <h2>Menu</h2>
+			<!-- Pesquisa e botões -->
+			<div class="acoes">
 
-            <nav>
-                <a href="#" class="ativo">Produtos</a>
-                <a href="#">Lotes</a>
-                <a href="#">Categorias</a>
-                <a href="#">Fornecedores</a>
-                <a href="#">Promoções</a>
-                <a href="#">Relatórios</a>
-            </nav>
+				<div class="pesquisa">
+					<input type="text" id="campoPesquisa" placeholder="Pesquisar produto...">
+				</div>
 
-        </aside>
+				<div class="botoes">
+					<button id="btnAtualizar">
+						Atualizar
+					</button>
 
+					<button id="btnCadastrar">
+						+ Cadastrar produtos
+					</button>
+				</div>
 
-        <!-- Conteúdo principal -->
-        <main class="conteudo">
-
-            <h2>Produtos</h2>
-
-            <!-- Pesquisa e botões -->
-            <div class="acoes">
-
-                <div class="pesquisa">
-                    <input
-                        type="text"
-                        id="campoPesquisa"
-                        placeholder="Pesquisar produto..."
-                    >
-                </div>
-
-                <div class="botoes">
-                    <button id="btnAtualizar">
-                        Atualizar
-                    </button>
-
-                    <button id="btnCadastrar">
-                        + Cadastrar produtos
-                    </button>
-                </div>
-
-            </div>
+			</div>
 
 
-            <!-- Mensagem quando não encontrar produtos -->
-            <div id="mensagem">
-                Nenhum produto encontrado
-            </div>
+			<!-- Mensagem quando não encontrar produtos -->
+			<div id="mensagem">
+				Nenhum produto encontrado
+			</div>
 
 
-            <!-- Tabela de produtos -->
-            <table>
+			<!-- Tabela de produtos -->
+			<table>
 
-                <thead>
-                    <tr>
-                        <th>Produto</th>
-                        <th>Código</th>
-                        <th>Categoria</th>
-                        <th>Estoque</th>
-                        <th>Preço</th>
-                        <th>Fornecedor</th>
-                    </tr>
-                </thead>
+				<thead>
+					<tr>
+						<th>Produto</th>
+						<th>Código</th>
+						<th>Categoria</th>
+						<th>Estoque</th>
+						<th>Preço</th>
+						<th>Fornecedor</th>
+					</tr>
+				</thead>
 
-                <tbody id="listaProdutos">
-                    <!-- Os produtos serão inseridos pelo JavaScript -->
-                </tbody>
+				<tbody id="listaProdutos">
+					<!-- Os produtos serão inseridos pelo JavaScript -->
+				</tbody>
 
-            </table>
+			</table>
+		</main>
+	</div>
 
-        </main>
-
-    </div>
-
-
-    <!-- JavaScript -->
-    <script src="produtos.js"></script>
-
+	<!-- JavaScript -->
+	<script src="produtos.js"></script>
+	<script src="../../assets/js/componentes/cabecalho.js"></script>
+	<script src="../../assets/js/componentes/menuLateral.js"></script>
 </body>
 
 </html>
