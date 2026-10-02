@@ -33,12 +33,6 @@
       "nome": "Bebidas",
       "descricao": "Sucos, refrigerantes e água",
       "cor": "#EF9F27"
-    },
-    {
-      "nome": "Laticínios",
-      "descricao": "Leite, iogurte, queijos",
-      "cor": "#e7eb24",
-      "id": 4
     }
   ],
   "fornecedores": [
