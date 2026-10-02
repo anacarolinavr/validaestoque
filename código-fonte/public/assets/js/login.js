@@ -11,8 +11,22 @@
 
 
 // Página inicial de Login
-const LOGIN_URL = "/modulos/login/login.html";
-let RETURN_URL = "/modulos/login/index.html";
+function getBasePath() {
+    const path = window.location.pathname;
+    const publicIndex = path.indexOf('/public');
+    
+    // Se a pasta '/public' existir na URL (independentemente de acentos antes), cortamos a string exatamente aí
+    if (publicIndex !== -1) {
+        return path.substring(0, publicIndex + 7); 
+    }
+    
+    // Se abriste o Live Server diretamente dentro da pasta 'public', a raiz já é o lugar certo
+    return '';
+}
+
+const BASE_PATH = getBasePath();
+const LOGIN_URL = BASE_PATH + "/modulos/login/login.html";
+let RETURN_URL = BASE_PATH + "/index.html";
 const API_URL = '/usuarios';
 
 // Objeto para o banco de dados de usuários baseado em JSON
@@ -22,7 +36,7 @@ var db_usuarios = {};
 var usuarioCorrente = {};
 
 // Inicializa a aplicação de Login
-function initLoginApp () {
+function initLoginApp() {
     let pagina = window.location.pathname;
     if (pagina != LOGIN_URL) {
         // CONFIGURA A URLS DE RETORNO COMO A PÁGINA ATUAL
@@ -32,21 +46,21 @@ function initLoginApp () {
         // INICIALIZA USUARIOCORRENTE A PARTIR DE DADOS NO LOCAL STORAGE, CASO EXISTA
         usuarioCorrenteJSON = sessionStorage.getItem('usuarioCorrente');
         if (usuarioCorrenteJSON) {
-            usuarioCorrente = JSON.parse (usuarioCorrenteJSON);
+            usuarioCorrente = JSON.parse(usuarioCorrenteJSON);
         } else {
             window.location.href = LOGIN_URL;
         }
 
         // REGISTRA LISTENER PARA O EVENTO DE CARREGAMENTO DA PÁGINA PARA ATUALIZAR INFORMAÇÕES DO USUÁRIO
         document.addEventListener('DOMContentLoaded', function () {
-            showUserInfo ('userInfo');
+            showUserInfo('userInfo');
         });
     }
     else {
         // VERIFICA SE A URL DE RETORNO ESTÁ DEFINIDA NO SESSION STORAGE, CASO CONTRARIO USA A PÁGINA INICIAL
         let returnURL = sessionStorage.getItem('returnURL');
         RETURN_URL = returnURL || RETURN_URL
-        
+
         // INICIALIZA BANCO DE DADOS DE USUÁRIOS
         carregarUsuarios(() => {
             console.log('Usuários carregados...');
@@ -57,19 +71,37 @@ function initLoginApp () {
 
 function carregarUsuarios(callback) {
     fetch(API_URL)
-    .then(response => response.json())
-    .then(data => {
-        db_usuarios = data;
-        callback ()
-    })
-    .catch(error => {
-        console.error('Erro ao ler usuários via API JSONServer:', error);
-        displayMessage("Erro ao ler usuários");
-    });
+        .then(response => {
+            if (!response.ok) throw new Error("Erro na resposta do servidor");
+            return response.json();
+        })
+        .then(data => {
+            db_usuarios = data;
+            callback();
+        })
+        .catch(error => {
+            console.warn("⚠️ JSON-Server offline. A ativar modo Fallback para testes de layout.");
+
+            // Popula a variável global com um utilizador de teste para não quebrar a aplicação
+            db_usuarios = [
+                {
+                    "id": 999,
+                    "nome": "Fernanda (Modo Offline)",
+                    "login": "admin",
+                    "email": "admin@validaestoque.pt",
+                    "senha": "123"
+                }
+            ];
+
+            // Alerta visualmente o programador/utilizador sobre o estado da infraestrutura
+            alert("Servidor backend desligado. Modo offline ativo (Login: admin@validaestoque.pt | Senha: 123). Para o sistema real, execute o 'npx json-server...'.");
+
+            callback();
+        });
 }
 
 // Verifica se o login do usuário está ok e, se positivo, direciona para a página inicial
-function loginUser (login, senha) {
+function loginUser(login, senha) {
 
     // Verifica todos os itens do banco de dados de usuarios 
     // para localizar o usuário informado no formulario de login
@@ -77,14 +109,14 @@ function loginUser (login, senha) {
         var usuario = db_usuarios[i];
 
         // Se encontrou login, carrega usuário corrente e salva no Session Storage
-        if (login == usuario.login && senha == usuario.senha) {
+        if (login === usuario.email && senha === usuario.senha) {
             usuarioCorrente.id = usuario.id;
-            usuarioCorrente.login = usuario.login;
+            usuarioCorrente.login = usuario.login || usuario.email;
             usuarioCorrente.email = usuario.email;
             usuarioCorrente.nome = usuario.nome;
 
             // Salva os dados do usuário corrente no Session Storage, mas antes converte para string
-            sessionStorage.setItem ('usuarioCorrente', JSON.stringify (usuarioCorrente));
+            sessionStorage.setItem('usuarioCorrente', JSON.stringify(usuarioCorrente));
 
             // Retorna true para usuário encontrado
             return true;
@@ -96,12 +128,12 @@ function loginUser (login, senha) {
 }
 
 // Apaga os dados do usuário corrente no sessionStorage
-function logoutUser () {
-    sessionStorage.removeItem ('usuarioCorrente');
+function logoutUser() {
+    sessionStorage.removeItem('usuarioCorrente');
     window.location = LOGIN_URL;
 }
 
-function addUser (nome, login, senha, email) {
+function addUser(nome, login, senha, email) {
 
     // Cria um objeto de usuario para o novo usuario 
     let usuario = { "login": login, "senha": senha, "nome": nome, "email": email };
@@ -117,7 +149,7 @@ function addUser (nome, login, senha, email) {
         .then(response => response.json())
         .then(data => {
             // Adiciona o novo usuário na variável db_usuarios em memória
-            db_usuarios.push (usuario);
+            db_usuarios.push(usuario);
             displayMessage("Usuário inserido com sucesso");
         })
         .catch(error => {
@@ -126,7 +158,7 @@ function addUser (nome, login, senha, email) {
         });
 }
 
-function showUserInfo (element) {
+function showUserInfo(element) {
     var elemUser = document.getElementById(element);
     if (elemUser) {
         elemUser.innerHTML = `${usuarioCorrente.nome} (${usuarioCorrente.login}) 
@@ -135,4 +167,4 @@ function showUserInfo (element) {
 }
 
 // Inicializa as estruturas utilizadas pelo LoginApp
-initLoginApp ();
+initLoginApp();
