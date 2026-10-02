@@ -11,8 +11,22 @@
 
 
 // Página inicial de Login
-const LOGIN_URL = "/modulos/login/login.html";
-let RETURN_URL = "/modulos/login/index.html";
+function getBasePath() {
+    const path = window.location.pathname;
+    const publicIndex = path.indexOf('/public');
+    
+    // Se a pasta '/public' existir na URL (independentemente de acentos antes), cortamos a string exatamente aí
+    if (publicIndex !== -1) {
+        return path.substring(0, publicIndex + 7); 
+    }
+    
+    // Se abriste o Live Server diretamente dentro da pasta 'public', a raiz já é o lugar certo
+    return '';
+}
+
+const BASE_PATH = getBasePath();
+const LOGIN_URL = BASE_PATH + "/modulos/login/login.html";
+let RETURN_URL = BASE_PATH + "/index.html";
 const API_URL = '/usuarios';
 
 // Objeto para o banco de dados de usuários baseado em JSON
@@ -57,14 +71,32 @@ function initLoginApp() {
 
 function carregarUsuarios(callback) {
     fetch(API_URL)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error("Erro na resposta do servidor");
+            return response.json();
+        })
         .then(data => {
             db_usuarios = data;
-            callback()
+            callback();
         })
         .catch(error => {
-            console.error('Erro ao ler usuários via API JSONServer:', error);
-            displayMessage("Erro ao ler usuários");
+            console.warn("⚠️ JSON-Server offline. A ativar modo Fallback para testes de layout.");
+
+            // Popula a variável global com um utilizador de teste para não quebrar a aplicação
+            db_usuarios = [
+                {
+                    "id": 999,
+                    "nome": "Fernanda (Modo Offline)",
+                    "login": "admin",
+                    "email": "admin@validaestoque.pt",
+                    "senha": "123"
+                }
+            ];
+
+            // Alerta visualmente o programador/utilizador sobre o estado da infraestrutura
+            alert("Servidor backend desligado. Modo offline ativo (Login: admin@validaestoque.pt | Senha: 123). Para o sistema real, execute o 'npx json-server...'.");
+
+            callback();
         });
 }
 
