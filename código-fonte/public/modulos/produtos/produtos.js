@@ -88,9 +88,52 @@ function mostrarProdutos(produtos) {
             <td>${estoqueAtual}</td>
             <td>R$ ${produto.precoVenda.toFixed(2)}</td>
             <td>${fornecedor ? fornecedor.razaoSocial : "-"}</td>
+
+            <td>
+                <button class="btn-editar" onclick="editarProduto(${produto.id})">
+                    Editar
+                </button>
+            </td>
+
+            <td>
+                <button class="btn-excluir" onclick="excluirProduto(${produto.id})">
+                    X
+                </button>
+            </td>
         `;
 
         listaProdutos.appendChild(linha);
+    });
+}
+
+function editarProduto(id) {
+    window.location.href = `form.html?id=${id}`;
+}
+
+function excluirProduto(id) {
+
+    const confirmar = confirm("Deseja realmente excluir este produto?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    fetch(`/produtos/${id}`, {
+        method: "DELETE"
+    })
+    .then(resposta => {
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir produto");
+        }
+
+        alert("Produto excluído com sucesso!");
+
+        carregarProdutos();
+    })
+    .catch(erro => {
+        console.log("Erro ao excluir produto:", erro);
+        alert("Não foi possível excluir o produto.");
     });
 }
 
