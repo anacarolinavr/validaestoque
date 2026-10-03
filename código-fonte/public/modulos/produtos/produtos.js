@@ -2,6 +2,7 @@ const listaProdutos = document.getElementById("listaProdutos");
 const mensagem = document.getElementById("mensagem");
 const btnAtualizar = document.getElementById("btnAtualizar");
 const campoPesquisa = document.getElementById("campoPesquisa");
+const btnCadastrar = document.getElementById("btnCadastrar");
 
 let produtosCarregados = [];
 let categoriasCarregadas = [];
@@ -151,5 +152,9 @@ campoPesquisa.addEventListener("input", function () {
 });
 
 btnAtualizar.addEventListener("click", carregarProdutos);
+
+btnCadastrar.addEventListener("click", function () {
+    window.location.href = "form.html";
+});
 
 carregarProdutos();

@@ -4,62 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Lotes - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="lotes.css">
     <link rel="stylesheet" href="../../assets/css/styles.css">
-
-    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js"
-        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="lotes.css">
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
+    <!-- CABEÇALHO -->
+    <!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
     <div id="cabecalho-container"></div>
 
     <div class="layout-container">
 
-        <!-- Menu lateral -->
+        <!-- Container vazio onde o JavaScript vai injetar o menu -->
         <div id="menu-lateral-container"></div>
 
-        <!-- CONTEÚDO PRINCIPAL -->
+        <!-- CONTEÚDO PRINCIPAL (Home) -->
         <main class="main-content conteudo">
-
-            <h2>Lotes</h2>
+            <h2>Produtos</h2>
 
             <!-- Pesquisa e botões -->
             <div class="acoes">
 
                 <div class="pesquisa">
-                    <input
-                        type="text"
-                        id="campoPesquisa"
-                        placeholder="Pesquisar lote ou produto..."
-                    >
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar produto...">
                 </div>
 
                 <div class="botoes">
-
                     <button id="btnAtualizar">
                         Atualizar
                     </button>
 
                     <button id="btnCadastrar">
-                        + Cadastrar Lote
+                        + Cadastrar produtos
                     </button>
-
                 </div>
 
             </div>
 
-            <!-- Mensagem -->
+
+            <!-- Mensagem quando não encontrar produtos -->
             <div id="mensagem">
-                Nenhum lote encontrado
+                Nenhum produto encontrado
             </div>
 
-            <!-- Tabela -->
+
+            <!-- Tabela de produtos -->
             <table>
 
                 <thead>
@@ -69,25 +62,23 @@
                         <th>Quantidade</th>
                         <th>Vencimento</th>
                         <th>Status</th>
+                        <th>Ações</th>
                         <th class="coluna-acao"></th>
                         <th class="coluna-acao"></th>
                     </tr>
                 </thead>
 
                 <tbody id="listaLotes">
-                    <!-- Lotes inseridos pelo JavaScript -->
+                    <!-- Os Lotes serão inseridos pelo JavaScript -->
                 </tbody>
 
             </table>
-
         </main>
-
     </div>
 
-    <script src="lotes.js"></script>
+    <!-- Scripts dos componentes no final da página -->
     <script src="../../assets/js/componentes/cabecalho.js"></script>
     <script src="../../assets/js/componentes/menuLateral.js"></script>
-
 </body>
 
 </html>

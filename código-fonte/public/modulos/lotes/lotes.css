@@ -1,4 +1,4 @@
-* {
+*{
     box-sizing: border-box;
 }
 
@@ -8,7 +8,6 @@ body {
     color: #4b5563;
     background-color: white;
 }
-
 
 /* Área acima da tabela */
 
@@ -40,9 +39,6 @@ body {
     gap: 16px;
 }
 
-
-/* Botões superiores */
-
 #btnAtualizar {
     width: 155px;
     height: 42px;
@@ -65,7 +61,6 @@ body {
     cursor: pointer;
 }
 
-
 /* Mensagem */
 
 #mensagem {
@@ -73,7 +68,6 @@ body {
     margin-bottom: 10px;
     border: 1px solid #dddddd;
 }
-
 
 /* Tabela */
 
@@ -107,27 +101,7 @@ th:last-child,
 td:last-child {
     border-right: none;
 }
-
-
-/* Status */
-
-.status {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-}
-
-.status-vencido {
-    background-color: #f2383d;
-}
-
-.status-valido {
-    background-color: #3da35d;
-}
-
-
-/* Botões editar/excluir */
+/* Botões de editar e excluir */
 
 .btn-editar {
     background-color: #586ac4;

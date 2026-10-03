@@ -64,7 +64,7 @@ function mostrarLotes(lotes) {
         const dataAtual = new Date();
 
         const dataVencimento = new Date(
-            lote.dataVencimento + "T00:00:00"
+            lote.dataValidade + "T00:00:00"
         );
 
         let classeStatus = "status-valido";
@@ -87,7 +87,7 @@ function mostrarLotes(lotes) {
         linha.innerHTML = `
             <td>${produto ? produto.nome : "-"}</td>
 
-            <td>${lote.codigo}</td>
+            <td>${lote.numerolote}</td>
 
             <td>${lote.quantidade}</td>
 
@@ -181,7 +181,7 @@ campoPesquisa.addEventListener("input", function () {
                 produto ? produto.nome.toLowerCase() : "";
 
             const codigoLote =
-                lote.codigo.toLowerCase();
+                lote.numeroLote.toLowerCase();
 
             return (
                 nomeProduto.includes(textoPesquisa) ||
