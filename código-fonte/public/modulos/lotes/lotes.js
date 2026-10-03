@@ -1,14 +1,16 @@
 const listaLotes = document.getElementById("listaLotes");
 const mensagem = document.getElementById("mensagem");
 const btnAtualizar = document.getElementById("btnAtualizar");
-const btnCadastrar = document.getElementById("btnCadastrar");
 const campoPesquisa = document.getElementById("campoPesquisa");
+const btnCadastrar = document.getElementById("btnCadastrar");
 
 let lotesCarregados = [];
 let produtosCarregados = [];
 
 
-/* Carrega os lotes e produtos */
+/* =========================
+   CARREGAR LOTES
+========================= */
 
 function carregarLotes() {
 
@@ -33,7 +35,9 @@ function carregarLotes() {
 }
 
 
-/* Mostra os lotes na tabela */
+/* =========================
+   MOSTRAR LOTES NA TABELA
+========================= */
 
 function mostrarLotes(lotes) {
 
@@ -52,94 +56,118 @@ function mostrarLotes(lotes) {
 
     lotes.forEach(lote => {
 
-        /* Procura o produto correspondente ao lote */
-
+        // Procura o produto relacionado ao lote
         const produto = produtosCarregados.find(
             item => item.id == lote.produtoId
         );
 
 
-        /* Verifica se o lote está vencido */
-
-        const dataAtual = new Date();
-
-        const dataVencimento = new Date(
-            lote.dataValidade + "T00:00:00"
-        );
-
-        let classeStatus = "status-valido";
-
-        if (dataVencimento < dataAtual) {
-            classeStatus = "status-vencido";
-        }
-
-
-        /* Formata a data */
-
-        const vencimentoFormatado =
-            dataVencimento.toLocaleDateString("pt-BR");
-
-
-        /* Cria a linha da tabela */
-
+        // Cria uma nova linha na tabela
         const linha = document.createElement("tr");
+
 
         linha.innerHTML = `
             <td>${produto ? produto.nome : "-"}</td>
 
-            <td>${lote.numerolote}</td>
+            <td>${lote.numeroLote}</td>
 
             <td>${lote.quantidade}</td>
 
-            <td>${vencimentoFormatado}</td>
+            <td>${formatarData(lote.dataValidade)}</td>
+
+            <td>${verificarStatus(lote.dataValidade)}</td>
 
             <td>
-                <span class="status ${classeStatus}"></span>
-            </td>
-
-            <td>
-                <button
-                    class="btn-editar"
-                    onclick="editarLote(${lote.id})"
-                >
+                <button class="btn-editar" onclick="editarLote(${lote.id})">
                     Editar
                 </button>
             </td>
 
             <td>
-                <button
-                    class="btn-excluir"
-                    onclick="excluirLote(${lote.id})"
-                >
+                <button class="btn-excluir" onclick="excluirLote(${lote.id})">
                     X
                 </button>
             </td>
         `;
+
 
         listaLotes.appendChild(linha);
     });
 }
 
 
-/* Editar */
+/* =========================
+   FORMATAR DATA
+========================= */
+
+function formatarData(data) {
+
+    if (!data) {
+        return "-";
+    }
+
+    const partes = data.split("-");
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+/* =========================
+   VERIFICAR STATUS DO LOTE
+========================= */
+
+function verificarStatus(dataValidade) {
+
+    if (!dataValidade) {
+        return "-";
+    }
+
+    const hoje = new Date();
+
+    hoje.setHours(0, 0, 0, 0);
+
+    const partes = dataValidade.split("-");
+
+    const vencimento = new Date(
+        partes[0],
+        partes[1] - 1,
+        partes[2]
+    );
+
+
+    if (vencimento < hoje) {
+        return "Vencido";
+    }
+
+    return "Válido";
+}
+
+
+/* =========================
+   EDITAR LOTE
+========================= */
 
 function editarLote(id) {
 
     window.location.href = `form.html?id=${id}`;
-
 }
 
 
-/* Excluir */
+/* =========================
+   EXCLUIR LOTE
+========================= */
 
 function excluirLote(id) {
 
-    const confirmar =
-        confirm("Deseja realmente excluir este lote?");
+    const confirmar = confirm(
+        "Deseja realmente excluir este lote?"
+    );
+
 
     if (!confirmar) {
         return;
     }
+
 
     fetch(`/lotes/${id}`, {
         method: "DELETE"
@@ -150,66 +178,85 @@ function excluirLote(id) {
             throw new Error("Erro ao excluir lote");
         }
 
+
         alert("Lote excluído com sucesso!");
+
 
         carregarLotes();
     })
     .catch(erro => {
 
-        console.log("Erro ao excluir lote:", erro);
+        console.log(
+            "Erro ao excluir lote:",
+            erro
+        );
 
-        alert("Não foi possível excluir o lote.");
+
+        alert(
+            "Não foi possível excluir o lote."
+        );
     });
 }
 
 
-/* Pesquisa */
+/* =========================
+   PESQUISAR LOTES
+========================= */
 
 campoPesquisa.addEventListener("input", function () {
 
     const textoPesquisa =
         campoPesquisa.value.toLowerCase();
 
-    const lotesFiltrados =
-        lotesCarregados.filter(lote => {
 
-            const produto = produtosCarregados.find(
-                item => item.id == lote.produtoId
-            );
+    const lotesFiltrados = lotesCarregados.filter(lote => {
 
-            const nomeProduto =
-                produto ? produto.nome.toLowerCase() : "";
+        // Procura o produto relacionado ao lote
+        const produto = produtosCarregados.find(
+            item => item.id == lote.produtoId
+        );
 
-            const codigoLote =
-                lote.numeroLote.toLowerCase();
 
-            return (
-                nomeProduto.includes(textoPesquisa) ||
-                codigoLote.includes(textoPesquisa)
-            );
-        });
+        const nomeProduto = produto
+            ? produto.nome.toLowerCase()
+            : "";
+
+
+        const numeroLote = lote.numeroLote
+            ? lote.numeroLote.toLowerCase()
+            : "";
+
+
+        return (
+            nomeProduto.includes(textoPesquisa) ||
+            numeroLote.includes(textoPesquisa)
+        );
+    });
+
 
     mostrarLotes(lotesFiltrados);
 });
 
 
-/* Atualizar */
+/* =========================
+   BOTÃO ATUALIZAR
+========================= */
 
-btnAtualizar.addEventListener(
-    "click",
-    carregarLotes
-);
+btnAtualizar.addEventListener("click", carregarLotes);
 
 
-/* Cadastrar */
+/* =========================
+   BOTÃO CADASTRAR
+========================= */
 
 btnCadastrar.addEventListener("click", function () {
 
     window.location.href = "form.html";
-
 });
 
 
-/* Carrega quando entrar na página */
+/* =========================
+   CARREGAR AO ABRIR A PÁGINA
+========================= */
 
 carregarLotes();
