@@ -1,35 +1,42 @@
 {
   "usuarios": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Fernanda Costa",
       "email": "fernanda@validaestoque.com",
       "senha": "123456",
       "perfil": "gerente"
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Luciano Pereira",
       "email": "luciano@validaestoque.com",
       "senha": "123456",
       "perfil": "estoquista"
+    },
+    {
+      "login": "admin",
+      "senha": "admin",
+      "nome": "admin",
+      "email": "admin@admin.com",
+      "id": "5mUN5uUj7dE"
     }
   ],
   "categorias": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Cereais",
       "descricao": "Grãos e cereais em geral",
       "cor": "#C9A227"
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Padaria",
       "descricao": "Pães, bolos e salgados",
       "cor": "#D85A30"
     },
     {
-      "id": 3,
+      "id": "3",
       "nome": "Bebidas",
       "descricao": "Sucos, refrigerantes e água",
       "cor": "#EF9F27"
@@ -37,7 +44,7 @@
   ],
   "fornecedores": [
     {
-      "id": 1,
+      "id": "1",
       "razaoSocial": "Distribuidora Minas LTDA.",
       "cnpj": "12.345.678/0001-90",
       "telefone": "(31)99999-9999",
@@ -47,71 +54,89 @@
       ]
     }
   ],
- "produtos": [
-  {
-    "id": 1,
-    "nome": "Arroz 5kg",
-    "categoriaId": 1,
-    "fornecedorId": 1,
-    "codigoBarras": "7891234567890",
-    "precoCompra": 4.5,
-    "precoVenda": 6,
-    "unidadeMedida": "UN",
-    "estoqueMinimo": 20,
-    "ativo": true
-  },
-  {
-    "id": 2,
-    "nome": "Pão de Forma",
-    "categoriaId": 2,
-    "fornecedorId": 1,
-    "codigoBarras": "7899876543210",
-    "precoCompra": 5,
-    "precoVenda": 7.5,
-    "unidadeMedida": "UN",
-    "estoqueMinimo": 10,
-    "ativo": true
-  },
-  {
-    "id": 3,
-    "nome": "Feijão 1kg",
-    "categoriaId": 1,
-    "fornecedorId": 1,
-    "codigoBarras": "7891111111111",
-    "precoCompra": 5.5,
-    "precoVenda": 8.5,
-    "unidadeMedida": "UN",
-    "estoqueMinimo": 15,
-    "ativo": true
-  },
-  {
-    "id": 4,
-    "nome": "Refrigerante 2L",
-    "categoriaId": 3,
-    "fornecedorId": 1,
-    "codigoBarras": "7892222222222",
-    "precoCompra": 6,
-    "precoVenda": 9.5,
-    "unidadeMedida": "UN",
-    "estoqueMinimo": 10,
-    "ativo": true
-  },
-  {
-    "id": 5,
-    "nome": "Leite Integral 1L",
-    "categoriaId": 4,
-    "fornecedorId": 1,
-    "codigoBarras": "7893333333333",
-    "precoCompra": 4,
-    "precoVenda": 6.5,
-    "unidadeMedida": "UN",
-    "estoqueMinimo": 12,
-    "ativo": true
-  }
-],
+  "produtos": [
+    {
+      "nome": "Arroz 5kg",
+      "codigo": "PRD-O1BO85",
+      "codigoBarras": "7891234567890",
+      "estoqueAtual": 12,
+      "estoqueMinimo": 20,
+      "categoria": "cereais",
+      "precoVenda": 6,
+      "margemLucro": 12,
+      "fornecedorId": "1",
+      "fornecedor": "Distribuidora Minas LTDA.",
+      "id": "1"
+    },
+    {
+      "nome": "Feijão 1kg",
+      "codigo": "PRD-R7LNZD",
+      "codigoBarras": "7891111111111",
+      "estoqueAtual": 12326,
+      "estoqueMinimo": 15,
+      "categoriaId": "1",
+      "categoria": "Cereais",
+      "precoVenda": 8.5,
+      "margemLucro": 12,
+      "fornecedorId": "1",
+      "fornecedor": "Distribuidora Minas LTDA.",
+      "id": "3"
+    },
+    {
+      "id": "4",
+      "nome": "Refrigerante 2L",
+      "categoriaId": 3,
+      "fornecedorId": 1,
+      "codigoBarras": "7892222222222",
+      "precoCompra": 6,
+      "precoVenda": 9.5,
+      "unidadeMedida": "UN",
+      "estoqueMinimo": 10,
+      "ativo": true
+    },
+    {
+      "nome": "Fardo de Maçã",
+      "codigo": "PRD-A8LZKS",
+      "codigoBarras": "66377263827",
+      "estoqueAtual": 25,
+      "estoqueMinimo": 10,
+      "categoria": "Frutas",
+      "precoVenda": 40,
+      "margemLucro": 20,
+      "fornecedor": "Verdemar",
+      "id": "VwpxB9a_0M0"
+    },
+    {
+      "nome": "Pão Integral",
+      "codigo": "PRD-D722FF",
+      "codigoBarras": "023944532789041",
+      "estoqueAtual": 18,
+      "estoqueMinimo": 12,
+      "categoria": "Padaria",
+      "precoVenda": 18,
+      "margemLucro": 21,
+      "fornecedorId": "Pão Brasil",
+      "fornecedor": "Pão Brasil",
+      "id": "c1m89mUUpOU"
+    },
+    {
+      "nome": "Mexerica Ponkan",
+      "codigo": "PRD-NHGWOA",
+      "codigoBarras": "09890967",
+      "estoqueAtual": 69,
+      "estoqueMinimo": 26,
+      "categoriaId": "Frutas",
+      "categoria": "Frutas",
+      "precoVenda": 5.99,
+      "margemLucro": 7,
+      "fornecedorId": "FrutasBrasil",
+      "fornecedor": "FrutasBrasil",
+      "id": "SLWiW5Hh7K4"
+    }
+  ],
   "lotes": [
     {
-      "id": 1,
+      "id": "1",
       "produtoId": 1,
       "fornecedorId": 1,
       "numeroLote": "L2026-0501",
@@ -120,7 +145,7 @@
       "dataValidade": "2026-09-23"
     },
     {
-      "id": 2,
+      "id": "2",
       "produtoId": 2,
       "fornecedorId": 1,
       "numeroLote": "L2026-0810",
@@ -131,7 +156,7 @@
   ],
   "movimentacoes": [
     {
-      "id": 1,
+      "id": "1",
       "produtoId": 1,
       "loteId": 1,
       "tipo": "entrada",
@@ -141,7 +166,7 @@
       "observacao": "Compra inicial"
     },
     {
-      "id": 2,
+      "id": "2",
       "produtoId": 1,
       "loteId": 1,
       "tipo": "saida",
@@ -151,7 +176,7 @@
       "observacao": "Venda balcão"
     },
     {
-      "id": 3,
+      "id": "3",
       "produtoId": 2,
       "loteId": 2,
       "tipo": "saida",
@@ -161,7 +186,7 @@
       "observacao": "Lote vencido, descartado"
     },
     {
-      "id": 4,
+      "id": "4",
       "produtoId": 1,
       "loteId": 1,
       "tipo": "saida",
@@ -173,7 +198,7 @@
   ],
   "promocoes": [
     {
-      "id": 1,
+      "id": "1",
       "produtoId": 1,
       "desconto": 20,
       "dataInicio": "2026-09-08",
@@ -183,7 +208,7 @@
   ],
   "vendasPerdidas": [
     {
-      "id": 1,
+      "id": "1",
       "produtoId": 2,
       "quantidade": 3,
       "valorEstimado": 26.97,
@@ -191,5 +216,6 @@
       "motivo": "Produto indisponível",
       "status": "pendente"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
