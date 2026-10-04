@@ -28,7 +28,7 @@ function renderizarMenuLateral() {
                 </a>
                 
                 <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/lotes')}" 
-                   href="#">
+                   href="${basePath}/modulos/lotes/index.html">
                     Lotes <i class="fa-solid fa-chevron-right"></i>
                 </a>
                 

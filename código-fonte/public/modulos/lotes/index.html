@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lotes - ValidaEstoque</title>
+
+    <link rel="stylesheet" href="lotes.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+
+            <h2>Lotes</h2>
+
+            <!-- Pesquisa e botões -->
+            <div class="acoes">
+
+                <div class="pesquisa">
+                    <input
+                        type="text"
+                        id="campoPesquisa"
+                        placeholder="Pesquisar lote..."
+                    >
+                </div>
+
+                <div class="botoes">
+
+                    <button id="btnAtualizar">
+                        Atualizar
+                    </button>
+
+                    <button id="btnCadastrar">
+                        + Cadastrar lote
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Mensagem -->
+            <div id="mensagem">
+                Nenhum lote encontrado
+            </div>
+
+            <!-- Tabela -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Lote</th>
+                        <th>Quantidade</th>
+                        <th>Vencimento</th>
+                        <th>Status</th>
+                        <th class="coluna-acao"></th>
+                        <th class="coluna-acao"></th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaLotes">
+                    <!-- Lotes inseridos pelo JavaScript -->
+                </tbody>
+
+            </table>
+
+        </main>
+
+    </div>
+
+    <script src="lotes.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+</body>
+
+</html>
