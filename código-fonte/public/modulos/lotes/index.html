@@ -1,87 +1,97 @@
 <!DOCTYPE html>
+
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lotes - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="lotes.css">
-    <link rel="stylesheet" href="../../assets/css/styles.css">
+```
+<title>Lotes - ValidaEstoque</title>
 
-    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="lotes.css">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+
+<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+```
+
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
-    <div id="cabecalho-container"></div>
+```
+<!-- Cabeçalho -->
+<div id="cabecalho-container"></div>
 
-    <div class="layout-container">
+<div class="layout-container">
 
-        <!-- MENU LATERAL -->
-        <div id="menu-lateral-container"></div>
+    <!-- Menu lateral -->
+    <div id="menu-lateral-container"></div>
 
-        <!-- CONTEÚDO PRINCIPAL -->
-        <main class="main-content conteudo">
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content conteudo">
 
-            <h2>Lotes</h2>
+        <h2>Lotes</h2>
 
-            <!-- Pesquisa e botões -->
-            <div class="acoes">
+        <!-- Pesquisa e botões -->
+        <div class="acoes">
 
-                <div class="pesquisa">
-                    <input type="text" id="campoPesquisa" placeholder="Pesquisar lote ou produto...">
-                </div>
+            <div class="pesquisa">
+                <input 
+                    type="text" 
+                    id="campoPesquisa" 
+                    placeholder="Pesquisar lote..." 
+                >
+            </div>
 
-                <div class="botoes">
+            <div class="botoes">
 
-                    <button id="btnAtualizar">
-                        Atualizar
-                    </button>
+                <button id="btnAtualizar">
+                    Atualizar
+                </button>
 
-                    <button id="btnCadastrar">
-                        + Cadastrar Lote
-                    </button>
-                </div>
+                <button id="btnCadastrar" onclick="window.location.href='lotescadastrar.html'">
+                    + Cadastrar lote
+                </button>
 
             </div>
 
-            <!-- Mensagem quando não encontrar produtos -->
-            <div id="mensagem">
-                Nenhum lote de produto encontrado
-            </div>
+        </div>
 
-            <!-- Tabela de lotes -->
-            <table>
+        <!-- Mensagem -->
+        <div id="mensagem">
+            Nenhum lote encontrado
+        </div>
 
-                <thead>
-                    <tr>
-                        <th>Produto</th>
-                        <th>Lote</th>
-                        <th>Quantidade</th>
-                        <th>Vencimento</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                            <th class="coluna-acao"></th>
-                            <th class="coluna-acao"></th>
-                    </tr>
-                </thead>
+        <!-- Tabela -->
+        <table>
 
-                <tbody id="listaLotes">
-                    <!-- Os lotes serão inseridos pelo JavaScript -->
-                </tbody>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Lote</th>
+                    <th>Quantidade</th>
+                    <th>Vencimento</th>
+                    <th>Status</th>
+                    <th class="coluna-acao"></th>
+                    <th class="coluna-acao"></th>
+                </tr>
+            </thead>
 
-            </table>
-        </main>
-    </div>
+            <tbody id="listaLotes">
+                <!-- Lotes inseridos pelo JavaScript -->
+            </tbody>
 
-    <!-- JavaScript -->
-    <script src="../../assets/js/componentes/cabecalho.js"></script>
-    <script src="../../assets/js/componentes/menuLateral.js"></script>
+        </table>
 
-    <!-- Script da página de lotes -->
-    <script src="lotes.js"></script>
+    </main>
+
+</div>
+
+<script src="lotes.js"></script>
+<script src="../../assets/js/componentes/cabecalho.js"></script>
+<script src="../../assets/js/componentes/menuLateral.js"></script>
+```
 
 </body>
 
