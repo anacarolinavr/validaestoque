@@ -124,3 +124,18 @@ td:last-child {
 .coluna-acao {
     width: 55px;
 }
+
+.status-lote {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.status-vencido {
+    background-color: red;
+}
+
+.status-valido {
+    background-color: green;
+}
