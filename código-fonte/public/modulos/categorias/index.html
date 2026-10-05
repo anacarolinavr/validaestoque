@@ -2,35 +2,78 @@
 <html lang="pt-br">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Categorias - ValidaEstoque</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - ValidaEstoque</title>
 
-	<link rel="stylesheet" href="../../assets/css/styles.css">
-	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="categorias.css">
 </head>
 
 <body>
+    <!-- Cabeçalho Injetado via JS -->
+    <div id="cabecalho-container"></div>
 
-	<!-- CABEÇALHO -->
-	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
-	<div id="cabecalho-container"></div>
+    <div class="layout-container">
+        
+        <!-- Menu Lateral Injetado via JS -->
+        <div id="menu-lateral-container"></div>
 
-	<div class="layout-container">
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+            <h2 class="titulo-pagina">Categoria</h2>
 
-		<!-- Container vazio onde o JavaScript vai injetar o menu -->
-		<div id="menu-lateral-container"></div>
+            <!-- Pesquisa e botões -->
+            <div class="acoes">
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar categoria...">
+                </div>
 
-		<!-- CONTEÚDO PRINCIPAL (Home) -->
-		<main class="main-content">
+                <div class="botoes">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                        Atualizar
+                    </button>
+                    <!-- Redireciona para o formulário de categorias criado na etapa anterior -->
+                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                        + Cadastrar categoria
+                    </button>
+                </div>
+            </div>
 
-		</main>
-	</div>
+            <!-- Mensagem quando não encontrar registros -->
+            <div id="mensagem" style="display: none;">
+                Nenhuma categoria encontrada
+            </div>
 
-	<!-- Scripts dos componentes no final da página -->
-	<script src="../../assets/js/componentes/cabecalho.js"></script>
-	<script src="../../assets/js/componentes/menuLateral.js"></script>
+            <!-- Tabela de Categorias -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Descrição</th>
+                        <th>Cor</th>
+                        <th class="coluna-acao"></th>
+                        <th class="coluna-acao"></th>
+                    </tr>
+                </thead>
+                <tbody id="listaCategorias">
+                    <!-- As categorias serão inseridas pelo JavaScript -->
+                </tbody>
+            </table>
+        </main>
+    </div>
 
+    <!-- Scripts -->
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+    
+    <!-- Script específico da tela de listagem -->
+    <script src="categorias.js"></script>
 </body>
 
 </html>

@@ -1,21 +1,21 @@
 // Função que constrói e injeta o menu lateral
 function renderizarMenuLateral() {
-    const container = document.getElementById("menu-lateral-container");
-    
-    if (!container) return;
+	const container = document.getElementById("menu-lateral-container");
 
-    const path = window.location.pathname;
-    const publicIndex = path.indexOf('/public');
-    const basePath = publicIndex !== -1 ? path.substring(0, publicIndex + 7) : '';
+	if (!container) return;
 
-    function verificaAtivo(rotaBase) {
-        if (path.indexOf(rotaBase) !== -1) {
-            return "text-danger fw-bold";
-        }
-        return "";
-    }
+	const path = window.location.pathname;
+	const publicIndex = path.indexOf('/public');
+	const basePath = publicIndex !== -1 ? path.substring(0, publicIndex + 7) : '';
 
-    container.innerHTML = `
+	function verificaAtivo(rotaBase) {
+		if (path.indexOf(rotaBase) !== -1) {
+			return "text-danger fw-bold";
+		}
+		return "";
+	}
+
+	container.innerHTML = `
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h2 class="sidebar-title">Menu</h2>
@@ -63,16 +63,16 @@ function renderizarMenuLateral() {
         </aside>
     `;
 
-    document.getElementById("btn-logout-menu").addEventListener("click", function (event) {
-        event.preventDefault();
-        
-        if (typeof logoutUser === 'function') {
-            logoutUser();
-        } else {
-            sessionStorage.removeItem('usuarioCorrente');
-            window.location.href = basePath + '/modulos/login/login.html';
-        }
-    });
+	document.getElementById("btn-logout-menu").addEventListener("click", function (event) {
+		event.preventDefault();
+
+		if (typeof logoutUser === 'function') {
+			logoutUser();
+		} else {
+			sessionStorage.removeItem('usuarioCorrente');
+			window.location.href = basePath + '/modulos/login/login.html';
+		}
+	});
 }
 
 renderizarMenuLateral();

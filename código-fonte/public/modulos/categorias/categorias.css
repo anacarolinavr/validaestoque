@@ -1,0 +1,135 @@
+/* Título */
+.titulo-pagina {
+    font-size: 2.2rem;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+/* Área acima da tabela (Pesquisa e Botões) */
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pesquisa {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 42px;
+    padding: 0 15px;
+    border: 1px solid #9aa9bd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.botoes {
+    display: flex;
+    gap: 16px;
+}
+
+/* Botões do Topo - Cores invertidas do protótipo */
+.btn-vermelho {
+    width: 155px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    background-color: #d43838;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-cinza {
+    width: 180px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4b5968;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Mensagem de Erro/Vazio */
+#mensagem {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #dddddd;
+    background-color: #f9fafb;
+    color: #475569;
+}
+
+/* Tabela Padrão */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #aaaaaa;
+}
+
+th {
+    padding: 15px;
+    font-size: 1.1rem;
+    text-align: center;
+    color: #4b5563;
+    border-right: 1px solid #999999;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    color: #222222;
+    background-color: #e5e5e5;
+    border-right: 1px solid #cccccc;
+    border-bottom: 1px solid #cccccc;
+    vertical-align: middle;
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+/* Círculo de Cor na Tabela */
+.circulo-cor {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin: 0 auto; /* Centraliza na célula */
+    border: 1px solid #94a3b8;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Botões de Ação na Linha */
+.btn-editar {
+    background-color: #586ac4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 2px;
+}
+
+.btn-excluir {
+    background-color: #f2383d;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 2px;
+}
+
+.coluna-acao {
+    width: 70px;
+}

@@ -65,7 +65,7 @@ function mostrarLotes(lotes) {
 
 
 		linha.innerHTML = `
-        < td > ${produto ? produto.nome : "-"}</td >
+        <td> ${produto ? produto.nome : "-"}</td>
 
         <td>${lote.numeroLote}</td>
 
@@ -142,7 +142,7 @@ EDITAR LOTE
 ========================= */
 
 function editarLote(id) {
-	window.location.href = `lotescadastrar.html ? id = ${id} `;
+	window.location.href = `lotescadastrar.html?id=${id}`;
 }
 
 /* =========================
