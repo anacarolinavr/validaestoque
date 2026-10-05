@@ -45,36 +45,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	// 3. Função para buscar a categoria do db.json via json-server
 	function carregarDadosCategoria(id) {
-		fetch(`/categorias/${id}`)
-			.then(response => {
-				// Se o servidor respondeu, mas não achou o ID (Erro 404)
-				if (response.status === 404) {
-					throw new Error("404_NOT_FOUND");
-				}
-				// Se deu qualquer outro erro de comunicação
-				if (!response.ok) {
-					throw new Error("API_OFFLINE");
-				}
-				return response.json();
-			})
-			.then(categoria => {
-				// Preenche os campos do formulário com os dados recebidos
-				document.getElementById("nome").value = categoria.nome;
-				document.getElementById("descricao").value = categoria.descricao;
-				document.getElementById("cor").value = categoria.cor || "";
-			})
-			.catch(error => {
-				if (error.message === "404_NOT_FOUND") {
-					alert("A categoria solicitada não existe! Redirecionando para novo cadastro.");
-					window.location.href = "form.html"; // Recarrega a página limpando o ID falso da URL
-				} else {
-					console.warn("API offline. Fallback visual ativado.");
-					// Fallback offline (para testes de layout sem o json-server)
-					document.getElementById("nome").value = "Bebidas (Modo Offline)";
-					document.getElementById("descricao").value = "Sucos, refrigerantes e águas.";
-					document.getElementById("cor").value = "#0000FF";
-				}
-			});
+		fetch(
+			`/categorias/${id}`
+		).then(response => {
+			// Se o servidor respondeu, mas não achou o ID (Erro 404)
+			if (response.status === 404) {
+				throw new Error("404_NOT_FOUND");
+			}
+			// Se deu qualquer outro erro de comunicação
+			if (!response.ok) {
+				throw new Error("API_OFFLINE");
+			}
+			return response.json();
+		}).then(categoria => {
+			// Preenche os campos do formulário com os dados recebidos
+			document.getElementById("nome").value = categoria.nome;
+			document.getElementById("descricao").value = categoria.descricao;
+			document.getElementById("cor").value = categoria.cor || "";
+		}).catch(error => {
+			if (error.message === "404_NOT_FOUND") {
+				alert("A categoria solicitada não existe! Redirecionando para novo cadastro.");
+				window.location.href = "form.html"; // Recarrega a página limpando o ID falso da URL
+			} else {
+				console.warn("API offline. Fallback visual ativado.");
+				// Fallback offline (para testes de layout sem o json-server)
+				document.getElementById("nome").value = "Bebidas (Modo Offline)";
+				document.getElementById("descricao").value = "Sucos, refrigerantes e águas.";
+				document.getElementById("cor").value = "#0000FF";
+			}
+		});
 	}
 
 	// 4. Captura o "Salvar"

@@ -14,22 +14,22 @@ CARREGAR LOTES
 ========================= */
 
 function carregarLotes() {
-    Promise.all([
-        fetch(`${API_URL}/lotes`).then(resposta => resposta.json()),
-        fetch(`${API_URL}/produtos`).then(resposta => resposta.json())
-    ]).then(dados => {
+	Promise.all([
+		fetch(`${API_URL}/lotes`).then(resposta => resposta.json()),
+		fetch(`${API_URL}/produtos`).then(resposta => resposta.json())
+	]).then(dados => {
 
-        lotesCarregados = dados[0];
-        produtosCarregados = dados[1];
+		lotesCarregados = dados[0];
+		produtosCarregados = dados[1];
 
-        mostrarLotes(lotesCarregados);
-    }).catch(erro => {
+		mostrarLotes(lotesCarregados);
+	}).catch(erro => {
 
-        console.log("Erro ao carregar lotes:", erro);
+		console.log("Erro ao carregar lotes:", erro);
 
-        mensagem.innerHTML = "Erro ao carregar os lotes.";
-        mensagem.style.display = "block";
-    });
+		mensagem.innerHTML = "Erro ao carregar os lotes.";
+		mensagem.style.display = "block";
+	});
 
 }
 
@@ -39,32 +39,32 @@ MOSTRAR LOTES NA TABELA
 
 function mostrarLotes(lotes) {
 
-    listaLotes.innerHTML = "";
+	listaLotes.innerHTML = "";
 
-    if (lotes.length === 0) {
+	if (lotes.length === 0) {
 
-        mensagem.innerHTML = "Nenhum lote encontrado";
-        mensagem.style.display = "block";
+		mensagem.innerHTML = "Nenhum lote encontrado";
+		mensagem.style.display = "block";
 
-        return;
-    }
+		return;
+	}
 
-    mensagem.style.display = "none";
-
-
-    lotes.forEach(lote => {
-
-        // Procura o produto relacionado ao lote
-        const produto = produtosCarregados.find(
-            item => item.id == lote.produtoId
-        );
+	mensagem.style.display = "none";
 
 
-        // Cria uma nova linha na tabela
-        const linha = document.createElement("tr");
+	lotes.forEach(lote => {
+
+		// Procura o produto relacionado ao lote
+		const produto = produtosCarregados.find(
+			item => item.id == lote.produtoId
+		);
 
 
-        linha.innerHTML = `
+		// Cria uma nova linha na tabela
+		const linha = document.createElement("tr");
+
+
+		linha.innerHTML = `
         < td > ${produto ? produto.nome : "-"}</td >
 
         <td>${lote.numeroLote}</td>
@@ -89,8 +89,8 @@ function mostrarLotes(lotes) {
     `;
 
 
-        listaLotes.appendChild(linha);
-    });
+		listaLotes.appendChild(linha);
+	});
 
 }
 
@@ -99,13 +99,13 @@ FORMATAR DATA
 ========================= */
 
 function formatarData(data) {
-    if (!data) {
-        return "-";
-    }
+	if (!data) {
+		return "-";
+	}
 
-    const partes = data.split("-");
+	const partes = data.split("-");
 
-    return `${partes[2]} /${partes[1]}/${partes[0]} `;
+	return `${partes[2]} /${partes[1]}/${partes[0]} `;
 }
 
 /* =========================
@@ -113,28 +113,28 @@ VERIFICAR STATUS DO LOTE
 ========================= */
 
 function verificarStatus(dataValidade) {
-    if (!dataValidade) {
-        return "-";
-    }
+	if (!dataValidade) {
+		return "-";
+	}
 
-    const hoje = new Date();
+	const hoje = new Date();
 
-    hoje.setHours(0, 0, 0, 0);
+	hoje.setHours(0, 0, 0, 0);
 
-    const partes = dataValidade.split("-");
+	const partes = dataValidade.split("-");
 
-    const vencimento = new Date(
-        partes[0],
-        partes[1] - 1,
-        partes[2]
-    );
+	const vencimento = new Date(
+		partes[0],
+		partes[1] - 1,
+		partes[2]
+	);
 
 
-    if (vencimento < hoje) {
-        return "Vencido";
-    }
+	if (vencimento < hoje) {
+		return "Vencido";
+	}
 
-    return "Válido";
+	return "Válido";
 }
 
 /* =========================
@@ -142,7 +142,7 @@ EDITAR LOTE
 ========================= */
 
 function editarLote(id) {
-    window.location.href = `lotescadastrar.html ? id = ${id} `;
+	window.location.href = `lotescadastrar.html ? id = ${id} `;
 }
 
 /* =========================
@@ -151,41 +151,41 @@ EXCLUIR LOTE
 
 function excluirLote(id) {
 
-    const confirmar = confirm(
-        "Deseja realmente excluir este lote?"
-    );
+	const confirmar = confirm(
+		"Deseja realmente excluir este lote?"
+	);
 
 
-    if (!confirmar) {
-        return;
-    }
+	if (!confirmar) {
+		return;
+	}
 
 
-    fetch(`${API_URL} /lotes/${id} `, {
-        method: "DELETE"
-    }).then(resposta => {
+	fetch(`${API_URL} /lotes/${id} `, {
+		method: "DELETE"
+	}).then(resposta => {
 
-        if (!resposta.ok) {
-            throw new Error("Erro ao excluir lote");
-        }
-
-
-        alert("Lote excluído com sucesso!");
+		if (!resposta.ok) {
+			throw new Error("Erro ao excluir lote");
+		}
 
 
-        carregarLotes();
-    }).catch(erro => {
-
-        console.log(
-            "Erro ao excluir lote:",
-            erro
-        );
+		alert("Lote excluído com sucesso!");
 
 
-        alert(
-            "Não foi possível excluir o lote."
-        );
-    });
+		carregarLotes();
+	}).catch(erro => {
+
+		console.log(
+			"Erro ao excluir lote:",
+			erro
+		);
+
+
+		alert(
+			"Não foi possível excluir o lote."
+		);
+	});
 }
 
 /* =========================
@@ -193,36 +193,36 @@ PESQUISAR LOTES
 ========================= */
 
 campoPesquisa.addEventListener("input", function () {
-    const textoPesquisa =
-        campoPesquisa.value.toLowerCase();
+	const textoPesquisa =
+		campoPesquisa.value.toLowerCase();
 
 
-    const lotesFiltrados = lotesCarregados.filter(lote => {
+	const lotesFiltrados = lotesCarregados.filter(lote => {
 
-        // Procura o produto relacionado ao lote
-        const produto = produtosCarregados.find(
-            item => item.id == lote.produtoId
-        );
-
-
-        const nomeProduto = produto
-            ? produto.nome.toLowerCase()
-            : "";
+		// Procura o produto relacionado ao lote
+		const produto = produtosCarregados.find(
+			item => item.id == lote.produtoId
+		);
 
 
-        const numeroLote = lote.numeroLote
-            ? lote.numeroLote.toLowerCase()
-            : "";
+		const nomeProduto = produto
+			? produto.nome.toLowerCase()
+			: "";
 
 
-        return (
-            nomeProduto.includes(textoPesquisa) ||
-            numeroLote.includes(textoPesquisa)
-        );
-    });
+		const numeroLote = lote.numeroLote
+			? lote.numeroLote.toLowerCase()
+			: "";
 
 
-    mostrarLotes(lotesFiltrados);
+		return (
+			nomeProduto.includes(textoPesquisa) ||
+			numeroLote.includes(textoPesquisa)
+		);
+	});
+
+
+	mostrarLotes(lotesFiltrados);
 });
 
 /* =========================
@@ -236,7 +236,7 @@ BOTÃO CADASTRAR
 ========================= */
 
 btnCadastrar.addEventListener("click", function () {
-    window.location.href = "lotescadastrar.html";
+	window.location.href = "lotescadastrar.html";
 });
 
 /* =========================

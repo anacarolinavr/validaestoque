@@ -2,144 +2,125 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cadastrar Lote - ValidaEstoque</title>
+	<title>Cadastrar Lote - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="lotescadastrar.css">
-    <link rel="stylesheet" href="../../assets/css/styles.css">
-    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="lotescadastrar.css">
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
-    <!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
-    <div id="cabecalho-container"></div>
+	<!-- Cabeçalho -->
+	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
+	<div id="cabecalho-container"></div>
 
-    <div class="layout-container">
-        <!-- Container vazio onde o JavaScript vai injetar o menu -->
-        <div id="menu-lateral-container"></div>
+	<div class="layout-container">
+		<!-- Container vazio onde o JavaScript vai injetar o menu -->
+		<div id="menu-lateral-container"></div>
 
-        <!-- CONTEÚDO PRINCIPAL (Home) -->
-        <main class="main-content conteudo">
-            <h1>Cadastrar Lote</h1>
-            <div class="bar">
-                <input id="busca" placeholder="Pesquisar lote...">
-                <button class="b red" id="excluir" type="button">Excluir</button>
-                <button class="b dk" id="atualizar" type="button">Atualizar</button>
-                <button class="b cad" id="btnNovoLote" type="button">+ Cadastrar lote</button>
-            </div>
-        <form id="f" autocomplete="off">
+		<!-- CONTEÚDO PRINCIPAL (Home) -->
+		<main class="main-content conteudo">
+			<h1>Cadastrar Lote</h1>
+			<div class="bar">
+				<input id="busca" placeholder="Pesquisar lote...">
+				<button class="b red" id="excluir" type="button">Excluir</button>
+				<button class="b dk" id="atualizar" type="button">Atualizar</button>
+				<button class="b cad" id="btnNovoLote" type="button">+ Cadastrar lote</button>
+			</div>
+			<form id="f" autocomplete="off">
 
-                <!-- Produto -->
-                <div class="full">
-                    <label for="produto">Produto:</label>
+				<!-- Produto -->
+				<div class="full">
+					<label for="produto">Produto:</label>
 
-                <select id="produto" required>
-                    <option value="">Selecione um produto</option>
-                </select>
-                </div>
+					<select id="produto" required>
+						<option value="">Selecione um produto</option>
+					</select>
+				</div>
 
-                <!-- Número do lote e quantidade -->
-                <div class="grid">
-                    <div class="f">
+				<!-- Número do lote e quantidade -->
+				<div class="grid">
+					<div class="f">
 
-                        <label for="numeroLote">
-                            Número do lote:
-                        </label>
+						<label for="numeroLote">
+							Número do lote:
+						</label>
 
-                        <input
-                            id="numeroLote"
-                            type="text"
-                            placeholder="Ex.: L2026-1001"
-                            required
-                        >
+						<input id="numeroLote" type="text" placeholder="Ex.: L2026-1001" required>
 
-                    </div>
+					</div>
 
-                    <div class="f">
-                        
-                        <label for="quantidade">Quantidade:</label>
-                        <input
-                        id="quantidade"
-                        type="number"
-                        min="1"
-                        required
-                        >
-                     </div>
+					<div class="f">
 
-                <!-- Data de vencimento -->
-                    <div class="f">
+						<label for="quantidade">Quantidade:</label>
+						<input id="quantidade" type="number" min="1" required>
+					</div>
 
-                        <label for="dataValidade">
-                            Data de vencimento:
-                        </label>
+					<!-- Data de vencimento -->
+					<div class="f">
 
-                        <input
-                            id="dataValidade"
-                            type="date"
-                            required
-                        >
+						<label for="dataValidade">
+							Data de vencimento:
+						</label>
 
-                    </div>
+						<input id="dataValidade" type="date" required>
 
-                <!-- Fornecedor -->
-                    <div class="f">
+					</div>
 
-                        <label for="fornecedor">
-                            Fornecedor:
-                        </label>
+					<!-- Fornecedor -->
+					<div class="f">
 
-                        <select id="fornecedor" required>
-                        <option value="">Selecione um fornecedor</option>
-                        </select>
+						<label for="fornecedor">
+							Fornecedor:
+						</label>
 
-                    </div>
+						<select id="fornecedor" required>
+							<option value="">Selecione um fornecedor</option>
+						</select>
 
-        </div>
+					</div>
 
-                    <!-- Botões -->
-                        <div class="acts">
-                        <button
-                        class="b dk"
-                        type="button"
-                        id="cancelar">
-                        Cancelar
-                    </button>
+				</div>
 
-                    <button
-                    class="b blue"
-                    type="submit">
-                    Salvar
-                    </button>
-    </div>
-</form>
+				<!-- Botões -->
+				<div class="acts">
+					<button class="b dk" type="button" id="cancelar">
+						Cancelar
+					</button>
 
-<div class="tbl">
-    <table>
-        <thead>
-            <tr>
-                <th>Produto</th>
-                <th>Lote</th>
-                <th>Quantidade</th>
-                <th>Data de vencimento</th>
-                <th>Número do lote</th>
-                <th>Fornecedor</th>
-            </tr>
-        </thead>
+					<button class="b blue" type="submit">
+						Salvar
+					</button>
+				</div>
+			</form>
 
-        <tbody id="lista"></tbody>
-    </table>
-</div>
+			<div class="tbl">
+				<table>
+					<thead>
+						<tr>
+							<th>Produto</th>
+							<th>Lote</th>
+							<th>Quantidade</th>
+							<th>Data de vencimento</th>
+							<th>Número do lote</th>
+							<th>Fornecedor</th>
+						</tr>
+					</thead>
 
-</main>
+					<tbody id="lista"></tbody>
+				</table>
+			</div>
 
-    <!-- JavaScript -->
-    <script src="lotescadastrar.js"></script>
-    <script src="../../assets/js/componentes/cabecalho.js"></script>
-    <script src="../../assets/js/componentes/menuLateral.js"></script>
+		</main>
+
+		<!-- JavaScript -->
+		<script src="lotescadastrar.js"></script>
+		<script src="../../assets/js/componentes/cabecalho.js"></script>
+		<script src="../../assets/js/componentes/menuLateral.js"></script>
 </body>
 
 </html>

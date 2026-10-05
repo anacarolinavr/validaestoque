@@ -3,95 +3,86 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<title>Lotes - ValidaEstoque</title>
+	<title>Lotes - ValidaEstoque</title>
 
-<link rel="stylesheet" href="lotes.css">
-<link rel="stylesheet" href="../../assets/css/styles.css">
+	<link rel="stylesheet" href="lotes.css">
+	<link rel="stylesheet" href="../../assets/css/styles.css">
 
-<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
-```
-
+	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
+	<!-- Cabeçalho -->
+	<div id="cabecalho-container"></div>
 
-```
-<!-- Cabeçalho -->
-<div id="cabecalho-container"></div>
+	<div class="layout-container">
 
-<div class="layout-container">
+		<!-- Menu lateral -->
+		<div id="menu-lateral-container"></div>
 
-    <!-- Menu lateral -->
-    <div id="menu-lateral-container"></div>
+		<!-- CONTEÚDO PRINCIPAL -->
+		<main class="main-content conteudo">
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="main-content conteudo">
+			<h2>Lotes</h2>
 
-        <h2>Lotes</h2>
+			<!-- Pesquisa e botões -->
+			<div class="acoes">
 
-        <!-- Pesquisa e botões -->
-        <div class="acoes">
+				<div class="pesquisa">
+					<input type="text" id="campoPesquisa" placeholder="Pesquisar lote...">
+				</div>
 
-            <div class="pesquisa">
-                <input 
-                    type="text" 
-                    id="campoPesquisa" 
-                    placeholder="Pesquisar lote..." 
-                >
-            </div>
+				<div class="botoes">
 
-            <div class="botoes">
+					<button id="btnAtualizar">
+						Atualizar
+					</button>
 
-                <button id="btnAtualizar">
-                    Atualizar
-                </button>
+					<button id="btnCadastrar" class="cad" onclick="window.location.href='lotescadastrar.html'">
+						+ Cadastrar lote
+					</button>
 
-                <button id="btnCadastrar" class="cad" onclick="window.location.href='lotescadastrar.html'">
-                    + Cadastrar lote
-                </button>
+				</div>
 
-            </div>
+			</div>
 
-        </div>
+			<!-- Mensagem -->
+			<div id="mensagem">
+				Nenhum lote encontrado
+			</div>
 
-        <!-- Mensagem -->
-        <div id="mensagem">
-            Nenhum lote encontrado
-        </div>
+			<!-- Tabela -->
+			<table>
 
-        <!-- Tabela -->
-        <table>
+				<thead>
+					<tr>
+						<th>Produto</th>
+						<th>Lote</th>
+						<th>Quantidade</th>
+						<th>Vencimento</th>
+						<th>Status</th>
+						<th class="coluna-acao"></th>
+						<th class="coluna-acao"></th>
+					</tr>
+				</thead>
 
-            <thead>
-                <tr>
-                    <th>Produto</th>
-                    <th>Lote</th>
-                    <th>Quantidade</th>
-                    <th>Vencimento</th>
-                    <th>Status</th>
-                    <th class="coluna-acao"></th>
-                    <th class="coluna-acao"></th>
-                </tr>
-            </thead>
+				<tbody id="listaLotes">
+					<!-- Lotes inseridos pelo JavaScript -->
+				</tbody>
 
-            <tbody id="listaLotes">
-                <!-- Lotes inseridos pelo JavaScript -->
-            </tbody>
+			</table>
 
-        </table>
+		</main>
 
-    </main>
+	</div>
 
-</div>
-
-<script src="lotes.js"></script>
-<script src="../../assets/js/componentes/cabecalho.js"></script>
-<script src="../../assets/js/componentes/menuLateral.js"></script>
-```
+	<script src="lotes.js"></script>
+	<script src="../../assets/js/componentes/cabecalho.js"></script>
+	<script src="../../assets/js/componentes/menuLateral.js"></script>
+	
 
 </body>
 

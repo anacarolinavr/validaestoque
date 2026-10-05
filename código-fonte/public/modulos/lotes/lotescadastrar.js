@@ -13,124 +13,124 @@ const loteId = urlParams.get("id");
 
 // CARREGAR PRODUTOS, FORNECEDORES E LOTES
 async function carregarAuxiliares() {
-    try {
-        const [resProdutos, resFornecedores, resLotes] = await Promise.all([
-            fetch(`${API_URL}/produtos`),
-            fetch(`${API_URL}/fornecedores`),
-            fetch(`${API_URL}/lotes`)
-        ]);
+	try {
+		const [resProdutos, resFornecedores, resLotes] = await Promise.all([
+			fetch(`${API_URL}/produtos`),
+			fetch(`${API_URL}/fornecedores`),
+			fetch(`${API_URL}/lotes`)
+		]);
 
-        if (!resProdutos.ok) {
-            throw new Error("Erro ao carregar produtos.");
-        }
+		if (!resProdutos.ok) {
+			throw new Error("Erro ao carregar produtos.");
+		}
 
-        if (!resFornecedores.ok) {
-            throw new Error("Erro ao carregar fornecedores.");
-        }
+		if (!resFornecedores.ok) {
+			throw new Error("Erro ao carregar fornecedores.");
+		}
 
-        if (!resLotes.ok) {
-            throw new Error("Erro ao carregar lotes.");
-        }
+		if (!resLotes.ok) {
+			throw new Error("Erro ao carregar lotes.");
+		}
 
-        produtosCarregados = await resProdutos.json();
-        fornecedoresCarregados = await resFornecedores.json();
-        lotesCarregados = await resLotes.json();
+		produtosCarregados = await resProdutos.json();
+		fornecedoresCarregados = await resFornecedores.json();
+		lotesCarregados = await resLotes.json();
 
-        preencherProdutos();
-        preencherFornecedores();
-        mostrarLotes();
+		preencherProdutos();
+		preencherFornecedores();
+		mostrarLotes();
 
-    } catch (erro) {
-        console.error("Erro ao carregar produtos, fornecedores e lotes:", erro);
+	} catch (erro) {
+		console.error("Erro ao carregar produtos, fornecedores e lotes:", erro);
 
-        alert(
-            "Não foi possível carregar produtos, fornecedores e lotes. " +
-            "Verifique se o JSON Server está funcionando em http://localhost:3000."
-        );
-    }
+		alert(
+			"Não foi possível carregar produtos, fornecedores e lotes. " +
+			"Verifique se o JSON Server está funcionando em http://localhost:3000."
+		);
+	}
 }
 
 // PREENCHER SELECT DE PRODUTOS
 function preencherProdutos() {
-    const selectProduto = $("produto");
+	const selectProduto = $("produto");
 
-    if (!selectProduto) return;
+	if (!selectProduto) return;
 
-    selectProduto.innerHTML = `
+	selectProduto.innerHTML = `
         <option value="">Selecione um produto</option>
     `;
 
-    produtosCarregados.forEach(produto => {
-        const option = document.createElement("option");
+	produtosCarregados.forEach(produto => {
+		const option = document.createElement("option");
 
-        option.value = produto.id;
-        option.textContent = produto.nome;
+		option.value = produto.id;
+		option.textContent = produto.nome;
 
-        selectProduto.appendChild(option);
-    });
+		selectProduto.appendChild(option);
+	});
 }
 
 // PREENCHER SELECT DE FORNECEDORES
 function preencherFornecedores() {
-    const selectFornecedor = $("fornecedor");
+	const selectFornecedor = $("fornecedor");
 
-    if (!selectFornecedor) return;
+	if (!selectFornecedor) return;
 
-    selectFornecedor.innerHTML = `
+	selectFornecedor.innerHTML = `
         <option value="">Selecione um fornecedor</option>
     `;
 
-    fornecedoresCarregados.forEach(fornecedor => {
-        const option = document.createElement("option");
+	fornecedoresCarregados.forEach(fornecedor => {
+		const option = document.createElement("option");
 
-        option.value = fornecedor.id;
+		option.value = fornecedor.id;
 
-        option.textContent =
-            fornecedor.razaoSocial ||
-            fornecedor.nome ||
-            fornecedor.id;
+		option.textContent =
+			fornecedor.razaoSocial ||
+			fornecedor.nome ||
+			fornecedor.id;
 
-        selectFornecedor.appendChild(option);
-    });
+		selectFornecedor.appendChild(option);
+	});
 }
 
 // FORMATAR DATA PARA DD/MM/AAAA
 function formatarData(data) {
-    if (!data) return "-";
+	if (!data) return "-";
 
-    const partes = data.split("-");
+	const partes = data.split("-");
 
-    if (partes.length !== 3) {
-        return data;
-    }
+	if (partes.length !== 3) {
+		return data;
+	}
 
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+	return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
 // MOSTRAR LOTES NA TABELA
 function mostrarLotes() {
-    const lista = $("lista");
+	const lista = $("lista");
 
-    if (!lista) return;
+	if (!lista) return;
 
-    lista.innerHTML = "";
+	lista.innerHTML = "";
 
-    lotesCarregados.forEach(lote => {
+	lotesCarregados.forEach(lote => {
 
-        // LOCALIZAR O PRODUTO DO LOTE
-        const produto = produtosCarregados.find(
-            item => item.id == lote.produtoId
-        );
+		// LOCALIZAR O PRODUTO DO LOTE
+		const produto = produtosCarregados.find(
+			item => item.id == lote.produtoId
+		);
 
-        // LOCALIZAR O FORNECEDOR DO LOTE
-        const fornecedor = fornecedoresCarregados.find(
-            item => item.id == lote.fornecedorId
-        );
+		// LOCALIZAR O FORNECEDOR DO LOTE
+		const fornecedor = fornecedoresCarregados.find(
+			item => item.id == lote.fornecedorId
+		);
 
-        // CRIAR LINHA DA TABELA
-        const linha = document.createElement("tr");
+		// CRIAR LINHA DA TABELA
+		const linha = document.createElement("tr");
 
-        linha.innerHTML = `
+		linha.innerHTML = `
             <td>${produto ? produto.nome : "-"}</td>
 
             <td>${lote.id}</td>
@@ -142,191 +142,190 @@ function mostrarLotes() {
             <td>${lote.numeroLote || "-"}</td>
 
             <td>
-                ${
-                    fornecedor
-                        ? (fornecedor.razaoSocial ||
-                           fornecedor.nome ||
-                           fornecedor.id)
-                        : "-"
-                }
+                ${fornecedor
+				? (fornecedor.razaoSocial ||
+					fornecedor.nome ||
+					fornecedor.id)
+				: "-"
+			}
             </td>
         `;
 
-        lista.appendChild(linha);
-    });
+		lista.appendChild(linha);
+	});
 }
 
 // OBTER DATA ATUAL
 function obterDataAtual() {
-    const hoje = new Date();
+	const hoje = new Date();
 
-    const ano = hoje.getFullYear();
-    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-    const dia = String(hoje.getDate()).padStart(2, "0");
+	const ano = hoje.getFullYear();
+	const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+	const dia = String(hoje.getDate()).padStart(2, "0");
 
-    return `${ano}-${mes}-${dia}`;
+	return `${ano}-${mes}-${dia}`;
 }
 
 // SALVAR OU ATUALIZAR LOTE
 async function salvarLote(evento) {
-    evento.preventDefault();
+	evento.preventDefault();
 
-    const produtoId = $("produto").value;
-    const fornecedorId = $("fornecedor").value;
-    const numeroLote = $("numeroLote").value.trim();
-    const quantidade = Number($("quantidade").value);
-    const dataValidade = $("dataValidade").value;
+	const produtoId = $("produto").value;
+	const fornecedorId = $("fornecedor").value;
+	const numeroLote = $("numeroLote").value.trim();
+	const quantidade = Number($("quantidade").value);
+	const dataValidade = $("dataValidade").value;
 
-    // VALIDAÇÕES
-    if (!produtoId) {
-        alert("Selecione um produto.");
-        return;
-    }
+	// VALIDAÇÕES
+	if (!produtoId) {
+		alert("Selecione um produto.");
+		return;
+	}
 
-    if (!fornecedorId) {
-        alert("Selecione um fornecedor.");
-        return;
-    }
+	if (!fornecedorId) {
+		alert("Selecione um fornecedor.");
+		return;
+	}
 
-    if (!numeroLote) {
-        alert("Informe o número do lote.");
-        return;
-    }
+	if (!numeroLote) {
+		alert("Informe o número do lote.");
+		return;
+	}
 
-    if (!quantidade || quantidade <= 0) {
-        alert("Informe uma quantidade válida.");
-        return;
-    }
+	if (!quantidade || quantidade <= 0) {
+		alert("Informe uma quantidade válida.");
+		return;
+	}
 
-    if (!dataValidade) {
-        alert("Informe a data de vencimento.");
-        return;
-    }
+	if (!dataValidade) {
+		alert("Informe a data de vencimento.");
+		return;
+	}
 
-    // OBJETO DO LOTE
-    const lote = {
-        produtoId: produtoId,
-        fornecedorId: fornecedorId,
-        numeroLote: numeroLote,
-        quantidade: quantidade,
-        dataEntrada: obterDataAtual(),
-        dataValidade: dataValidade
-    };
+	// OBJETO DO LOTE
+	const lote = {
+		produtoId: produtoId,
+		fornecedorId: fornecedorId,
+		numeroLote: numeroLote,
+		quantidade: quantidade,
+		dataEntrada: obterDataAtual(),
+		dataValidade: dataValidade
+	};
 
-    try {
-        let resposta;
+	try {
+		let resposta;
 
-        // SE EXISTE ID, ATUALIZA
-        if (loteId) {
+		// SE EXISTE ID, ATUALIZA
+		if (loteId) {
 
-            resposta = await fetch(`${API_URL}/lotes/${loteId}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(lote)
-            });
+			resposta = await fetch(`${API_URL}/lotes/${loteId}`, {
+				method: "PUT",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify(lote)
+			});
 
-        // SE NÃO EXISTE ID, CADASTRA
-        } else {
+			// SE NÃO EXISTE ID, CADASTRA
+		} else {
 
-            resposta = await fetch(`${API_URL}/lotes`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(lote)
-            });
-        }
+			resposta = await fetch(`${API_URL}/lotes`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify(lote)
+			});
+		}
 
-        if (!resposta.ok) {
-            throw new Error("Erro ao salvar lote.");
-        }
+		if (!resposta.ok) {
+			throw new Error("Erro ao salvar lote.");
+		}
 
-        alert(
-            loteId
-                ? "Lote atualizado com sucesso!"
-                : "Lote cadastrado com sucesso!"
-        );
+		alert(
+			loteId
+				? "Lote atualizado com sucesso!"
+				: "Lote cadastrado com sucesso!"
+		);
 
-        window.location.href = URL_LISTAGEM;
+		window.location.href = URL_LISTAGEM;
 
-    } catch (erro) {
-        console.error("Erro ao salvar lote:", erro);
+	} catch (erro) {
+		console.error("Erro ao salvar lote:", erro);
 
-        alert("Não foi possível salvar o lote.");
-    }
+		alert("Não foi possível salvar o lote.");
+	}
 }
 
 // CARREGAR LOTE PARA EDIÇÃO
 async function carregarLoteParaEdicao() {
-    if (!loteId) return;
+	if (!loteId) return;
 
-    try {
-        const resposta = await fetch(`${API_URL}/lotes/${loteId}`);
+	try {
+		const resposta = await fetch(`${API_URL}/lotes/${loteId}`);
 
-        if (!resposta.ok) {
-            throw new Error("Lote não encontrado.");
-        }
+		if (!resposta.ok) {
+			throw new Error("Lote não encontrado.");
+		}
 
-        const lote = await resposta.json();
+		const lote = await resposta.json();
 
-        $("produto").value = String(lote.produtoId);
-        $("fornecedor").value = String(lote.fornecedorId);
-        $("numeroLote").value = lote.numeroLote || "";
-        $("quantidade").value = lote.quantidade || "";
-        $("dataValidade").value = lote.dataValidade || "";
+		$("produto").value = String(lote.produtoId);
+		$("fornecedor").value = String(lote.fornecedorId);
+		$("numeroLote").value = lote.numeroLote || "";
+		$("quantidade").value = lote.quantidade || "";
+		$("dataValidade").value = lote.dataValidade || "";
 
-        const titulo = document.querySelector("h1");
+		const titulo = document.querySelector("h1");
 
-        if (titulo) {
-            titulo.textContent = "Editar Lote";
-        }
+		if (titulo) {
+			titulo.textContent = "Editar Lote";
+		}
 
-    } catch (erro) {
-        console.error("Erro ao carregar lote:", erro);
+	} catch (erro) {
+		console.error("Erro ao carregar lote:", erro);
 
-        alert("Não foi possível carregar o lote.");
-    }
+		alert("Não foi possível carregar o lote.");
+	}
 }
 
 // CANCELAR
 function cancelar() {
-    window.location.href = URL_LISTAGEM;
+	window.location.href = URL_LISTAGEM;
 }
 
 // NOVO CADASTRO
 function novoCadastro() {
-    window.location.href = "lotescadastrar.html";
+	window.location.href = "lotescadastrar.html";
 }
 
 // INICIALIZAÇÃO DA PÁGINA
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // Carrega produtos, fornecedores e lotes
-    await carregarAuxiliares();
+	// Carrega produtos, fornecedores e lotes
+	await carregarAuxiliares();
 
-    // Se estiver editando, carrega os dados do lote
-    await carregarLoteParaEdicao();
+	// Se estiver editando, carrega os dados do lote
+	await carregarLoteParaEdicao();
 
-    // FORMULÁRIO
-    const formulario = $("f");
+	// FORMULÁRIO
+	const formulario = $("f");
 
-    if (formulario) {
-        formulario.addEventListener("submit", salvarLote);
-    }
+	if (formulario) {
+		formulario.addEventListener("submit", salvarLote);
+	}
 
-    // BOTÃO CANCELAR
-    const btnCancelar = $("cancelar");
+	// BOTÃO CANCELAR
+	const btnCancelar = $("cancelar");
 
-    if (btnCancelar) {
-        btnCancelar.addEventListener("click", cancelar);
-    }
+	if (btnCancelar) {
+		btnCancelar.addEventListener("click", cancelar);
+	}
 
-    // BOTÃO NOVO
-    const btnNovo = $("novo");
+	// BOTÃO NOVO
+	const btnNovo = $("novo");
 
-    if (btnNovo) {
-        btnNovo.addEventListener("click", novoCadastro);
-    }
+	if (btnNovo) {
+		btnNovo.addEventListener("click", novoCadastro);
+	}
 });

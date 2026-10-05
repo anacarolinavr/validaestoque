@@ -2,83 +2,83 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cadastrar Produtos - ValidaEstoque</title>
+	<title>Cadastrar Produtos - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="cadastrar.css">
-    <link rel="stylesheet" href="../../assets/css/styles.css">
-    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="cadastrar.css">
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
-    <!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
-    <div id="cabecalho-container"></div>
+	<!-- Cabeçalho -->
+	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
+	<div id="cabecalho-container"></div>
 
-    <div class="layout-container">
-        <!-- Container vazio onde o JavaScript vai injetar o menu -->
-        <div id="menu-lateral-container"></div>
+	<div class="layout-container">
+		<!-- Container vazio onde o JavaScript vai injetar o menu -->
+		<div id="menu-lateral-container"></div>
 
-        <!-- CONTEÚDO PRINCIPAL (Home) -->
-        <main class="main-content conteudo">
-            <h1>Cadastrar Produto</h1>
-            <div class="bar">
-                <input id="busca" placeholder="Pesquisar categoria...">
-                <button class="b red" id="excluir" type="button">Excluir</button>
-                <button class="b dk" id="atualizar" type="button">Atualizar</button>
-                <button class="b cad" id="novo" type="button">+ Cadastrar produto</button>
-            </div>
-            <form id="f" autocomplete="off">
-                <div class="full"><label for="nome">Nome do produto:</label><input id="nome" required></div>
-                <div class="grid">
-                    <div class="f"><label for="cod">Código Interno:</label>
-                        <div class="with"><input id="cod" required><button type="button" class="sm"
-                                id="gerar">Gerar</button></div>
-                    </div>
-                    <div class="f"><label for="barras">Código de barras:</label>
-                        <div class="with"><input id="barras" inputmode="numeric"><button type="button" class="sm"
-                                id="leitor">Leitor</button></div>
-                    </div>
-                    <div class="f"><label for="atual">Estoque atual:</label><input id="atual" type="number" min="0"
-                            required></div>
-                    <div class="f"><label for="min">Estoque mínimo:</label><input id="min" type="number" min="0"
-                            required></div>
-                    <div class="f"><label for="cat">Categoria</label><input id="cat" list="cats" required><datalist
-                            id="cats"></datalist></div>
-                    <div class="f"><label for="preco">Preço de venda:</label><input id="preco" type="number" step="0.01"
-                            min="0" required></div>
-                    <div class="f"><label for="margem">Margem de lucro:</label><input id="margem" type="number"
-                            step="0.1" min="0" placeholder="%"></div>
-                    <div class="f"><label for="forn">Fornecedor</label><input id="forn"></div>
-                </div>
-                <div class="acts"><button class="b dk" type="button" id="cancelar">Cancelar</button><button
-                        class="b blue" type="submit">Salvar</button></div>
-            </form>
-            <div class="tbl">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nome</th>
-                            <th>Código</th>
-                            <th>Categoria</th>
-                            <th>Estoque</th>
-                            <th>Preço</th>
-                            <th>Fornecedor</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista"></tbody>
-                </table>
-            </div>
-        </main>
-    </div>
+		<!-- CONTEÚDO PRINCIPAL (Home) -->
+		<main class="main-content conteudo">
+			<h1>Cadastrar Produto</h1>
+			<div class="bar">
+				<input id="busca" placeholder="Pesquisar categoria...">
+				<button class="b red" id="excluir" type="button">Excluir</button>
+				<button class="b dk" id="atualizar" type="button">Atualizar</button>
+				<button class="b cad" id="novo" type="button">+ Cadastrar produto</button>
+			</div>
+			<form id="f" autocomplete="off">
+				<div class="full"><label for="nome">Nome do produto:</label><input id="nome" required></div>
+				<div class="grid">
+					<div class="f"><label for="cod">Código Interno:</label>
+						<div class="with"><input id="cod" required><button type="button" class="sm"
+								id="gerar">Gerar</button></div>
+					</div>
+					<div class="f"><label for="barras">Código de barras:</label>
+						<div class="with"><input id="barras" inputmode="numeric"><button type="button" class="sm"
+								id="leitor">Leitor</button></div>
+					</div>
+					<div class="f"><label for="atual">Estoque atual:</label><input id="atual" type="number" min="0"
+							required></div>
+					<div class="f"><label for="min">Estoque mínimo:</label><input id="min" type="number" min="0"
+							required></div>
+					<div class="f"><label for="cat">Categoria</label><input id="cat" list="cats" required><datalist
+							id="cats"></datalist></div>
+					<div class="f"><label for="preco">Preço de venda:</label><input id="preco" type="number" step="0.01"
+							min="0" required></div>
+					<div class="f"><label for="margem">Margem de lucro:</label><input id="margem" type="number"
+							step="0.1" min="0" placeholder="%"></div>
+					<div class="f"><label for="forn">Fornecedor</label><input id="forn"></div>
+				</div>
+				<div class="acts"><button class="b dk" type="button" id="cancelar">Cancelar</button><button
+						class="b blue" type="submit">Salvar</button></div>
+			</form>
+			<div class="tbl">
+				<table>
+					<thead>
+						<tr>
+							<th>Nome</th>
+							<th>Código</th>
+							<th>Categoria</th>
+							<th>Estoque</th>
+							<th>Preço</th>
+							<th>Fornecedor</th>
+						</tr>
+					</thead>
+					<tbody id="lista"></tbody>
+				</table>
+			</div>
+		</main>
+	</div>
 
-    <!-- JavaScript -->
-    <script src="cadastrar.js"></script>
-    <script src="../../assets/js/componentes/cabecalho.js"></script>
-    <script src="../../assets/js/componentes/menuLateral.js"></script>
+	<!-- JavaScript -->
+	<script src="cadastrar.js"></script>
+	<script src="../../assets/js/componentes/cabecalho.js"></script>
+	<script src="../../assets/js/componentes/menuLateral.js"></script>
 </body>
 
 </html>
