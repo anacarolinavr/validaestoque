@@ -42,18 +42,34 @@
       "cor": "#EF9F27"
     }
   ],
-  "fornecedores": [
-    {
-      "id": "1",
-      "razaoSocial": "Distribuidora Minas LTDA.",
-      "cnpj": "12.345.678/0001-90",
-      "telefone": "(31)99999-9999",
-      "email": "distri@gmail.com",
-      "categoriasFornecidas": [
-        1
-      ]
-    }
-  ],
+  
+"fornecedores": [
+  {
+    "id": "1",
+    "razaoSocial": "Distribuidora Minas LTDA.",
+    "cnpj": "12.345.678/0001-95",
+    "telefone": "(31) 99999-9999",
+    "email": "contato@distribuidoraminas.example",
+    "categoriasFornecidas": ["1"]
+  },
+  {
+    "id": "2",
+    "razaoSocial": "Padaria Exemplo LTDA.",
+    "cnpj": "23.456.789/0001-95",
+    "telefone": "(31) 98888-8888",
+    "email": "contato@padariaexemplo.example",
+    "categoriasFornecidas": ["2"]
+  },
+  {
+    "id": "3",
+    "razaoSocial": "Bebidas Exemplo LTDA.",
+    "cnpj": "34.567.890/0001-30",
+    "telefone": "(31) 97777-7777",
+    "email": "contato@bebidasexemplo.example",
+    "categoriasFornecidas": ["3"]
+  }
+],
+
   "produtos": [
     {
       "nome": "Arroz 5kg",
