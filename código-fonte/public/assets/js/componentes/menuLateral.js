@@ -43,7 +43,7 @@ function renderizarMenuLateral() {
                 </a>
                 
                 <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/promocoes')}" 
-                   href="#">
+                   href="${basePath}/modulos/promocoes/index.html">
                     Promoções <i class="fa-solid fa-chevron-right"></i>
                 </a>
                 
