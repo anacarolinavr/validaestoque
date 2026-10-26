@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fornecedores - ValidaEstoque</title>
+
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="fornecedor.css">
+</head>
+
+<body>
+    <!-- Cabeçalho Injetado via JS -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+        
+        <!-- Menu Lateral Injetado via JS -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+            <h2 class="titulo-pagina">Fornecedores</h2>
+
+            <!-- Pesquisa e botões -->
+            <div class="acoes">
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar fornecedores...">
+                </div>
+
+                <div class="botoes">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                        Atualizar
+                    </button>
+                    <!-- Botão para cadastrar fornecedor -->
+                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                        + Cadastrar fornecedor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mensagem quando não encontrar registros -->
+            <div id="mensagem" style="display: none;">
+                Nenhum fornecedor encontrado
+            </div>
+
+<!-- Tabela de Fornecedores -->
+<table>
+    <thead>
+        <tr>
+            <th>Razão Social</th>
+            <th>CNPJ</th>
+            <th>Telefone</th>
+            <th>Email</th>
+            <th>Categoria</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody id="listaFornecedores">
+        <!-- Os fornecedores serão inseridos pelo JavaScript -->
+    </tbody>
+</table>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+    
+    <!-- Script específico da tela de listagem -->
+    <script src="fornecedor.js"></script>
+</body>
+
+</html>
