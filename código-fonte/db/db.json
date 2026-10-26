@@ -1,235 +1,275 @@
 {
-  "usuarios": [
-    {
-      "id": "1",
-      "nome": "Fernanda Costa",
-      "email": "fernanda@validaestoque.com",
-      "senha": "123456",
-      "perfil": "gerente"
-    },
-    {
-      "id": "2",
-      "nome": "Luciano Pereira",
-      "email": "luciano@validaestoque.com",
-      "senha": "123456",
-      "perfil": "estoquista"
-    },
-    {
-      "login": "admin",
-      "senha": "admin",
-      "nome": "admin",
-      "email": "admin@admin.com",
-      "id": "5mUN5uUj7dE"
-    }
-  ],
-  "categorias": [
-    {
-      "id": "1",
-      "nome": "Cereais",
-      "descricao": "Grãos e cereais em geral",
-      "cor": "#C9A227"
-    },
-    {
-      "id": "2",
-      "nome": "Padaria",
-      "descricao": "Pães, bolos e salgados",
-      "cor": "#D85A30"
-    },
-    {
-      "id": "3",
-      "nome": "Bebidas",
-      "descricao": "Sucos, refrigerantes e água",
-      "cor": "#EF9F27"
-    }
-  ],
-  "fornecedores": [
-    {
-      "id": "1",
-      "razaoSocial": "Distribuidora Minas LTDA.",
-      "cnpj": "12.345.678/0001-90",
-      "telefone": "(31)99999-9999",
-      "email": "distri@gmail.com",
-      "categoriasFornecidas": [
-        1
-      ]
-    }
-  ],
-  "produtos": [
-    {
-      "nome": "Arroz 5kg",
-      "codigo": "PRD-O1BO85",
-      "codigoBarras": "7891234567890",
-      "estoqueAtual": 12,
-      "estoqueMinimo": 20,
-      "categoria": "cereais",
-      "precoVenda": 6,
-      "margemLucro": 12,
-      "fornecedorId": "1",
-      "fornecedor": "Distribuidora Minas LTDA.",
-      "id": "1"
-    },
-    {
-      "nome": "Feijão 1kg",
-      "codigo": "PRD-R7LNZD",
-      "codigoBarras": "7891111111111",
-      "estoqueAtual": 12326,
-      "estoqueMinimo": 15,
-      "categoriaId": "1",
-      "categoria": "Cereais",
-      "precoVenda": 8.5,
-      "margemLucro": 12,
-      "fornecedorId": "1",
-      "fornecedor": "Distribuidora Minas LTDA.",
-      "id": "3"
-    },
-    {
-      "id": "4",
-      "nome": "Refrigerante 2L",
-      "categoriaId": 3,
-      "fornecedorId": 1,
-      "codigoBarras": "7892222222222",
-      "precoCompra": 6,
-      "precoVenda": 9.5,
-      "unidadeMedida": "UN",
-      "estoqueMinimo": 10,
-      "ativo": true
-    },
-    {
-      "nome": "Fardo de Maçã",
-      "codigo": "PRD-A8LZKS",
-      "codigoBarras": "66377263827",
-      "estoqueAtual": 25,
-      "estoqueMinimo": 10,
-      "categoria": "Frutas",
-      "precoVenda": 40,
-      "margemLucro": 20,
-      "fornecedor": "Verdemar",
-      "id": "VwpxB9a_0M0"
-    },
-    {
-      "nome": "Pão Integral",
-      "codigo": "PRD-D722FF",
-      "codigoBarras": "023944532789041",
-      "estoqueAtual": 18,
-      "estoqueMinimo": 12,
-      "categoria": "Padaria",
-      "precoVenda": 18,
-      "margemLucro": 21,
-      "fornecedorId": "Pão Brasil",
-      "fornecedor": "Pão Brasil",
-      "id": "c1m89mUUpOU"
-    },
-    {
-      "nome": "Mexerica Ponkan",
-      "codigo": "PRD-NHGWOA",
-      "codigoBarras": "09890967",
-      "estoqueAtual": 69,
-      "estoqueMinimo": 26,
-      "categoriaId": "Frutas",
-      "categoria": "Frutas",
-      "precoVenda": 5.99,
-      "margemLucro": 7,
-      "fornecedorId": "FrutasBrasil",
-      "fornecedor": "FrutasBrasil",
-      "id": "SLWiW5Hh7K4"
-    },
-    {
-      "nome": "Teste produto",
-      "codigo": "PRD-NHGWOA",
-      "codigoBarras": "09890967",
-      "estoqueAtual": 69,
-      "estoqueMinimo": 26,
-      "categoriaId": "Frutas",
-      "categoria": "Frutas",
-      "precoVenda": 5.99,
-      "margemLucro": 7,
-      "fornecedorId": "FrutasBrasil",
-      "fornecedor": "FrutasBrasil",
-      "id": "2"
-    }
-  ],
-  "lotes": [
-    {
-      "id": "1",
-      "produtoId": 1,
-      "fornecedorId": 1,
-      "numeroLote": "L2026-0501",
-      "quantidade": 20,
-      "dataEntrada": "2026-05-01",
-      "dataValidade": "2026-09-23"
-    },
-    {
-      "produtoId": "2",
-      "fornecedorId": "1",
-      "numeroLote": "L2026-0810",
-      "quantidade": 10,
-      "dataEntrada": "2026-10-04",
-      "dataValidade": "2026-09-30",
-      "id": "2"
-    }
-  ],
-  "movimentacoes": [
-    {
-      "id": "1",
-      "produtoId": 1,
-      "loteId": 1,
-      "tipo": "entrada",
-      "motivo": "compra",
-      "quantidade": 20,
-      "data": "2026-05-01",
-      "observacao": "Compra inicial"
-    },
-    {
-      "id": "2",
-      "produtoId": 1,
-      "loteId": 1,
-      "tipo": "saida",
-      "motivo": "venda",
-      "quantidade": 5,
-      "data": "2026-09-10",
-      "observacao": "Venda balcão"
-    },
-    {
-      "id": "3",
-      "produtoId": 2,
-      "loteId": 2,
-      "tipo": "saida",
-      "motivo": "descarte_vencimento",
-      "quantidade": 2,
-      "data": "2026-09-28",
-      "observacao": "Lote vencido, descartado"
-    },
-    {
-      "id": "4",
-      "produtoId": 1,
-      "loteId": 1,
-      "tipo": "saida",
-      "motivo": "avaria",
-      "quantidade": 1,
-      "data": "2026-09-15",
-      "observacao": "Embalagem danificada"
-    }
-  ],
-  "promocoes": [
-    {
-      "id": "1",
-      "produtoId": 1,
-      "desconto": 20,
-      "dataInicio": "2026-09-08",
-      "dataFim": "2026-09-20",
-      "motivo": "Próximo do vencimento"
-    }
-  ],
-  "vendasPerdidas": [
-    {
-      "id": "1",
-      "produtoId": 2,
-      "quantidade": 3,
-      "valorEstimado": 26.97,
-      "data": "2026-09-30",
-      "motivo": "Produto indisponível",
-      "status": "pendente"
-    }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+	"usuarios": [
+		{
+			"id": "1",
+			"nome": "Fernanda Costa",
+			"email": "fernanda@validaestoque.com",
+			"senha": "123456",
+			"perfil": "gerente"
+		},
+		{
+			"id": "2",
+			"nome": "Luciano Pereira",
+			"email": "luciano@validaestoque.com",
+			"senha": "123456",
+			"perfil": "estoquista"
+		},
+		{
+			"login": "admin",
+			"senha": "admin",
+			"nome": "admin",
+			"email": "admin@admin.com",
+			"id": "5mUN5uUj7dE"
+		}
+	],
+	"categorias": [
+		{
+			"id": "1",
+			"nome": "Cereais",
+			"descricao": "Grãos e cereais em geral",
+			"cor": "#C9A227"
+		},
+		{
+			"id": "2",
+			"nome": "Padaria",
+			"descricao": "Pães, bolos e salgados",
+			"cor": "#D85A30"
+		},
+		{
+			"id": "3",
+			"nome": "Bebidas",
+			"descricao": "Sucos, refrigerantes e água",
+			"cor": "#EF9F27"
+		}
+	],
+	"fornecedores": [
+		{
+			"id": "1",
+			"razaoSocial": "Distribuidora Minas LTDA.",
+			"cnpj": "12.345.678/0001-90",
+			"telefone": "(31)99999-9999",
+			"email": "distri@gmail.com",
+			"categoriasFornecidas": [
+				1
+			]
+		}
+	],
+	"produtos": [
+		{
+			"nome": "Arroz 5kg",
+			"codigo": "PRD-O1BO85",
+			"codigoBarras": "7891234567890",
+			"estoqueAtual": 12,
+			"estoqueMinimo": 20,
+			"categoria": "cereais",
+			"precoVenda": 6,
+			"margemLucro": 12,
+			"fornecedorId": "1",
+			"fornecedor": "Distribuidora Minas LTDA.",
+			"id": "1"
+		},
+		{
+			"nome": "Feijão 1kg",
+			"codigo": "PRD-R7LNZD",
+			"codigoBarras": "7891111111111",
+			"estoqueAtual": 12326,
+			"estoqueMinimo": 15,
+			"categoriaId": "1",
+			"categoria": "Cereais",
+			"precoVenda": 8.5,
+			"margemLucro": 12,
+			"fornecedorId": "1",
+			"fornecedor": "Distribuidora Minas LTDA.",
+			"id": "3"
+		},
+		{
+			"id": "4",
+			"nome": "Refrigerante 2L",
+			"categoriaId": 3,
+			"fornecedorId": 1,
+			"codigoBarras": "7892222222222",
+			"precoCompra": 6,
+			"precoVenda": 9.5,
+			"unidadeMedida": "UN",
+			"estoqueMinimo": 10,
+			"ativo": true
+		},
+		{
+			"nome": "Fardo de Maçã",
+			"codigo": "PRD-A8LZKS",
+			"codigoBarras": "66377263827",
+			"estoqueAtual": 25,
+			"estoqueMinimo": 10,
+			"categoria": "Frutas",
+			"precoVenda": 40,
+			"margemLucro": 20,
+			"fornecedor": "Verdemar",
+			"id": "VwpxB9a_0M0"
+		},
+		{
+			"nome": "Pão Integral",
+			"codigo": "PRD-D722FF",
+			"codigoBarras": "023944532789041",
+			"estoqueAtual": 18,
+			"estoqueMinimo": 12,
+			"categoria": "Padaria",
+			"precoVenda": 18,
+			"margemLucro": 21,
+			"fornecedorId": "Pão Brasil",
+			"fornecedor": "Pão Brasil",
+			"id": "c1m89mUUpOU"
+		},
+		{
+			"nome": "Mexerica Ponkan",
+			"codigo": "PRD-NHGWOA",
+			"codigoBarras": "09890967",
+			"estoqueAtual": 69,
+			"estoqueMinimo": 26,
+			"categoriaId": "Frutas",
+			"categoria": "Frutas",
+			"precoVenda": 5.99,
+			"margemLucro": 7,
+			"fornecedorId": "FrutasBrasil",
+			"fornecedor": "FrutasBrasil",
+			"id": "SLWiW5Hh7K4"
+		},
+		{
+			"nome": "Teste produto",
+			"codigo": "PRD-NHGWOA",
+			"codigoBarras": "09890967",
+			"estoqueAtual": 69,
+			"estoqueMinimo": 26,
+			"categoriaId": "Frutas",
+			"categoria": "Frutas",
+			"precoVenda": 5.99,
+			"margemLucro": 7,
+			"fornecedorId": "FrutasBrasil",
+			"fornecedor": "FrutasBrasil",
+			"id": "2"
+		}
+	],
+	"lotes": [
+		{
+			"id": "1",
+			"produtoId": 1,
+			"fornecedorId": 1,
+			"numeroLote": "L2026-0501",
+			"quantidade": 20,
+			"dataEntrada": "2026-05-01",
+			"dataValidade": "2026-09-23"
+		},
+		{
+			"produtoId": "2",
+			"fornecedorId": "1",
+			"numeroLote": "L2026-0810",
+			"quantidade": 10,
+			"dataEntrada": "2026-10-04",
+			"dataValidade": "2026-09-30",
+			"id": "2"
+		}
+	],
+	"movimentacoes": [
+		{
+			"id": "1",
+			"produtoId": 1,
+			"loteId": 1,
+			"tipo": "entrada",
+			"motivo": "compra",
+			"quantidade": 20,
+			"data": "2026-05-01",
+			"observacao": "Compra inicial"
+		},
+		{
+			"id": "2",
+			"produtoId": 1,
+			"loteId": 1,
+			"tipo": "saida",
+			"motivo": "venda",
+			"quantidade": 5,
+			"data": "2026-09-10",
+			"observacao": "Venda balcão"
+		},
+		{
+			"id": "3",
+			"produtoId": 2,
+			"loteId": 2,
+			"tipo": "saida",
+			"motivo": "descarte_vencimento",
+			"quantidade": 2,
+			"data": "2026-09-28",
+			"observacao": "Lote vencido, descartado"
+		},
+		{
+			"id": "4",
+			"produtoId": 1,
+			"loteId": 1,
+			"tipo": "saida",
+			"motivo": "avaria",
+			"quantidade": 1,
+			"data": "2026-09-15",
+			"observacao": "Embalagem danificada"
+		}
+	],
+	"promocoes": [
+		{
+			"id": 1,
+			"produto": "Leite integral",
+			"lote": "L001",
+			"desconto": 20,
+			"preco": 4.80,
+			"periodo": {
+				"inicio": "2026-09-20",
+				"fim": "2026-12-25"
+			},
+			"status": "Ativa"
+		},
+		{
+			"id": 2,
+			"produto": "Iogurte natural",
+			"lote": "L002",
+			"desconto": 30,
+			"preco": 3.50,
+			"periodo": {
+				"inicio": "2026-11-28",
+				"fim": "2026-12-02"
+			},
+			"status": "Agendada"
+		},
+		{
+			"id": 3,
+			"produto": "Arroz integral",
+			"lote": "L003",
+			"desconto": 10,
+			"preco": 15.40,
+			"periodo": {
+				"inicio": "2026-09-10",
+				"fim": "2026-10-30"
+			},
+			"status": "Ativa"
+		},
+		{
+			"id": 4,
+			"produto": "Energético 2L",
+			"lote": "L004",
+			"desconto": 25,
+			"preco": 17.00,
+			"periodo": {
+				"inicio": "2026-10-30",
+				"fim": "2026-11-30"
+			},
+			"status": "Agendada"
+		}
+	],
+	"vendasPerdidas": [
+		{
+			"id": "1",
+			"produtoId": 2,
+			"quantidade": 3,
+			"valorEstimado": 26.97,
+			"data": "2026-09-30",
+			"motivo": "Produto indisponível",
+			"status": "pendente"
+		}
+	],
+	"$schema": "./node_modules/json-server/schema.json"
 }
