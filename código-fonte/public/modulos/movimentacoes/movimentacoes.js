@@ -1,20 +1,20 @@
-const API_URL = "http://localhost:3000";
-
-// Textos exibidos para os valores gravados no db.json
-const NOMES_TIPO = {
-    entrada: "Entrada",
-    saida: "Saída"
-};
-
-const NOMES_MOTIVO = {
-    compra: "Compra",
-    venda: "Venda",
-    descarte_vencimento: "Descarte por vencimento",
-    avaria: "Avaria",
-    consumo_interno: "Consumo interno"
-};
-
 document.addEventListener("DOMContentLoaded", function () {
+    const API_URL = "http://localhost:3000";
+
+    // Textos exibidos para os valores gravados no db.json
+    const NOMES_TIPO = {
+        entrada: "Entrada",
+        saida: "Saída"
+    };
+
+    const NOMES_MOTIVO = {
+        compra: "Compra",
+        venda: "Venda",
+        descarte_vencimento: "Descarte por vencimento",
+        avaria: "Avaria",
+        consumo_interno: "Consumo interno"
+    };
+
     const listaMovimentacoes = document.getElementById("listaMovimentacoes");
     const mensagem = document.getElementById("mensagem");
     const btnAtualizar = document.getElementById("btnAtualizar");
@@ -240,8 +240,7 @@ document.addEventListener("DOMContentLoaded", function () {
             celulaEditar.appendChild(btnEditar);
             linha.appendChild(celulaEditar);
 
-            // Coluna do botão Excluir: a exclusão é feita no formulário,
-            // porque precisa devolver a quantidade ao lote
+            // Coluna do botão Excluir
             const celulaExcluir = document.createElement("td");
             const btnExcluir = document.createElement("button");
 
@@ -251,8 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
             btnExcluir.setAttribute("aria-label", "Excluir movimentação");
 
             btnExcluir.addEventListener("click", function () {
-                window.location.href =
-                    `form.html?id=${encodeURIComponent(movimentacao.id)}&acao=excluir`;
+                excluirMovimentacao(movimentacao.id);
             });
 
             celulaExcluir.appendChild(btnExcluir);
@@ -270,6 +268,36 @@ document.addEventListener("DOMContentLoaded", function () {
         linha.appendChild(celula);
 
         return celula;
+    }
+
+    // Exclui uma movimentação após confirmação
+    async function excluirMovimentacao(id) {
+        const confirmar = window.confirm(
+            "Deseja realmente excluir esta movimentação?"
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch(
+                `${API_URL}/movimentacoes/${encodeURIComponent(id)}`,
+                { method: "DELETE" }
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível excluir a movimentação.");
+            }
+
+            await carregarMovimentacoes();
+            window.alert("Movimentação excluída com sucesso!");
+        } catch (erro) {
+            console.error("Erro ao excluir movimentação:", erro);
+            window.alert(
+                "Não foi possível excluir a movimentação. Verifique o servidor."
+            );
+        }
     }
 
     // Pesquisa e filtros atualizam a tabela na hora

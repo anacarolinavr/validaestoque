@@ -27,10 +27,10 @@
 
 			<!--
 				Esta página recebe da listagem (index.html):
-				  form.html                   -> nova movimentação
-				  form.html?id=X              -> editar a movimentação X
-				  form.html?id=X&acao=excluir -> excluir a movimentação X
-				A lógica (carregar selects, salvar, excluir e atualizar o saldo do lote)
+				  form.html      -> nova movimentação
+				  form.html?id=X -> editar a movimentação X
+				A exclusão é feita direto na listagem.
+				A lógica (carregar selects, salvar e atualizar o saldo do lote)
 				fica no script do formulário (form.js), ainda a ser criado.
 			-->
 			<h2 class="titulo-pagina" id="titulo-tela">Movimentação</h2>
@@ -93,7 +93,7 @@
 					<button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar"
 						onclick="window.location.href='index.html'">Cancelar</button>
 
-					<!-- Exibir apenas no modo edição/exclusão (quando a URL tiver ?id=) -->
+					<!-- Exibir apenas no modo edição (quando a URL tiver ?id=) -->
 					<button type="button" class="btn-padrao btn-vermelho btn-largo" id="btn-excluir" hidden>Excluir</button>
 
 					<button type="submit" class="btn-padrao btn-azul btn-largo">Salvar</button>
