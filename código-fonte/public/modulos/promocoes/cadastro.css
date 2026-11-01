@@ -76,7 +76,7 @@ h1 {
     margin-bottom: 55px;
 }
 
-.barra-acoes input {
+.barra-acoes select {
     flex: 1;
     min-width: 0;
 }
@@ -100,12 +100,12 @@ button {
     white-space: nowrap;
 }
 
-#btnExcluir {
-    background-color: #d11217;
+#btnEditar {
+    background-color: #4b5663;
 }
 
-#btnAtualizar {
-    background-color: #4b5663;
+#btnExcluir {
+    background-color: #d11217;
 }
 
 #btnCadastrar {
@@ -173,6 +173,10 @@ button:hover {
     .barra-acoes {
         flex-wrap: wrap;
         margin-bottom: 30px;
+    }
+
+    .barra-acoes select {
+        flex-basis: 100%;
     }
 
     .linha {

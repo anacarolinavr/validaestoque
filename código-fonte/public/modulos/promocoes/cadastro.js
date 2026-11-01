@@ -2,6 +2,7 @@
 const url = "http://localhost:3000";
 
 const formulario = document.getElementById("formPromocao");
+const selecionarPromocao = document.getElementById("selecionarPromocao");
 const produto = document.getElementById("produto");
 const descricao = document.getElementById("descricao");
 const desconto = document.getElementById("desconto");
@@ -17,10 +18,7 @@ let promocaoAtual = null;
 async function carregarProdutos() {
     try {
         const resposta = await fetch(url + "/produtos");
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao carregar produtos");
-        }
+        if (!resposta.ok) throw new Error();
 
         const produtos = await resposta.json();
 
@@ -33,68 +31,105 @@ async function carregarProdutos() {
             produto.appendChild(opcao);
         });
     } catch (erro) {
-        alert("Não foi possível carregar os produtos. Verifique o JSON Server.");
+        alert("Erro ao carregar produtos. Verifique o JSON Server.");
+    }
+}
+
+async function carregarPromocoes() {
+    try {
+        const resposta = await fetch(url + "/promocoes");
+        if (!resposta.ok) throw new Error();
+
+        const promocoes = await resposta.json();
+
+        selecionarPromocao.innerHTML =
+            '<option value="">Selecione uma promoção</option>';
+
+        promocoes.forEach(function(item) {
+            const opcao = document.createElement("option");
+            opcao.value = item.id;
+            opcao.textContent = item.produto + " - Promoção " + item.id;
+            selecionarPromocao.appendChild(opcao);
+        });
+    } catch (erro) {
+        alert("Erro ao carregar promoções. Verifique o JSON Server.");
     }
 }
 
 function limparFormulario() {
     formulario.reset();
+    selecionarPromocao.value = "";
+
     idPromocao = null;
     promocaoAtual = null;
-    status.value = "Ativa";
+
+    window.history.replaceState({}, "", window.location.pathname);
 }
 
-async function carregarPromocao() {
-    const parametros = new URLSearchParams(window.location.search);
-    const id = parametros.get("id");
-
-    if (id === null) {
+async function carregarPromocao(id) {
+    if (!id) {
+        alert("Selecione uma promoção para editar.");
         return;
     }
 
     try {
         const resposta = await fetch(url + "/promocoes/" + id);
-
-        if (!resposta.ok) {
-            throw new Error("Promoção não encontrada");
-        }
+        if (!resposta.ok) throw new Error();
 
         const promocao = await resposta.json();
 
         idPromocao = promocao.id;
         promocaoAtual = promocao;
 
-        if (promocao.produtoId) {
-            produto.value = promocao.produtoId;
-        } else {
+        produto.value = promocao.produtoId || "";
+
+        if (!produto.value && promocao.produto) {
             const opcoes = Array.from(produto.options);
+
             const encontrada = opcoes.find(function(opcao) {
                 return opcao.textContent === promocao.produto;
             });
 
             if (encontrada) {
                 produto.value = encontrada.value;
-            } else if (promocao.produto) {
-                const opcao = document.createElement("option");
-                opcao.value = "";
-                opcao.textContent = promocao.produto;
-                produto.appendChild(opcao);
-                produto.selectedIndex = produto.options.length - 1;
             }
         }
 
         descricao.value = promocao.descricao || "";
         desconto.value = promocao.desconto ?? "";
         precoOriginal.value = promocao.precoOriginal ?? "";
-        precoPromocional.value = promocao.precoPromocional ?? promocao.preco ?? "";
-        dataInicio.value = promocao.periodo?.inicio || promocao.dataInicio || "";
-        dataTermino.value = promocao.periodo?.fim || promocao.dataTermino || "";
+        precoPromocional.value =
+            promocao.precoPromocional ?? promocao.preco ?? "";
+
+        dataInicio.value = promocao.periodo?.inicio || "";
+        dataTermino.value = promocao.periodo?.fim || "";
         status.value = promocao.status || "Ativa";
+
+        selecionarPromocao.value = String(id);
+
+        window.history.replaceState(
+            {},
+            "",
+            window.location.pathname + "?id=" + id
+        );
 
     } catch (erro) {
         alert("Não foi possível carregar a promoção.");
     }
 }
+
+document.getElementById("btnCadastrar").addEventListener("click", function() {
+    limparFormulario();
+    produto.focus();
+});
+
+document.getElementById("btnEditar").addEventListener("click", function() {
+    carregarPromocao(selecionarPromocao.value);
+});
+
+document.getElementById("btnCancelar").addEventListener("click", function() {
+    limparFormulario();
+});
 
 formulario.addEventListener("submit", async function(evento) {
     evento.preventDefault();
@@ -104,15 +139,16 @@ formulario.addEventListener("submit", async function(evento) {
         return;
     }
 
-    const preco = Number(precoPromocional.value);
     const original = Number(precoOriginal.value);
+    const promocional = Number(precoPromocional.value);
 
-    if (preco > original) {
+    if (promocional > original) {
         alert("O preço promocional não pode ser maior que o preço original.");
         return;
     }
 
-    const nomeProduto = produto.options[produto.selectedIndex].textContent;
+    const nomeProduto =
+        produto.options[produto.selectedIndex].textContent;
 
     const dados = {
         produtoId: produto.value,
@@ -120,18 +156,14 @@ formulario.addEventListener("submit", async function(evento) {
         descricao: descricao.value,
         desconto: Number(desconto.value),
         precoOriginal: original,
-        precoPromocional: preco,
-        preco: preco,
+        precoPromocional: promocional,
+        preco: promocional,
         periodo: {
             inicio: dataInicio.value,
             fim: dataTermino.value
         },
         status: status.value
     };
-
-    if (promocaoAtual) {
-        Object.assign(dados, promocaoAtual, dados);
-    }
 
     try {
         let resposta;
@@ -145,33 +177,41 @@ formulario.addEventListener("submit", async function(evento) {
                 body: JSON.stringify(dados)
             });
         } else {
+            const dadosAtualizados = {
+                ...promocaoAtual,
+                ...dados
+            };
+
             resposta = await fetch(url + "/promocoes/" + idPromocao, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(dados)
+                body: JSON.stringify(dadosAtualizados)
             });
         }
 
-        if (!resposta.ok) {
-            throw new Error("Erro ao salvar promoção");
+        if (!resposta.ok) throw new Error();
+
+        if (idPromocao === null) {
+            alert("Promoção cadastrada com sucesso!");
+        } else {
+            alert("Promoção atualizada com sucesso!");
         }
 
-        alert(idPromocao === null
-            ? "Promoção cadastrada com sucesso!"
-            : "Promoção atualizada com sucesso!");
-
         limparFormulario();
+        await carregarPromocoes();
 
     } catch (erro) {
-        alert("Não foi possível salvar a promoção. Verifique o JSON Server.");
+        alert("Não foi possível salvar a promoção.");
     }
 });
 
 document.getElementById("btnExcluir").addEventListener("click", async function() {
-    if (idPromocao === null) {
-        alert("Abra uma promoção existente para excluí-la.");
+    const id = selecionarPromocao.value || idPromocao;
+
+    if (!id) {
+        alert("Selecione uma promoção para excluir.");
         return;
     }
 
@@ -180,39 +220,32 @@ document.getElementById("btnExcluir").addEventListener("click", async function()
     }
 
     try {
-        const resposta = await fetch(url + "/promocoes/" + idPromocao, {
+        const resposta = await fetch(url + "/promocoes/" + id, {
             method: "DELETE"
         });
 
-        if (!resposta.ok) {
-            throw new Error("Erro ao excluir promoção");
-        }
+        if (!resposta.ok) throw new Error();
 
         alert("Promoção excluída com sucesso!");
+
         limparFormulario();
+        await carregarPromocoes();
 
     } catch (erro) {
         alert("Não foi possível excluir a promoção.");
     }
 });
 
-document.getElementById("btnCadastrar").addEventListener("click", function() {
-    limparFormulario();
-    window.history.replaceState({}, "", window.location.pathname);
-});
-
-document.getElementById("btnCancelar").addEventListener("click", function() {
-    limparFormulario();
-});
-
-document.getElementById("btnAtualizar").addEventListener("click", async function() {
-    await carregarProdutos();
-    await carregarPromocao();
-});
-
 async function iniciar() {
     await carregarProdutos();
-    await carregarPromocao();
+    await carregarPromocoes();
+
+    const parametros = new URLSearchParams(window.location.search);
+    const id = parametros.get("id");
+
+    if (id) {
+        await carregarPromocao(id);
+    }
 }
 
 iniciar();

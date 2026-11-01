@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Promoções - ValidaEstoque</title>
+    <title>Promoções - ValidaEstoque</title>
     <link rel="stylesheet" href="cadastro.css">
+    <script src="cadastro.js" defer></script>
 </head>
 <body>
 
@@ -15,7 +16,7 @@
 
     <div class="container">
 
-        <nav class="menu">
+        <aside class="menu">
             <div class="menu-titulo">Menu</div>
 
             <ul>
@@ -27,71 +28,83 @@
                 <li class="selecionado">Promoções</li>
                 <li>Relatórios</li>
             </ul>
-        </nav>
+        </aside>
 
         <main>
             <h1>Promoção</h1>
 
             <div class="barra-acoes">
-                <input type="text" id="pesquisa"
-                    placeholder="Pesquisar promoções ou produto...">
+                <select id="selecionarPromocao">
+                    <option value="">Selecione uma promoção</option>
+                </select>
 
+                <button type="button" id="btnEditar">Editar</button>
                 <button type="button" id="btnExcluir">Excluir</button>
-                <button type="button" id="btnAtualizar">Atualizar</button>
-                <button type="button" id="btnCadastrar">+ Cadastrar promoção</button>
+                <button type="button" id="btnCadastrar">
+                    + Cadastrar promoção
+                </button>
             </div>
 
             <form id="formPromocao">
 
                 <div class="linha">
                     <div class="campo">
-                        <label for="produto">Produto:</label>
+                        <label for="produto">Produto</label>
                         <select id="produto" required>
                             <option value="">Selecione um produto</option>
                         </select>
                     </div>
+                </div>
 
+                <div class="linha">
                     <div class="campo">
-                        <label for="descricao">Descrição:</label>
-                        <input type="text" id="descricao" required>
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao"
+                            placeholder="Descrição da promoção">
                     </div>
                 </div>
 
                 <div class="linha">
                     <div class="campo">
-                        <label for="desconto">Desconto (%):</label>
-                        <input type="number" id="desconto" min="0" max="100" required>
+                        <label for="desconto">Desconto (%)</label>
+                        <input type="number" id="desconto"
+                            min="0" max="100" step="0.01" required>
                     </div>
 
                     <div class="campo">
-                        <label for="precoOriginal">Preço Original:</label>
-                        <input type="number" id="precoOriginal" min="0" step="0.01" required>
+                        <label for="precoOriginal">Preço original (R$)</label>
+                        <input type="number" id="precoOriginal"
+                            min="0" step="0.01" required>
                     </div>
 
                     <div class="campo">
-                        <label for="precoPromocional">Preço promocional:</label>
-                        <input type="number" id="precoPromocional" min="0" step="0.01" required>
+                        <label for="precoPromocional">Preço promocional (R$)</label>
+                        <input type="number" id="precoPromocional"
+                            min="0" step="0.01" required>
                     </div>
                 </div>
 
                 <div class="linha">
                     <div class="campo">
-                        <label for="dataInicio">Data de início:</label>
+                        <label for="dataInicio">Data de início</label>
                         <input type="date" id="dataInicio" required>
                     </div>
 
                     <div class="campo">
-                        <label for="dataTermino">Data de término:</label>
+                        <label for="dataTermino">Data de término</label>
                         <input type="date" id="dataTermino" required>
                     </div>
                 </div>
 
-                <div class="campo campo-status">
-                    <label for="status">Status:</label>
-                    <select id="status">
-                        <option value="Ativa">Ativa</option>
-                        <option value="Encerrada">Encerrada</option>
-                    </select>
+                <div class="linha">
+                    <div class="campo campo-status">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="Ativa">Ativa</option>
+                            <option value="Agendada">Agendada</option>
+                            <option value="Encerrada">Encerrada</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="botoes-formulario">
@@ -101,9 +114,7 @@
 
             </form>
         </main>
-
     </div>
 
-    <script src="cadastro.js"></script>
 </body>
 </html>
