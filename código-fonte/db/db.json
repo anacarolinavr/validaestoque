@@ -44,14 +44,24 @@
   ],
   "fornecedores": [
     {
+      "id": "1",
+      "razaoSocial": "Distribuidora Minas LTDA.",
+      "cnpj": "12.345.678/0001-95",
+      "telefone": "(31) 99999-9999",
+      "email": "contato@distribuidoraminas.example",
+      "categoriasFornecidas": [
+        "1"
+      ]
+    },
+    {
+      "id": "2",
       "razaoSocial": "Padaria Exemplo LTDA.",
       "cnpj": "23.456.789/0001-95",
       "telefone": "(31) 98888-8888",
       "email": "contato@padariaexemplo.example",
       "categoriasFornecidas": [
         "2"
-      ],
-      "id": "2"
+      ]
     },
     {
       "id": "3",
@@ -128,6 +138,34 @@
       "fornecedorId": "Pão Brasil",
       "fornecedor": "Pão Brasil",
       "id": "c1m89mUUpOU"
+    },
+    {
+      "nome": "Mexerica Ponkan",
+      "codigo": "PRD-NHGWOA",
+      "codigoBarras": "09890967",
+      "estoqueAtual": 69,
+      "estoqueMinimo": 26,
+      "categoriaId": "Frutas",
+      "categoria": "Frutas",
+      "precoVenda": 5.99,
+      "margemLucro": 7,
+      "fornecedorId": "FrutasBrasil",
+      "fornecedor": "FrutasBrasil",
+      "id": "SLWiW5Hh7K4"
+    },
+    {
+      "nome": "Teste produto",
+      "codigo": "PRD-NHGWOA",
+      "codigoBarras": "09890967",
+      "estoqueAtual": 69,
+      "estoqueMinimo": 26,
+      "categoriaId": "Frutas",
+      "categoria": "Frutas",
+      "precoVenda": 5.99,
+      "margemLucro": 7,
+      "fornecedorId": "FrutasBrasil",
+      "fornecedor": "FrutasBrasil",
+      "id": "2"
     }
   ],
   "lotes": [
@@ -198,7 +236,7 @@
       "produto": "Leite integral",
       "lote": "L001",
       "desconto": 20,
-      "preco": 4.8,
+      "preco": 4.80,
       "periodo": {
         "inicio": "2026-09-20",
         "fim": "2026-12-25"
@@ -210,7 +248,7 @@
       "produto": "Iogurte natural",
       "lote": "L002",
       "desconto": 30,
-      "preco": 3.5,
+      "preco": 3.50,
       "periodo": {
         "inicio": "2026-11-28",
         "fim": "2026-12-02"
@@ -222,7 +260,7 @@
       "produto": "Arroz integral",
       "lote": "L003",
       "desconto": 10,
-      "preco": 15.4,
+      "preco": 15.40,
       "periodo": {
         "inicio": "2026-09-10",
         "fim": "2026-10-30"
@@ -234,7 +272,7 @@
       "produto": "Energético 2L",
       "lote": "L004",
       "desconto": 25,
-      "preco": 17,
+      "preco": 17.00,
       "periodo": {
         "inicio": "2026-10-30",
         "fim": "2026-11-30"
