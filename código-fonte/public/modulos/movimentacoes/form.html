@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Movimentação - ValidaEstoque</title>
+
+	<!-- FontAwesome -->
+	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+	<!-- CSS Global (inclui o CSS padrão de formulário) -->
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body>
+	<!-- Cabeçalho Injetado via JS -->
+	<div id="cabecalho-container"></div>
+
+	<div class="layout-container">
+
+		<!-- Menu Lateral Injetado via JS -->
+		<div id="menu-lateral-container"></div>
+
+		<!-- CONTEÚDO PRINCIPAL -->
+		<main class="main-content">
+
+			<!--
+				Esta página recebe da listagem (index.html):
+				  form.html      -> nova movimentação
+				  form.html?id=X -> editar a movimentação X
+				A exclusão é feita direto na listagem.
+				A lógica (carregar selects, salvar e atualizar o saldo do lote)
+				fica no script do formulário (form.js), ainda a ser criado.
+			-->
+			<h2 class="titulo-pagina" id="titulo-tela">Movimentação</h2>
+
+			<!-- Formulário -->
+			<form id="form-movimentacao" class="formulario-padrao">
+
+				<div class="form-group">
+					<label for="produto" class="form-label">Produto:</label>
+					<select id="produto" name="produtoId" class="form-control" required>
+						<option value="">Selecione um produto</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="lote" class="form-label">Lote:</label>
+					<select id="lote" name="loteId" class="form-control" required>
+						<option value="">Selecione um lote</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="tipo" class="form-label">Tipo:</label>
+					<select id="tipo" name="tipo" class="form-control" required>
+						<option value="">Selecione o tipo</option>
+						<option value="entrada">Entrada</option>
+						<option value="saida">Saída</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="motivo" class="form-label">Motivo:</label>
+					<select id="motivo" name="motivo" class="form-control" required>
+						<option value="">Selecione o motivo</option>
+						<option value="compra">Compra</option>
+						<option value="venda">Venda</option>
+						<option value="descarte_vencimento">Descarte por vencimento</option>
+						<option value="avaria">Avaria</option>
+						<option value="consumo_interno">Consumo interno</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="quantidade" class="form-label">Quantidade:</label>
+					<input type="number" id="quantidade" name="quantidade" class="form-control" min="1" required>
+				</div>
+
+				<div class="form-group">
+					<label for="data" class="form-label">Data:</label>
+					<input type="date" id="data" name="data" class="form-control" required>
+				</div>
+
+				<div class="form-group">
+					<label for="observacao" class="form-label">Observação:</label>
+					<input type="text" id="observacao" name="observacao" class="form-control">
+				</div>
+
+				<!-- Rodapé do Formulário -->
+				<div class="form-rodape">
+					<button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar"
+						onclick="window.location.href='index.html'">Cancelar</button>
+
+					<!-- Exibir apenas no modo edição (quando a URL tiver ?id=) -->
+					<button type="button" class="btn-padrao btn-vermelho btn-largo" id="btn-excluir" hidden>Excluir</button>
+
+					<button type="submit" class="btn-padrao btn-azul btn-largo">Salvar</button>
+				</div>
+
+			</form>
+		</main>
+	</div>
+
+	<!-- Scripts de Autenticação e Componentes -->
+	<script src="../../assets/js/login.js"></script>
+	<script src="../../assets/js/componentes/cabecalho.js"></script>
+	<script src="../../assets/js/componentes/menuLateral.js"></script>
+</body>
+
+</html>
