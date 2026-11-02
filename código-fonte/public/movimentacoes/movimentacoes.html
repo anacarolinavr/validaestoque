@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movimentações de Estoque - ValidaEstoque</title>
+    
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="movimentacoes.css">
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Cabeçalho do sistema -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content conteudo">
+
+            <h1>Movimentações de Estoque</h1>
+            <form id="formMovimentacao">
+                <label for="movimentacaoId">Movimentação cadastrada:</label>
+
+<select id="movimentacaoId">
+    <option value="">Selecione uma movimentação</option>
+</select>
+
+    <label for="produto">Produto:</label>
+    <select id="produto" required>
+        <option value="">Selecione um produto</option>
+        <option value="1">Produto de teste</option>
+    </select>
+
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" required>
+        <option value="">Selecione</option>
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+    </select>
+
+    <label for="quantidade">Quantidade:</label>
+    <input type="number" id="quantidade" min="1" required>
+
+    <label for="data">Data:</label>
+    <input type="date" id="data" required>
+
+    <label for="motivo">Motivo:</label>
+    <select id="motivo" required>
+        <option value="">Selecione</option>
+        <option value="compra">Compra</option>
+        <option value="venda">Venda</option>
+        <option value="descarte">Descarte</option>
+        <option value="avaria">Avaria</option>
+    </select>
+    <div class="acts">
+    <button type="submit" class="b blue" id="cadastrar">
+        Cadastrar
+    </button>
+
+    <button type="button" class="b dk" id="alterar">
+        Alterar
+    </button>
+
+    <button type="button" class="b red" id="excluir">
+        Excluir
+    </button>
+
+    <button type="reset" class="b dk" id="limpar">
+        Limpar
+    </button>
+</div>
+
+</form>
+
+<h2>Movimentações Cadastradas</h2>
+<label for="pesquisa">Pesquisar movimentações:</label>
+
+<input
+    type="text"
+    id="pesquisa"
+    placeholder="Digite o nome do produto, tipo ou motivo..."
+>
+<label for="ordenacao">Ordenar por quantidade:</label>
+
+<select id="ordenacao">
+    <option value="">Ordem original</option>
+    <option value="crescente">Menor para maior</option>
+    <option value="decrescente">Maior para menor</option>
+</select>
+<table id="tabelaMovimentacoes">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Tipo</th>
+            <th>Quantidade</th>
+            <th>Data</th>
+            <th>Motivo</th>
+        </tr>
+    </thead>
+
+    <tbody id="corpoTabela">
+    </tbody>
+</table>
+
+        </main>
+
+    </div>
+
+    <!-- Componentes compartilhados -->
+     <script src="movimentacoes.js"></script>
+    <script src="../assets/js/componentes/cabecalho.js"></script>
+    <script src="../assets/js/componentes/menuLateral.js"></script>
+
+</body>
+</html>
