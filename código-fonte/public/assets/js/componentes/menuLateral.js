@@ -38,7 +38,7 @@ function renderizarMenuLateral() {
                 </a>
                 
                 <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/fornecedores')}" 
-                   href="#">
+                   href="${basePath}/modulos/fornecedores/fornecedor.html">
                     Fornecedores <i class="fa-solid fa-chevron-right"></i>
                 </a>
                 
