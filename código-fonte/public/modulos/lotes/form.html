@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lotes - ValidaEstoque</title>
+
+    <!-- FontAwesome -->
+    <script
+        src="https://kit.fontawesome.com/ec3a3fcdd8.js"
+        crossorigin="anonymous">
+    </script>
+
+    <!-- CSS global do projeto -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/styles.css"
+    >
+
+    <!-- CSS específico do formulário de lotes -->
+    <link
+        rel="stylesheet"
+        href="form.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- CABEÇALHO -->
+    <!-- ========================================= -->
+
+    <div id="cabecalho-container"></div>
+
+
+    <div class="layout-container">
+
+
+        <!-- ========================================= -->
+        <!-- MENU LATERAL -->
+        <!-- ========================================= -->
+
+        <div id="menu-lateral-container"></div>
+
+
+        <!-- ========================================= -->
+        <!-- CONTEÚDO PRINCIPAL -->
+        <!-- ========================================= -->
+
+        <main class="main-content">
+
+
+            <!-- TÍTULO -->
+
+            <h2
+                class="titulo-pagina"
+                id="titulo-tela"
+            >
+                Lotes
+            </h2>
+
+
+            <!-- ========================================= -->
+            <!-- BARRA SUPERIOR -->
+            <!-- ========================================= -->
+
+            <div class="barra-acoes">
+
+
+                <!-- Pesquisa -->
+
+                <div class="pesquisa-box">
+
+                    <input
+                        type="text"
+                        id="campoPesquisa"
+                        placeholder="Pesquisar lote ou produto..."
+                        class="input-padrao"
+                    >
+
+                </div>
+
+
+                <!-- Botões -->
+
+                <div class="botoes-acao">
+
+                    <button
+                        type="button"
+                        id="btn-atualizar"
+                        class="btn-padrao btn-cinza-escuro"
+                    >
+                        Atualizar
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="btn-cadastrar"
+                        class="btn-padrao btn-vermelho"
+                    >
+                        + Cadastrar Lote
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- FORMULÁRIO DE LOTE -->
+            <!-- ========================================= -->
+
+            <form
+                id="form-lote"
+                class="formulario-padrao"
+            >
+
+
+                <!-- PRODUTO -->
+
+                <div class="form-group">
+
+                    <label
+                        for="produto"
+                        class="form-label"
+                    >
+                        Produto:
+                    </label>
+
+
+                    <select
+                        id="produto"
+                        name="produtoId"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Selecionar produto
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- ========================================= -->
+                <!-- NÚMERO DO LOTE + QUANTIDADE -->
+                <!-- ========================================= -->
+
+                <div class="form-linha">
+
+
+                    <!-- Número do lote -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="numeroLote"
+                            class="form-label"
+                        >
+                            Número do lote:
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="numeroLote"
+                            name="numeroLote"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Quantidade -->
+
+                    <div class="form-group">
+
+                        <label
+                            for="quantidade"
+                            class="form-label"
+                        >
+                            Quantidade:
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="quantidade"
+                            name="quantidade"
+                            class="form-control"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ========================================= -->
+                <!-- DATA DE VENCIMENTO -->
+                <!-- ========================================= -->
+
+                <div class="form-group">
+
+                    <label
+                        for="dataValidade"
+                        class="form-label"
+                    >
+                        Data de vencimento:
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="dataValidade"
+                        name="dataValidade"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- ========================================= -->
+                <!-- FORNECEDOR -->
+                <!-- ========================================= -->
+
+                <div class="form-group">
+
+                    <label
+                        for="fornecedor"
+                        class="form-label"
+                    >
+                        Fornecedor:
+                    </label>
+
+
+                    <select
+                        id="fornecedor"
+                        name="fornecedorId"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Selecionar fornecedor
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- ========================================= -->
+                <!-- BOTÕES INFERIORES -->
+                <!-- ========================================= -->
+
+                <div class="form-rodape">
+
+
+                    <!-- Cancelar -->
+
+                    <button
+                        type="button"
+                        id="btn-cancelar"
+                        class="btn-padrao btn-cinza-escuro btn-largo"
+                    >
+                        Cancelar
+                    </button>
+
+
+                    <!-- Salvar -->
+
+                    <button
+                        type="submit"
+                        id="btn-salvar"
+                        class="btn-padrao btn-azul btn-largo"
+                    >
+                        Salvar
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+
+
+    <!-- Login -->
+    <script src="../../assets/js/login.js"></script>
+
+
+    <!-- Cabeçalho -->
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+
+
+    <!-- Menu lateral -->
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+
+    <!-- JavaScript do formulário de lotes -->
+    <script src="form.js"></script>
+
+
+</body>
+
+</html>

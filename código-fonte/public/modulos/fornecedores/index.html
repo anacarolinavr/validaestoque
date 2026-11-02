@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fornecedores - ValidaEstoque</title>
+
+    <link rel="stylesheet" href="fornecedores.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+   
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <div id="menu-lateral-container"></div>
+
+        
+        <main class="main-content conteudo">
+
+            <h2>Cadastrar Fornecedores</h2>
+
+            
+            <div class="acoes">
+
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa"
+                        placeholder="Pesquisar fornecedores...">
+                </div>
+
+                <div class="botoes">
+
+                    <button id="btnAtualizar" type="button">
+                        Atualizar
+                    </button>
+
+                    <button id="btnCadastrar" type="button">
+                        + Cadastrar Fornecedor
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Formulário -->
+            <form id="formFornecedor" hidden>
+
+                <div class="campo">
+                    <label for="razaoSocial">Razão Social:</label>
+                    <input type="text" id="razaoSocial" required>
+                </div>
+
+                <div class="grid-form">
+
+                    <div class="campo">
+                        <label for="cnpj">CNPJ:</label>
+                        <input type="text" id="cnpj" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria:</label>
+
+                        <select id="categoria" required>
+                            <option value="">
+                                Selecione uma categoria
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="acoes-form">
+                    <button type="button" id="btnCancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="btnSalvar">
+                        Salvar
+                    </button>
+                </div>
+
+            </form>
+
+           
+            <div id="mensagem" hidden>
+                Nenhum fornecedor encontrado
+            </div>
+
+            
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Razão Social</th>
+                            <th>CNPJ</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaFornecedores">
+                        <!-- Inserido pelo JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="fornecedores.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+</body>
+</html>
