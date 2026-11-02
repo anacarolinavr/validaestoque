@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_FORNECEDOR_URL = "http://localhost:3000";
 
 document.addEventListener("DOMContentLoaded", function () {
     const listaFornecedores = document.getElementById("listaFornecedores");
@@ -14,8 +14,8 @@ async function carregarFornecedores() {
     try {
         const [respostaFornecedores, respostaCategorias] =
             await Promise.all([
-                fetch(`${API_URL}/fornecedores`),
-                fetch(`${API_URL}/categorias`)
+                fetch(`${API_FORNECEDOR_URL}/fornecedores`),
+                fetch(`${API_FORNECEDOR_URL}/categorias`)
     ]);
 
         if (!respostaFornecedores.ok || !respostaCategorias.ok) {
@@ -158,7 +158,7 @@ async function carregarFornecedores() {
 
         try {
             const resposta = await fetch(
-                `${API_URL}/fornecedores/${encodeURIComponent(id)}`,
+                `${API_FORNECEDOR_URL}/fornecedores/${encodeURIComponent(id)}`,
                     { method: "DELETE" }
             );
 
