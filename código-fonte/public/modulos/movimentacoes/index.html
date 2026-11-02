@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentações - ValidaEstoque</title>
+
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="movimentacoes.css">
+</head>
+
+<body>
+    <!-- Cabeçalho Injetado via JS -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu Lateral Injetado via JS -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+            <h2 class="titulo-pagina">Movimentações</h2>
+
+            <!-- Pesquisa e botões -->
+            <div class="acoes">
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar lote...">
+                </div>
+
+                <div class="botoes">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                        Atualizar
+                    </button>
+                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                        + Cadastrar movimentação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtros">
+                <div class="filtro">
+                    <label for="filtroTipo">Tipo</label>
+                    <select id="filtroTipo">
+                        <option value="">Todos</option>
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                </div>
+
+                <div class="filtro">
+                    <label for="filtroProduto">Produto</label>
+                    <select id="filtroProduto">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="filtro">
+                    <label for="filtroLote">Lote</label>
+                    <select id="filtroLote">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="filtro filtro-data">
+                    <span class="filtro-titulo">Data</span>
+                    <div class="filtro-periodo">
+                        <label class="rotulo-periodo">
+                            De <input type="date" id="filtroDataInicio">
+                        </label>
+                        <label class="rotulo-periodo">
+                            Até <input type="date" id="filtroDataFim">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagem quando não encontrar registros -->
+            <div id="mensagem" style="display: none;">
+                Nenhuma movimentação encontrada
+            </div>
+
+            <!-- Tabela de Movimentações -->
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Lote</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Data</th>
+                            <th>Motivo</th>
+                            <th>Responsável</th>
+                            <th class="coluna-acao"></th>
+                            <th class="coluna-acao"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaMovimentacoes">
+                        <!-- As movimentações serão inseridas pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <!-- Script específico da tela de listagem -->
+    <script src="movimentacoes.js"></script>
+</body>
+
+</html>

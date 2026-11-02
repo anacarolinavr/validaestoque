@@ -1,0 +1,74 @@
+.conteudo h1 {
+    margin-bottom: 25px;
+}
+
+#formMovimentacao {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 750px;
+}
+
+#formMovimentacao label {
+    font-weight: bold;
+}
+
+#formMovimentacao input,
+#formMovimentacao select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#formMovimentacao .acts {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+/* Título da tabela */
+.conteudo h2 {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+/* Tabela de movimentações */
+#tabelaMovimentacoes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cabeçalho da tabela */
+#tabelaMovimentacoes th {
+    background-color: #5c6579;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+/* Células da tabela */
+#tabelaMovimentacoes td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Efeito ao passar o mouse */
+#tabelaMovimentacoes tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Campos de pesquisa e ordenação */
+#pesquisa,
+#ordenacao {
+    padding: 10px;
+    margin: 10px 10px 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
