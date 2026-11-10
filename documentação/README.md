@@ -78,6 +78,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ### Personas
 
 #### Persona 1: Luciano (28 anos)
+![Persona1](imagem/personas/1%20-%20Luciano.png)
 * **Trabalho:** Auxiliar de Estoque no comércio varejista alimentício
 * **Hobby:** Jogar futebol no final de semana, ouvir música no celular e assistir a jogos do seu time
 * **Objetos e Lugares:**
@@ -93,6 +94,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ---
 
 #### Persona 2: Fernanda (35 anos)
+![Persona2](imagem/personas/2%20-%20Fernanda.png)
 * **Trabalho:** Gerente Operacional em minimercado/mercearia
 * **Hobby:** Fazer caminhadas ao ar livre, ler livros de gestão/negócios e cozinhar para a família aos finais de semana
 * **Objetos e Lugares:**
@@ -108,6 +110,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ---
 
 #### Persona 3: Roberto (52 anos)
+![Persona3](imagem/personas/3%20-%20Roberto.png)
 * **Trabalho:** Proprietário de uma mercearia/minimercado familiar de bairro
 * **Hobby:** Fazer churrasco para a família aos domingos, cuidar do jardim e conversar com vizinhos no bairro
 * **Objetos e Lugares:**
@@ -123,6 +126,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ---
 
 #### Persona 4: João (22 anos)
+![Persona4](imagem/personas/4%20-%20João.png)
 * **Trabalho:** Atendente e Operador de Caixa
 * **Hobby:** Jogar videogame online, navegar em redes sociais e sair com amigos no fim de semana
 * **Objetos e Lugares:**
