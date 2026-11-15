@@ -1,0 +1,65 @@
+/* ===== Cadastro de Promoções =====
+   Tudo escopado em .cadastro-pagina para não conflitar com o styles.css global. */
+
+.cadastro-pagina h1 {
+    font-size: 30px;
+    margin: 0 0 40px;
+}
+
+.cadastro-pagina input,
+.cadastro-pagina select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #b5c0d0;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: white;
+}
+
+.cadastro-pagina button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4b5663;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cadastro-pagina button:hover { opacity: 0.9; }
+
+.cadastro-pagina .linha {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.cadastro-pagina .campo {
+    flex: 1;
+    min-width: 0;
+}
+
+.cadastro-pagina .campo label {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cadastro-pagina .campo-status { max-width: 380px; }
+
+.cadastro-pagina .botoes-formulario {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 65px;
+}
+
+.cadastro-pagina #btnCancelar { min-width: 145px; }
+.cadastro-pagina #btnSalvar   { background-color: #2878c8; min-width: 145px; }
+
+@media (max-width: 800px) {
+    .cadastro-pagina .linha { flex-direction: column; }
+    .cadastro-pagina h1 { margin-bottom: 30px; }
+}
