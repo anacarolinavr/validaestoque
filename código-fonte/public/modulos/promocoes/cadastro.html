@@ -1,49 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Promoções - ValidaEstoque</title>
+
+    <title>Cadastrar Promoção - ValidaEstoque</title>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
     <link rel="stylesheet" href="cadastro.css">
-    <script src="cadastro.js" defer></script>
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
 
-    <header>
-        <p>ValidaEstoque</p>
-    </header>
+    <!-- Cabeçalho (injetado pelo JavaScript) -->
+    <div id="cabecalho-container"></div>
 
-    <div class="container">
+    <div class="layout-container">
+        <!-- Menu lateral (o mesmo da listagem, injetado pelo JavaScript) -->
+        <div id="menu-lateral-container"></div>
 
-        <aside class="menu">
-            <div class="menu-titulo">Menu</div>
-
-            <ul>
-                <li>Produtos</li>
-                <li>Lotes</li>
-                <li>Categorias</li>
-                <li>Movimentações</li>
-                <li>Fornecedores</li>
-                <li class="selecionado">Promoções</li>
-                <li>Relatórios</li>
-            </ul>
-        </aside>
-
-        <main>
-            <h1>Promoção</h1>
-
-            <div class="barra-acoes">
-                <select id="selecionarPromocao">
-                    <option value="">Selecione uma promoção</option>
-                </select>
-
-                <button type="button" id="btnEditar">Editar</button>
-                <button type="button" id="btnExcluir">Excluir</button>
-                <button type="button" id="btnCadastrar">
-                    + Cadastrar promoção
-                </button>
-            </div>
+        <main class="main-content conteudo cadastro-pagina">
+            <h1 id="tituloPagina">Cadastrar promoção</h1>
 
             <form id="formPromocao">
 
@@ -58,29 +37,34 @@
 
                 <div class="linha">
                     <div class="campo">
+                        <label for="lote">Lote</label>
+                        <select id="lote">
+                            <option value="">Selecione um lote (opcional)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="linha">
+                    <div class="campo">
                         <label for="descricao">Descrição</label>
-                        <input type="text" id="descricao"
-                            placeholder="Descrição da promoção">
+                        <input type="text" id="descricao" placeholder="Descrição da promoção">
                     </div>
                 </div>
 
                 <div class="linha">
                     <div class="campo">
                         <label for="desconto">Desconto (%)</label>
-                        <input type="number" id="desconto"
-                            min="0" max="100" step="0.01" required>
+                        <input type="number" id="desconto" min="0" max="100" step="0.01" required>
                     </div>
 
                     <div class="campo">
                         <label for="precoOriginal">Preço original (R$)</label>
-                        <input type="number" id="precoOriginal"
-                            min="0" step="0.01" required>
+                        <input type="number" id="precoOriginal" min="0" step="0.01" required>
                     </div>
 
                     <div class="campo">
                         <label for="precoPromocional">Preço promocional (R$)</label>
-                        <input type="number" id="precoPromocional"
-                            min="0" step="0.01" required>
+                        <input type="number" id="precoPromocional" min="0" step="0.01" required>
                     </div>
                 </div>
 
@@ -116,5 +100,10 @@
         </main>
     </div>
 
+    <!-- JavaScript -->
+    <script src="cadastro.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
 </body>
+
 </html>
