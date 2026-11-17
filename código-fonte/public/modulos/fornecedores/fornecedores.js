@@ -1,287 +1,310 @@
-
-const API_URL = "http://localhost:3000";
-
-const listaFornecedores = document.getElementById("listaFornecedores");
-const mensagem = document.getElementById("mensagem");
-const campoPesquisa = document.getElementById("campoPesquisa");
-const btnAtualizar = document.getElementById("btnAtualizar");
-const btnCadastrar = document.getElementById("btnCadastrar");
-const btnCancelar = document.getElementById("btnCancelar");
-const formFornecedor = document.getElementById("formFornecedor");
-
-let fornecedoresCarregados = [];
-let categoriasCarregadas = [];
-let fornecedorEditandoId = null;
-
-
-
-async function carregarFornecedores() {
-    try {
-        const respostas = await Promise.all([
-            fetch(`${API_URL}/fornecedores`),
-            fetch(`${API_URL}/categorias`)
-        ]);
-
-        for (const resposta of respostas) {
-            if (!resposta.ok) {
-                throw new Error("Erro ao carregar dados.");
-            }
-        }
-
-        fornecedoresCarregados = await respostas[0].json();
-        categoriasCarregadas = await respostas[1].json();
-
-        preencherCategorias();
-        pesquisarFornecedores();
-
-    } catch (erro) {
-        console.error("Erro ao carregar:", erro);
-        mensagem.textContent = "Erro ao carregar fornecedores.";
-        mensagem.hidden = false;
-    }
-}
-
-
-
-function preencherCategorias() {
-    const select = document.getElementById("categoria");
-
-    select.innerHTML =
-        '<option value="">Selecione uma categoria</option>';
-
-    categoriasCarregadas.forEach(categoria => {
-        const opcao = document.createElement("option");
-
-        opcao.value = categoria.id;
-        opcao.textContent = categoria.nome;
-
-        select.appendChild(opcao);
-    });
-}
-
-
-function mostrarFornecedores(fornecedores) {
-    listaFornecedores.innerHTML = "";
-
-    if (fornecedores.length === 0) {
-        mensagem.textContent = "Nenhum fornecedor encontrado";
-        mensagem.hidden = false;
-        return;
-    }
-
-    mensagem.hidden = true;
-
-    fornecedores.forEach(fornecedor => {
-        const ids = fornecedor.categoriasFornecidas || [];
-
-        const nomesCategorias = ids.map(id => {
-            const categoria = categoriasCarregadas.find(
-                item => String(item.id) === String(id)
-            );
-
-            return categoria ? categoria.nome : "-";
-        }).join(", ");
-
-        const linha = document.createElement("tr");
-
-        const valores = [
-            fornecedor.razaoSocial,
-            fornecedor.cnpj,
-            fornecedor.telefone,
-            fornecedor.email,
-            nomesCategorias || "-"
-        ];
-
-        valores.forEach(valor => {
-            const coluna = document.createElement("td");
-            coluna.textContent = valor || "-";
-            linha.appendChild(coluna);
-        });
-
-        const colunaAcoes = document.createElement("td");
-
-        const editar = document.createElement("button");
-        editar.textContent = "Editar";
-        editar.className = "btn-editar";
-        editar.addEventListener("click", () => {
-            editarFornecedor(fornecedor.id);
-        });
-
-        const excluir = document.createElement("button");
-        excluir.textContent = "X";
-        excluir.className = "btn-excluir";
-        excluir.addEventListener("click", () => {
-            excluirFornecedor(fornecedor.id);
-        });
-
-        colunaAcoes.appendChild(editar);
-        colunaAcoes.appendChild(excluir);
-        linha.appendChild(colunaAcoes);
-
-        listaFornecedores.appendChild(linha);
-    });
-}
-
-
-
-function novoFornecedor() {
-    fornecedorEditandoId = null;
-    formFornecedor.reset();
-    formFornecedor.hidden = false;
-    document.getElementById("btnSalvar").textContent = "Salvar";
-}
-
-
-
-function editarFornecedor(id) {
-    const fornecedor = fornecedoresCarregados.find(
-        item => String(item.id) === String(id)
-    );
-
-    if (!fornecedor) return;
-
-    fornecedorEditandoId = fornecedor.id;
-
-    document.getElementById("razaoSocial").value =
-        fornecedor.razaoSocial || "";
-
-    document.getElementById("cnpj").value =
-        fornecedor.cnpj || "";
-
-    document.getElementById("telefone").value =
-        fornecedor.telefone || "";
-
-    document.getElementById("email").value =
-        fornecedor.email || "";
-
-    document.getElementById("categoria").value =
-        fornecedor.categoriasFornecidas?.[0] || "";
-
-    document.getElementById("btnSalvar").textContent = "Atualizar";
-
-    formFornecedor.hidden = false;
-}
-
-
-async function salvarFornecedor(evento) {
-    evento.preventDefault();
-
-    const razaoSocial = document.getElementById("razaoSocial").value.trim();
-    const cnpj = document.getElementById("cnpj").value.trim();
-    const telefone = document.getElementById("telefone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const categoriaId = document.getElementById("categoria").value;
-
-    if (!razaoSocial || !cnpj || !telefone || !email || !categoriaId) {
-        alert("Preencha todos os campos.");
-        return;
-    }
-
-    const fornecedor = {
-        razaoSocial: razaoSocial,
-        cnpj: cnpj,
-        telefone: telefone,
-        email: email,
-        categoriasFornecidas: [categoriaId]
-    };
-
-    const editando = fornecedorEditandoId !== null;
-
-    const url = editando
-        ? `${API_URL}/fornecedores/${fornecedorEditandoId}`
-        : `${API_URL}/fornecedores`;
-
-    const metodo = editando ? "PUT" : "POST";
-
-    try {
-        const resposta = await fetch(url, {
-            method: metodo,
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(fornecedor)
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao salvar fornecedor.");
-        }
-
-        alert(editando
-            ? "Fornecedor atualizado com sucesso!"
-            : "Fornecedor cadastrado com sucesso!"
-        );
-
-        cancelarFormulario();
-        await carregarFornecedores();
-
-    } catch (erro) {
-        console.error("Erro ao salvar:", erro);
-        alert("Não foi possível salvar o fornecedor.");
-    }
-}
-
-
-
-async function excluirFornecedor(id) {
-    const confirmar = confirm(
-        "Deseja realmente excluir este fornecedor?"
-    );
-
-    if (!confirmar) return;
-
-    try {
-        const resposta = await fetch(
-            `${API_URL}/fornecedores/${id}`,
-            { method: "DELETE" }
-        );
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao excluir fornecedor.");
-        }
-
-        alert("Fornecedor excluído com sucesso!");
-
-        cancelarFormulario();
-        await carregarFornecedores();
-
-    } catch (erro) {
-        console.error("Erro ao excluir:", erro);
-        alert("Não foi possível excluir o fornecedor.");
-    }
-}
-
-
-
-function pesquisarFornecedores() {
-    const texto = campoPesquisa.value.toLowerCase().trim();
-
-    const filtrados = fornecedoresCarregados.filter(fornecedor => {
-        const razao = (fornecedor.razaoSocial || "").toLowerCase();
-        const cnpj = (fornecedor.cnpj || "").toLowerCase();
-
-        return razao.includes(texto) || cnpj.includes(texto);
-    });
-
-    mostrarFornecedores(filtrados);
-}
-
-
-
-function cancelarFormulario() {
-    formFornecedor.reset();
-    formFornecedor.hidden = true;
-    fornecedorEditandoId = null;
-}
-
-
-
-btnAtualizar.addEventListener("click", carregarFornecedores);
-btnCadastrar.addEventListener("click", novoFornecedor);
-btnCancelar.addEventListener("click", cancelarFormulario);
-
-campoPesquisa.addEventListener("input", pesquisarFornecedores);
-formFornecedor.addEventListener("submit", salvarFornecedor);
-
-
-
-carregarFornecedores();
+document.addEventListener("DOMContentLoaded", function () {
+	const listaFornecedores = document.getElementById("listaFornecedores");
+	const mensagem = document.getElementById("mensagem");
+	const mensagemErro = document.getElementById("mensagem-erro");
+	const mensagemSucesso = document.getElementById("mensagem-sucesso");
+	const btnAtualizar = document.getElementById("btnAtualizar");
+	const btnCadastrar = document.getElementById("btnCadastrar");
+	const campoPesquisa = document.getElementById("campoPesquisa");
+	const filtroStatus = document.getElementById("filtroStatus");
+
+	const REGEX_COR = /^#[0-9a-fA-F]{6}$/;
+
+	let fornecedoresCarregados = [];
+	let categoriasCarregadas = [];
+
+	btnCadastrar.addEventListener("click", function () {
+		window.location.href = "form.html";
+	});
+
+	btnAtualizar.addEventListener("click", function () {
+		esconderSucesso();
+		carregarFornecedores();
+	});
+
+	campoPesquisa.addEventListener("input", aplicarFiltro);
+	filtroStatus.addEventListener("change", aplicarFiltro);
+
+	function mostrarErro(texto) {
+		mensagemErro.textContent = texto;
+		mensagemErro.style.display = "block";
+	}
+
+	function esconderErro() {
+		mensagemErro.textContent = "";
+		mensagemErro.style.display = "none";
+	}
+
+	function mostrarSucesso(texto) {
+		mensagemSucesso.textContent = texto;
+		mensagemSucesso.style.display = "block";
+	}
+
+	function esconderSucesso() {
+		mensagemSucesso.textContent = "";
+		mensagemSucesso.style.display = "none";
+	}
+
+	function buscarJson(caminho) {
+		return fetch(API_BASE + caminho).then(function (resposta) {
+			if (!resposta.ok) throw new Error("Erro ao consultar " + caminho + ": " + resposta.status);
+			return resposta.json();
+		});
+	}
+
+	function carregarFornecedores() {
+		esconderErro();
+		Promise.all([
+			buscarJson("/fornecedores"),
+			buscarJson("/categorias")
+		]).then(function (dados) {
+			fornecedoresCarregados = dados[0] || [];
+			categoriasCarregadas = dados[1] || [];
+			aplicarFiltro();
+		}).catch(function (erro) {
+			console.error("Erro ao carregar fornecedores:", erro);
+			fornecedoresCarregados = [];
+			listaFornecedores.innerHTML = "";
+			mensagem.style.display = "none";
+			mostrarErro("Não foi possível carregar os fornecedores. Verifique se o JSON Server está rodando e clique em Atualizar.");
+		});
+	}
+
+	// Registro sem o campo "ativo" conta como ativo
+	function estaAtivo(fornecedor) {
+		return fornecedor.ativo !== false;
+	}
+
+	function categoriasDoFornecedor(fornecedor) {
+		const ids = (fornecedor.categoriasFornecidas || []).map(String);
+		return categoriasCarregadas.filter(function (categoria) {
+			return ids.includes(String(categoria.id));
+		});
+	}
+
+	function nomesDasCategorias(fornecedor) {
+		return categoriasDoFornecedor(fornecedor).map(function (categoria) {
+			return categoria.nome;
+		}).join(", ");
+	}
+
+	function criarCelula(texto) {
+		const celula = document.createElement("td");
+		celula.textContent = (texto === undefined || texto === null || texto === "") ? "-" : texto;
+		return celula;
+	}
+
+	function criarBotao(texto, classe, aoClicar) {
+		const celula = document.createElement("td");
+		const botao = document.createElement("button");
+		botao.type = "button";
+		botao.className = classe;
+		botao.textContent = texto;
+		botao.addEventListener("click", aoClicar);
+		celula.appendChild(botao);
+		return celula;
+	}
+
+	function criarCelulaEmail(email) {
+		const celula = document.createElement("td");
+		const texto = String(email || "").trim();
+		if (!texto) {
+			celula.textContent = "-";
+			return celula;
+		}
+		const link = document.createElement("a");
+		link.href = "mailto:" + texto;
+		link.textContent = texto;
+		celula.appendChild(link);
+		return celula;
+	}
+
+	function criarCelulaCategorias(fornecedor) {
+		const celula = document.createElement("td");
+		const categorias = categoriasDoFornecedor(fornecedor);
+		if (categorias.length === 0) {
+			celula.textContent = "-";
+			return celula;
+		}
+		categorias.forEach(function (categoria) {
+			const etiqueta = document.createElement("span");
+			etiqueta.className = "etiqueta-categoria";
+			if (REGEX_COR.test(categoria.cor || "")) {
+				const bolinha = document.createElement("span");
+				bolinha.className = "bolinha-cor";
+				bolinha.style.backgroundColor = categoria.cor;
+				etiqueta.appendChild(bolinha);
+			}
+			etiqueta.appendChild(document.createTextNode(categoria.nome || "-"));
+			celula.appendChild(etiqueta);
+		});
+		return celula;
+	}
+
+	function criarCelulaStatus(fornecedor) {
+		const celula = document.createElement("td");
+		const ativo = estaAtivo(fornecedor);
+
+		const selo = document.createElement("span");
+		selo.className = "selo " + (ativo ? "selo-ativo" : "selo-inativo");
+		selo.textContent = ativo ? "Ativo" : "Inativo";
+		celula.appendChild(selo);
+
+		const botao = document.createElement("button");
+		botao.type = "button";
+		botao.className = "btn-status";
+		botao.textContent = ativo ? "Inativar" : "Ativar";
+		botao.addEventListener("click", function () {
+			trocarStatus(fornecedor, botao);
+		});
+		celula.appendChild(botao);
+		return celula;
+	}
+
+	function mostrarFornecedores(fornecedores) {
+		listaFornecedores.innerHTML = "";
+
+		if (!fornecedores || fornecedores.length === 0) {
+			mensagem.style.display = "block";
+			return;
+		}
+
+		mensagem.style.display = "none";
+
+		fornecedores.forEach(function (fornecedor) {
+			const linha = document.createElement("tr");
+			if (!estaAtivo(fornecedor)) linha.classList.add("fornecedor-inativo");
+
+			linha.appendChild(criarCelula(fornecedor.razaoSocial));
+			const celulaCnpj = criarCelula(fornecedor.cnpj);
+			celulaCnpj.className = "sem-quebra";
+			linha.appendChild(celulaCnpj);
+			const celulaTelefone = criarCelula(fornecedor.telefone);
+			celulaTelefone.className = "sem-quebra";
+			linha.appendChild(celulaTelefone);
+			linha.appendChild(criarCelulaEmail(fornecedor.email));
+			linha.appendChild(criarCelulaCategorias(fornecedor));
+			linha.appendChild(criarCelulaStatus(fornecedor));
+
+			linha.appendChild(criarBotao("Editar", "btn-editar", function () {
+				window.location.href = "form.html?id=" + encodeURIComponent(fornecedor.id);
+			}));
+			linha.appendChild(criarBotao("Excluir", "btn-excluir", function () {
+				excluirFornecedor(fornecedor);
+			}));
+
+			listaFornecedores.appendChild(linha);
+		});
+	}
+
+	function trocarStatus(fornecedor, botao) {
+		esconderErro();
+		esconderSucesso();
+		const novoStatus = !estaAtivo(fornecedor);
+		botao.disabled = true;
+
+		fetch(`${API_BASE}/fornecedores/${encodeURIComponent(fornecedor.id)}`, {
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ ativo: novoStatus })
+		})
+			.then(function (resposta) {
+				if (!resposta.ok) throw new Error("Erro ao trocar o status: " + resposta.status);
+				mostrarSucesso(`Fornecedor "${fornecedor.razaoSocial}" ${novoStatus ? "ativado" : "inativado"} com sucesso.`);
+				carregarFornecedores();
+			})
+			.catch(function (erro) {
+				console.error("Erro ao trocar o status do fornecedor:", erro);
+				mostrarErro("Não foi possível trocar o status do fornecedor. Verifique se o JSON Server está rodando e tente novamente.");
+				botao.disabled = false;
+			});
+	}
+
+	// Compara os ids como texto para não depender do tipo
+	function contarVinculos(fornecedorId) {
+		return Promise.all([buscarJson("/produtos"), buscarJson("/lotes")]).then(function (dados) {
+			function contar(lista) {
+				return (lista || []).filter(function (registro) {
+					return String(registro.fornecedorId) === String(fornecedorId);
+				}).length;
+			}
+			return { produtos: contar(dados[0]), lotes: contar(dados[1]) };
+		});
+	}
+
+	function descreverVinculos(contagem) {
+		const partes = [];
+		if (contagem.produtos > 0) partes.push(contagem.produtos + " produto(s)");
+		if (contagem.lotes > 0) partes.push(contagem.lotes + " lote(s)");
+		return partes.join(" e ");
+	}
+
+	// Só exclui fornecedor inativo e sem produtos ou lotes (o JSON Server apagaria em cascata)
+	function excluirFornecedor(fornecedor) {
+		esconderErro();
+		esconderSucesso();
+
+		if (estaAtivo(fornecedor)) {
+			mostrarErro(`Não é possível excluir "${fornecedor.razaoSocial}": o fornecedor está ativo. Inative o fornecedor antes de excluir.`);
+			return;
+		}
+
+		contarVinculos(fornecedor.id)
+			.then(function (contagem) {
+				const descricao = descreverVinculos(contagem);
+				if (descricao) {
+					mostrarErro(`Não é possível excluir "${fornecedor.razaoSocial}": o fornecedor tem ${descricao} vinculado(s).`);
+					return;
+				}
+
+				const confirmar = confirm(`Deseja realmente excluir o fornecedor "${fornecedor.razaoSocial}"?`);
+				if (!confirmar) return;
+
+				return fetch(`${API_BASE}/fornecedores/${encodeURIComponent(fornecedor.id)}`, { method: "DELETE" })
+					.then(function (resposta) {
+						if (!resposta.ok) throw new Error("Erro ao excluir: " + resposta.status);
+						mostrarSucesso(`Fornecedor "${fornecedor.razaoSocial}" excluído com sucesso.`);
+						carregarFornecedores();
+					});
+			})
+			.catch(function (erro) {
+				console.error("Erro ao excluir fornecedor:", erro);
+				mostrarErro("Não foi possível excluir o fornecedor. Verifique se o JSON Server está rodando e tente novamente.");
+			});
+	}
+
+	function aplicarFiltro() {
+		const textoPesquisa = campoPesquisa.value.trim().toLowerCase();
+		const digitosPesquisa = textoPesquisa.replace(/\D/g, "");
+		const status = filtroStatus.value;
+
+		const filtrados = fornecedoresCarregados.filter(function (fornecedor) {
+			if (status === "ativos" && !estaAtivo(fornecedor)) return false;
+			if (status === "inativos" && estaAtivo(fornecedor)) return false;
+
+			const campos = [
+				fornecedor.razaoSocial,
+				nomesDasCategorias(fornecedor),
+				fornecedor.cnpj,
+				fornecedor.telefone,
+				fornecedor.email
+			];
+			const achouTexto = campos.some(function (campo) {
+				return String(campo || "").toLowerCase().includes(textoPesquisa);
+			});
+			if (achouTexto) return true;
+
+			// Busca só por números (ex.: "12345678" acha "12.345.678/0001-95")
+			if (digitosPesquisa && digitosPesquisa === textoPesquisa.replace(/[\s.\/()-]/g, "")) {
+				return [fornecedor.cnpj, fornecedor.telefone].some(function (campo) {
+					return String(campo || "").replace(/\D/g, "").includes(digitosPesquisa);
+				});
+			}
+			return false;
+		});
+
+		mostrarFornecedores(filtrados);
+	}
+
+	carregarFornecedores();
+});
