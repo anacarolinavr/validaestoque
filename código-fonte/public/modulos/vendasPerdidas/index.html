@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas perdidas - ValidaEstoque</title>
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="vendasPerdidas.css">
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+            <h2 class="titulo-pagina">Vendas perdidas</h2>
+
+            <section class="indicadores" aria-label="Indicadores de vendas perdidas">
+
+                <div class="cartao cartao-total">
+                    <div class="cartao-cabecalho">
+                        <h3 class="cartao-titulo">Total perdido no mês</h3>
+                        <div class="filtro filtro-mes">
+                            <label for="filtroMes">Mês</label>
+                            <select id="filtroMes"></select>
+                        </div>
+                    </div>
+                    <p class="valor-total" id="valorTotalMes">-</p>
+                    <p class="detalhe-total" id="detalheTotalMes"></p>
+                    <small class="nota-cartao">Soma do valor estimado de todas as vendas perdidas do mês (pendentes e com
+                        pedido efetuado).</small>
+                </div>
+
+                <div class="cartao cartao-ranking">
+                    <h3 class="cartao-titulo">Mais procurados em falta <span class="titulo-detalhe">(pendentes, ainda sem
+                            pedido ao fornecedor)</span></h3>
+                    <ol class="ranking" id="ranking"></ol>
+                    <p class="ranking-vazio" id="rankingVazio" style="display: none;">Nenhuma venda perdida pendente.</p>
+                </div>
+            </section>
+
+            <div class="acoes">
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar por produto ou motivo..."
+                        aria-label="Pesquisar por produto ou motivo">
+                </div>
+
+                <div class="botoes">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                        Atualizar
+                    </button>
+                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                        + Registrar venda perdida
+                    </button>
+                </div>
+            </div>
+
+            <div class="filtros">
+                <div class="filtro">
+                    <label for="filtroSituacao">Situação</label>
+                    <select id="filtroSituacao">
+                        <option value="pendente">Pendentes</option>
+                        <option value="pedido_efetuado">Pedido efetuado (arquivadas)</option>
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+            <div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
+            <div id="mensagem" style="display: none;">
+                Nenhuma venda perdida encontrada.
+            </div>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Valor estimado</th>
+                            <th>Motivo</th>
+                            <th>Situação</th>
+                            <th class="coluna-acao"></th>
+                            <th class="coluna-acao"></th>
+                            <th class="coluna-acao"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaVendas">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <script src="vendasPerdidas.js"></script>
+</body>
+
+</html>
