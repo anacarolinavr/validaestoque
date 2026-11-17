@@ -126,7 +126,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
 ---
 
 #### Persona 4: João (22 anos)
-![Persona4](imagem/personas/4%20-%20João.png)
+![Persona4](imagem/personas/4%20-%20Jo%C3%A3o.png)
 * **Trabalho:** Atendente e Operador de Caixa
 * **Hobby:** Jogar videogame online, navegar em redes sociais e sair com amigos no fim de semana
 * **Objetos e Lugares:**
@@ -223,113 +223,525 @@ Conferir com o professor se realmente não podemos usar o Azure DevOps, ou se po
 
 ---
 
-> **🚨 [PREENCHER A PARTIR DAQUI] 🚨
 # Solução Implementada
 
-Esta seção apresenta todos os detalhes da solução criada no projeto.
+Esta seção mostra o que foi implementado: o vídeo, as telas, as estruturas de dados e as bibliotecas usadas.
 
 ## Vídeo do Projeto
 
-O vídeo a seguir traz uma apresentação do problema que a equipe está tratando e a proposta de solução. ⚠️ EXEMPLO ⚠️
+O vídeo apresenta o problema das perdas por vencimento e por falta de produto e mostra o ValidaEstoque em uso, seguindo a rotina das personas.
 
-[![Vídeo do projeto](images/video.png)](https://www.youtube.com/embed/70gGoFyGeqQ)
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> O video de apresentação é voltado para que o público externo possa conhecer a solução. O formato é livre, sendo importante que seja apresentado o problema e a solução numa linguagem descomplicada e direta.
->
-> Inclua um link para o vídeo do projeto.
+Link do vídeo: (inserir o link do YouTube)
 
 ## Funcionalidades
 
-Esta seção apresenta as funcionalidades da solução.Info
+Todas as telas, exceto a de login, exigem usuário logado. O menu lateral dá acesso a cada módulo e o nome "ValidaEstoque" no topo volta para o Painel Farol.
 
-##### Funcionalidade 1 - Cadastro de Contatos ⚠️ EXEMPLO ⚠️
+### Funcionalidade 1 - Login e cadastro de usuário
 
-Permite a inclusão, leitura, alteração e exclusão de contatos para o sistema
+Tela de entrada do sistema.
 
-* **Estrutura de dados:** [Contatos](#ti_ed_contatos)
+* Entrar com e-mail e senha
+* Botão "Registrar" abre o cadastro de novo usuário (usuário, nome, e-mail e senha com confirmação). Não aceita e-mail repetido
+* Depois do login, o sistema volta para a página que o usuário tentou abrir ou para o Painel Farol
+* Usuários de teste: `fernanda@validaestoque.com` e `luciano@validaestoque.com`, senha `123456`
+* **Estrutura de dados:** [Usuários](#ed-usuarios)
 * **Instruções de acesso:**
-  * Abra o site e efetue o login
-  * Acesse o menu principal e escolha a opção Cadastros
-  * Em seguida, escolha a opção Contatos
-* **Tela da funcionalidade**:
+  * Abra o site (`http://localhost:3000`). Sem login, o sistema abre a tela de login
+  * Para sair, clique em "Sair" no fim do menu lateral
+* **Tela da funcionalidade:**
 
-![Tela de Funcionalidade](images/exemplo-funcionalidade.png)
+<!-- Print da tela: salvar em imagem/telas/login.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente cada uma das funcionalidades que a aplicação fornece tanto para os usuários quanto aos administradores da solução.
->
-> Inclua, para cada funcionalidade, itens como: (1) titulos e descrição da funcionalidade; (2) Estrutura de dados associada; (3) o detalhe sobre as instruções de acesso e uso.
+### Funcionalidade 2 - Painel Farol
+
+Página inicial. Mostra em segundos quais produtos precisam de ação (história 9.8).
+
+* Três contadores de produtos, um por cor:
+
+| Cor | Quando o produto entra |
+| :--- | :--- |
+| Vermelho (crítico) | Estoque zerado, ou algum lote com saldo vencendo em até 7 dias (inclui lote já vencido) |
+| Amarelo (atenção) | Algum lote com saldo vencendo entre 8 e 30 dias, ou estoque no mínimo ou abaixo |
+| Verde (tudo certo) | Todos os outros casos |
+
+* Clicar em um contador filtra a tabela "Produtos por urgência" só com os produtos daquela cor. A tabela mostra o lote mais crítico, a validade, os dias para vencer e o motivo da cor de cada produto
+* Cards de resumo: produtos cadastrados, sem estoque, no estoque mínimo ou abaixo, valor em estoque, valor em risco de vencimento (lotes que vencem em até 30 dias), valor já vencido e promoções ativas
+* Os valores são saldo × preço de venda do produto
+* **Estrutura de dados:** [Produtos](#ed-produtos), [Lotes](#ed-lotes), [Movimentações](#ed-movimentacoes), [Promoções](#ed-promocoes)
+* **Instruções de acesso:**
+  * Faça login. O painel abre logo em seguida
+  * De qualquer outra tela, clique em "ValidaEstoque" no topo
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/painel.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 3 - Produtos
+
+Cadastro, listagem, edição e exclusão de produtos (história 9.1).
+
+* Campos: nome, código interno (botão "Gerar"), código de barras (botão "Leitor" para digitar ou escanear), unidade de medida, estoque mínimo, categoria e fornecedor escolhidos em lista, preço de venda e margem de lucro
+* O código de barras e o código interno não podem repetir
+* Só fornecedores ativos aparecem na lista
+* A listagem mostra o estoque de cada produto, calculado pelos lotes. Pesquisa por nome, código, código de barras, categoria ou fornecedor
+* Não exclui produto que tenha lotes, movimentações, promoções ou vendas perdidas
+* Ao renomear um produto, o nome também é atualizado nas vendas perdidas dele
+* **Estrutura de dados:** [Produtos](#ed-produtos)
+* **Instruções de acesso:**
+  * Faça login e clique em "Produtos" no menu lateral
+  * Para cadastrar, clique em "+ Cadastrar produto". Para alterar ou excluir, use "Editar" ou "Excluir" na linha do produto
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/produtos.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 4 - Lotes
+
+Cadastro e acompanhamento dos lotes de cada produto (história 9.2).
+
+* Campos: produto, número do lote, quantidade de entrada, data de entrada, data de vencimento e fornecedor
+* A data de vencimento não pode ser antes da data de entrada. O número do lote não pode repetir no mesmo produto
+* A listagem segue o PVPS: o lote que vence primeiro fica no topo e os esgotados vão para o fim
+* Cada lote mostra saldo, dias para vencer e uma bolinha de status:
+
+| Status | Regra |
+| :--- | :--- |
+| Vencido | Validade já passou |
+| Crítico | Vence em até 7 dias |
+| Atenção | Vence entre 8 e 30 dias |
+| Seguro | Vence em mais de 30 dias |
+| Esgotado | Saldo zero |
+
+* Lote com movimentações ou promoções não é excluído. Lote que acabou continua registrado como "Esgotado"
+* **Estrutura de dados:** [Lotes](#ed-lotes)
+* **Instruções de acesso:**
+  * Faça login e clique em "Lotes" no menu lateral
+  * Para cadastrar, clique em "+ Cadastrar lote". Para alterar ou excluir, use os botões na linha do lote
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/lotes.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 5 - Categorias
+
+Organização dos produtos por setor (história 9.3).
+
+* Campos: nome, descrição e cor (usada para identificar a categoria na listagem)
+* Pesquisa por nome
+* Não exclui categoria que tenha produtos ou que esteja no cadastro de algum fornecedor
+* **Estrutura de dados:** [Categorias](#ed-categorias)
+* **Instruções de acesso:**
+  * Faça login e clique em "Categorias" no menu lateral
+  * Para cadastrar, clique em "+ Cadastrar categoria"
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/categorias.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 6 - Fornecedores
+
+Contatos dos fornecedores para a reposição (história 9.5).
+
+* Campos: razão social, CNPJ (com máscara e validação dos dígitos), telefone, e-mail, categorias fornecidas (pode marcar várias) e ativo/inativo
+* O CNPJ não pode repetir
+* Pesquisa por nome, categoria, CNPJ, telefone ou e-mail. Filtro "Todos", "Ativos" ou "Inativos"
+* Botão "Ativar" ou "Inativar" direto na listagem. Fornecedor inativo não aparece no cadastro de produtos e lotes
+* Só exclui fornecedor inativo e que não tenha produtos nem lotes
+* **Estrutura de dados:** [Fornecedores](#ed-fornecedores)
+* **Instruções de acesso:**
+  * Faça login e clique em "Fornecedores" no menu lateral
+  * Para cadastrar, clique em "+ Cadastrar fornecedor"
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/fornecedores.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 7 - Movimentações
+
+Registro de entradas e saídas de estoque (história 9.4).
+
+* Toda movimentação é de um lote. Ao escolher o produto, a lista mostra os lotes dele do que vence primeiro para o último, com validade e saldo
+* Tipos e motivos:
+
+| Tipo | Motivos |
+| :--- | :--- |
+| Entrada | Compra |
+| Saída | Venda, descarte por vencimento, avaria, consumo interno |
+
+* A tela mostra o saldo atual do lote e o saldo depois da movimentação
+* Bloqueia saída maior que o saldo do lote. A data não pode ser futura nem anterior à entrada do lote
+* Avisa (sem bloquear) quando alguém tenta registrar venda de um lote vencido
+* O responsável já vem preenchido com o usuário logado, mas pode ser trocado
+* Listagem com filtros de tipo, produto, lote e período, e pesquisa por produto, lote ou responsável
+* **Estrutura de dados:** [Movimentações](#ed-movimentacoes)
+* **Instruções de acesso:**
+  * Faça login e clique em "Movimentações" no menu lateral
+  * Para registrar, clique em "+ Cadastrar movimentação"
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/movimentacoes.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 8 - Promoções
+
+Promoções para vender os lotes que estão perto do vencimento (história 9.6).
+
+* Toda promoção é ligada a um lote do produto
+* O preço original vem do preço de venda do produto. O usuário informa o desconto ou o preço promocional e o sistema calcula o outro
+* Não aceita duas promoções do mesmo lote no mesmo período
+* O status é calculado na hora:
+
+| Status | Quando |
+| :--- | :--- |
+| Agendada | Antes da data de início |
+| Ativa | Dentro do período, com o lote com saldo e dentro da validade |
+| Encerrada | O período acabou, o lote zerou ou o lote venceu |
+| Cancelada | Marcada como cancelada na tela de edição |
+
+* Listagem com filtro por status e pesquisa por produto, lote ou descrição
+* **Estrutura de dados:** [Promoções](#ed-promocoes)
+* **Instruções de acesso:**
+  * Faça login e clique em "Promoções" no menu lateral
+  * Para cadastrar, clique em "+ Cadastrar promoção". Para cancelar, clique em "Editar" e marque "Promoção cancelada"
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/promocoes.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 9 - Vendas perdidas
+
+Registro de quando o cliente procura um produto e a loja não tem (história 9.7).
+
+* O item pode ser um produto do catálogo ou um item não cadastrado. Se o nome digitado bater com um produto do catálogo, a tela sugere usar o produto
+* Valor estimado = quantidade procurada × preço unitário
+* Motivos: produto indisponível, quantidade insuficiente ou produto fora do catálogo
+* A listagem mostra o total perdido no mês escolhido e o ranking dos 5 itens mais procurados em falta, com o fornecedor do produto
+* O botão "Pedido efetuado ao fornecedor" arquiva a pendência. O botão "Reabrir" volta para pendente
+* Filtro por situação: pendentes, pedido efetuado (arquivadas) ou todas
+* **Estrutura de dados:** [Vendas perdidas](#ed-vendas-perdidas)
+* **Instruções de acesso:**
+  * Faça login e clique em "Vendas perdidas" no menu lateral
+  * Para registrar, clique em "+ Registrar venda perdida"
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/vendas-perdidas.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
+
+### Funcionalidade 10 - Relatórios
+
+Visão das perdas para a gerência. A tela só lê os dados, não grava nada.
+
+* Perda é toda saída com motivo "descarte por vencimento" ou "avaria". O valor é quantidade × preço de venda atual do produto
+* Filtro de período com atalhos (este mês, últimos 30 dias, últimos 90 dias, tudo)
+* Resumo do período: total perdido, itens perdidos e valor perdido por vencimento
+* Perdas por motivo, perdas por mês e ranking dos produtos com mais perda por vencimento
+* Histórico de perdas com pesquisa por produto ou lote
+* Resumo das vendas perdidas do mês, com os produtos mais procurados em falta
+* Botão "Imprimir" para gerar a versão em papel ou PDF
+* **Estrutura de dados:** [Movimentações](#ed-movimentacoes), [Produtos](#ed-produtos), [Lotes](#ed-lotes), [Vendas perdidas](#ed-vendas-perdidas)
+* **Instruções de acesso:**
+  * Faça login e clique em "Relatórios" no menu lateral
+* **Tela da funcionalidade:**
+
+<!-- Print da tela: salvar em imagem/telas/relatorios.png e trocar esta linha pela imagem -->
+_Print da tela a inserir._
 
 ## Estruturas de Dados
 
-Descrição das estruturas de dados utilizadas na solução com exemplos no formato JSON.Info
+Os dados ficam no arquivo `código-fonte/db/db.json`, servido pelo JSON Server. São 8 coleções. Os ids são sempre texto.
 
-##### Estrutura de Dados - Contatos   ⚠️ EXEMPLO ⚠️
+O estoque não é gravado em nenhuma coleção. O saldo de um lote é a quantidade de entrada mais as entradas e menos as saídas das movimentações daquele lote. O estoque do produto é a soma dos saldos dos lotes dele. O status da promoção também não é gravado: é calculado na tela.
 
-Contatos da aplicação
+<a id="ed-usuarios"></a>
+### Estrutura de Dados - Usuários
 
-```json
-  {
-    "id": 1,
-    "nome": "Leanne Graham",
-    "cidade": "Belo Horizonte",
-    "categoria": "amigos",
-    "email": "Sincere@april.biz",
-    "telefone": "1-770-736-8031",
-    "website": "hildegard.org"
-  }
-  
-```
-
-##### Estrutura de Dados - Usuários  ⚠️ EXEMPLO ⚠️
-
-Registro dos usuários do sistema utilizados para login e para o perfil do sistema
+Usuários que acessam o sistema.
 
 ```json
-  {
-    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
-    email: "admin@abc.com",
-    id: "eed55b91-45be-4f2c-81bc-7686135503f9",
-    login: "admin",
-    nome: "Administrador do Sistema",
-    senha: "123"
-  }
+{
+  "id": "1",
+  "nome": "Fernanda Costa",
+  "email": "fernanda@validaestoque.com",
+  "senha": "123456",
+  "perfil": "gerente"
+}
 ```
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente as estruturas de dados utilizadas na solução tanto para dados utilizados na essência da aplicação quanto outras estruturas que foram criadas para algum tipo de configuração
->
-> Nomeie a estrutura, coloque uma descrição sucinta e apresente um exemplo em formato JSON.
->
-> **Orientações:**
->
-> * [JSON Introduction](https://www.w3schools.com/js/js_json_intro.asp)
-> * [Trabalhando com JSON - Aprendendo desenvolvimento web | MDN](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/Objects/JSON)
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| nome | texto | Nome completo. É o nome gravado como responsável nas movimentações |
+| email | texto | E-mail usado no login |
+| senha | texto | Senha de acesso |
+| perfil | texto | Papel na loja (gerente, estoquista, administrador). Só informativo |
+| login | texto | Nome de usuário. Gravado pelos cadastros feitos na tela de login |
+
+<a id="ed-categorias"></a>
+### Estrutura de Dados - Categorias
+
+Setores usados para organizar os produtos.
+
+```json
+{
+  "id": "1",
+  "nome": "Cereais",
+  "descricao": "Grãos e cereais em geral",
+  "cor": "#C9A227"
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| nome | texto | Nome da categoria |
+| descricao | texto | Descrição curta |
+| cor | texto | Cor no formato `#rrggbb` |
+
+<a id="ed-fornecedores"></a>
+### Estrutura de Dados - Fornecedores
+
+Empresas que vendem os produtos para a loja.
+
+```json
+{
+  "id": "1",
+  "razaoSocial": "Distribuidora Minas LTDA.",
+  "cnpj": "12.345.678/0001-95",
+  "telefone": "(31) 99999-9999",
+  "email": "contato@distribuidoraminas.example",
+  "categoriasFornecidas": ["1", "5"],
+  "ativo": true
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| razaoSocial | texto | Nome da empresa |
+| cnpj | texto | CNPJ com máscara, único |
+| telefone | texto | Telefone com DDD |
+| email | texto | E-mail de contato |
+| categoriasFornecidas | lista de texto | Ids das categorias que o fornecedor entrega |
+| ativo | booleano | `false` tira o fornecedor das listas de novos produtos e lotes |
+
+<a id="ed-produtos"></a>
+### Estrutura de Dados - Produtos
+
+Catálogo de produtos da loja. Não tem campo de estoque.
+
+```json
+{
+  "id": "1",
+  "nome": "Arroz 5kg",
+  "codigo": "PRD-O1BO85",
+  "codigoBarras": "7891234567890",
+  "unidadeMedida": "pct",
+  "estoqueMinimo": 20,
+  "categoriaId": "1",
+  "categoria": "Cereais",
+  "precoVenda": 27.9,
+  "margemLucro": 12,
+  "fornecedorId": "1",
+  "fornecedor": "Distribuidora Minas LTDA."
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| nome | texto | Nome do produto |
+| codigo | texto | Código interno, único |
+| codigoBarras | texto | Código de barras (só números), único |
+| unidadeMedida | texto | Unidade de venda (un, kg, pct...) |
+| estoqueMinimo | número | Quantidade que deixa o produto em atenção no Farol |
+| categoriaId | texto | Id da categoria |
+| categoria | texto | Nome da categoria, copiado para a listagem |
+| precoVenda | número | Preço de venda em R$ |
+| margemLucro | número | Margem de lucro em % |
+| fornecedorId | texto | Id do fornecedor |
+| fornecedor | texto | Razão social do fornecedor, copiada para a listagem |
+
+<a id="ed-lotes"></a>
+### Estrutura de Dados - Lotes
+
+Cada entrega de um produto, com a sua validade.
+
+```json
+{
+  "id": "3",
+  "produtoId": "1",
+  "fornecedorId": "1",
+  "numeroLote": "L2026-0905",
+  "quantidade": 15,
+  "dataEntrada": "2026-09-05",
+  "dataValidade": "2027-06-30"
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| produtoId | texto | Id do produto |
+| fornecedorId | texto | Id do fornecedor que entregou o lote |
+| numeroLote | texto | Número do lote, único dentro do produto |
+| quantidade | número | Quantidade de entrada. Já conta no saldo, sem precisar de movimentação |
+| dataEntrada | texto (aaaa-mm-dd) | Data em que o lote chegou |
+| dataValidade | texto (aaaa-mm-dd) | Data de vencimento |
+
+<a id="ed-movimentacoes"></a>
+### Estrutura de Dados - Movimentações
+
+Entradas e saídas de cada lote. É daqui que saem o saldo e o histórico de perdas.
+
+```json
+{
+  "id": "2",
+  "produtoId": "1",
+  "loteId": "1",
+  "tipo": "saida",
+  "motivo": "venda",
+  "quantidade": 15,
+  "data": "2026-09-10",
+  "observacao": "Venda balcão",
+  "responsavel": "Fernanda Costa"
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| produtoId | texto | Id do produto |
+| loteId | texto | Id do lote movimentado |
+| tipo | texto | `entrada` ou `saida` |
+| motivo | texto | Entrada: `compra`. Saída: `venda`, `descarte_vencimento`, `avaria` ou `consumo_interno` |
+| quantidade | número | Quantidade movimentada |
+| data | texto (aaaa-mm-dd) | Data da movimentação |
+| observacao | texto | Observação opcional |
+| responsavel | texto | Nome do usuário que registrou |
+
+<a id="ed-promocoes"></a>
+### Estrutura de Dados - Promoções
+
+Promoções ligadas a um lote. O status não é gravado.
+
+```json
+{
+  "id": "1",
+  "produtoId": "4",
+  "loteId": "6",
+  "descricao": "Refrigerante perto do vencimento",
+  "precoOriginal": 9.5,
+  "desconto": 20,
+  "precoPromocional": 7.6,
+  "periodo": {
+    "inicio": "2026-11-20",
+    "fim": "2026-12-04"
+  },
+  "cancelada": false
+}
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| produtoId | texto | Id do produto |
+| loteId | texto | Id do lote em promoção |
+| descricao | texto | Descrição da promoção |
+| precoOriginal | número | Preço de venda do produto no momento do cadastro |
+| desconto | número | Desconto em % |
+| precoPromocional | número | Preço com desconto em R$ |
+| periodo.inicio | texto (aaaa-mm-dd) | Primeiro dia da promoção |
+| periodo.fim | texto (aaaa-mm-dd) | Último dia da promoção |
+| cancelada | booleano | `true` quando a promoção foi cancelada na edição |
+
+<a id="ed-vendas-perdidas"></a>
+### Estrutura de Dados - Vendas perdidas
+
+Registros de produtos procurados pelo cliente que a loja não tinha. O primeiro exemplo é de um produto do catálogo e o segundo é de um item não cadastrado (sem `produtoId`).
+
+```json
+[
+  {
+    "id": "1",
+    "produtoId": "6",
+    "nomeProduto": "Iogurte Natural 170g",
+    "quantidade": 6,
+    "valorEstimado": 19.74,
+    "data": "2026-11-22",
+    "motivo": "Produto indisponível",
+    "status": "pendente"
+  },
+  {
+    "id": "6",
+    "nomeProduto": "Leite sem lactose 1L",
+    "quantidade": 5,
+    "valorEstimado": 34.5,
+    "data": "2026-11-12",
+    "motivo": "Produto fora do catálogo",
+    "status": "pendente"
+  }
+]
+```
+
+| Campo | Tipo | Descrição |
+| :--- | :--- | :--- |
+| id | texto | Identificador |
+| produtoId | texto | Id do produto. Só existe quando o item é do catálogo |
+| nomeProduto | texto | Nome do produto ou do item não cadastrado |
+| quantidade | número | Quantidade que o cliente procurou |
+| valorEstimado | número | Quantidade × preço unitário, em R$ |
+| data | texto (aaaa-mm-dd) | Data da procura |
+| motivo | texto | Produto indisponível, quantidade insuficiente ou produto fora do catálogo |
+| status | texto | `pendente` ou `pedido_efetuado` (arquivada) |
 
 ## Módulos e APIs
 
-Esta seção apresenta os módulos e APIs utilizados na solução
+A aplicação usa HTML, CSS e JavaScript puro. As bibliotecas abaixo são carregadas por CDN, sem instalação.
 
-**Images**:
+**Bibliotecas:**
 
-* Unsplash - [https://unsplash.com/](https://unsplash.com/) ⚠️ EXEMPLO ⚠️
+* Bootstrap 5.3.3 (CSS e JavaScript): layout, formulários, alertas e a janela de cadastro de usuário - [https://getbootstrap.com/](https://getbootstrap.com/)
+* Bootstrap Icons 1.11.3: ícones - [https://icons.getbootstrap.com/](https://icons.getbootstrap.com/)
+* Font Awesome (kit por CDN): ícones do menu lateral - [https://fontawesome.com/](https://fontawesome.com/)
 
-**Fonts:**
+Os gráficos de barras dos relatórios foram feitos só com HTML e CSS, sem biblioteca de gráficos.
 
-* Icons Font Face - [https://fontawesome.com/](https://fontawesome.com/) ⚠️ EXEMPLO ⚠️
+**Back end e API:**
 
-**Scripts:**
+* Node.js (versão LTS) com JSON Server 0.17.4 - [https://www.npmjs.com/package/json-server/v/0.17.4](https://www.npmjs.com/package/json-server/v/0.17.4)
+* O JSON Server cria uma API REST a partir do `db/db.json` e também serve as páginas da pasta `public`. Site e API ficam na porta 3000
+* As telas acessam a API com `fetch` (GET, POST, PUT, PATCH e DELETE)
+* O usuário logado fica no `sessionStorage` do navegador
 
-* jQuery - [http://www.jquery.com/](http://www.jquery.com/) ⚠️ EXEMPLO ⚠️
-* Bootstrap 4 - [http://getbootstrap.com/](http://getbootstrap.com/) ⚠️ EXEMPLO ⚠️
+Recursos da API:
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente os módulos e APIs utilizados no desenvolvimento da solução. Inclua itens como: (1) Frameworks, bibliotecas, módulos, etc. utilizados no desenvolvimento da solução; (2) APIs utilizadas para acesso a dados, serviços, etc.
+| Recurso | Conteúdo |
+| :--- | :--- |
+| `/usuarios` | [Usuários](#ed-usuarios) |
+| `/categorias` | [Categorias](#ed-categorias) |
+| `/fornecedores` | [Fornecedores](#ed-fornecedores) |
+| `/produtos` | [Produtos](#ed-produtos) |
+| `/lotes` | [Lotes](#ed-lotes) |
+| `/movimentacoes` | [Movimentações](#ed-movimentacoes) |
+| `/promocoes` | [Promoções](#ed-promocoes) |
+| `/vendasPerdidas` | [Vendas perdidas](#ed-vendas-perdidas) |
+
+### Como executar
+
+Pré-requisito: Node.js instalado.
+
+```bash
+cd código-fonte
+npm install
+npm start
+```
+
+* O `npm install` é obrigatório antes do primeiro `npm start`. Ele instala a versão 0.17.4 do JSON Server. Sem ele, o `npx` pode baixar a versão 1, que funciona de outro jeito
+* Depois do `npm start`, abra `http://localhost:3000` no navegador
+* Entre com um dos usuários de teste: `fernanda@validaestoque.com` ou `luciano@validaestoque.com`, senha `123456`
+* Os dados de exemplo foram montados para o dia 29/11/2026. Em outra data, as cores do Farol e os status mudam
 
 ---
 
