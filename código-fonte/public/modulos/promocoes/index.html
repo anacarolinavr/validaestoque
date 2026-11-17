@@ -4,61 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Promoções - ValidaEstoque</title>
 
-    <link rel="stylesheet" href="listagem.css">
-    <link rel="stylesheet" href="../../assets/css/styles.css">
     <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="promocoes.css">
 </head>
 
 <body>
-
     <!-- Cabeçalho -->
     <div id="cabecalho-container"></div>
 
     <div class="layout-container">
+
         <!-- Menu lateral -->
         <div id="menu-lateral-container"></div>
 
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content conteudo">
-            <h1>Promoções</h1>
+            <h2 class="titulo-pagina">Promoções</h2>
 
-            <!-- Barra de ações -->
-            <div class="promo-barra">
-                <input type="search" id="promo-busca" placeholder="Pesquisar promoções ou produto..."
-                    aria-label="Pesquisar promoções ou produto">
-                <button type="button" id="promo-atualizar" class="promo-btn promo-btn-vermelho">Atualizar</button>
-                <button type="button" id="promo-cadastrar" class="promo-btn promo-btn-escuro">+ Cadastrar
-                    promoção</button>
+            <div class="acoes">
+                <div class="pesquisa">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar por produto, lote ou descrição..."
+                        aria-label="Pesquisar por produto, lote ou descrição">
+                </div>
+
+                <div class="botoes">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                        Atualizar
+                    </button>
+                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                        + Cadastrar promoção
+                    </button>
+                </div>
             </div>
 
-            <!-- Tabela -->
-            <div class="promo-tabela-wrap">
-                <table class="promo-tabela">
+            <div class="filtros">
+                <div class="filtro">
+                    <label for="filtroStatus">Status</label>
+                    <select id="filtroStatus">
+                        <option value="">Todos</option>
+                        <option value="Ativa">Ativa</option>
+                        <option value="Agendada">Agendada</option>
+                        <option value="Encerrada">Encerrada</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+            <div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
+            <div id="mensagem" style="display: none;">
+                Nenhuma promoção encontrada.
+            </div>
+
+            <div class="tabela-container">
+                <table>
                     <thead>
                         <tr>
                             <th>Produto</th>
                             <th>Lote</th>
+                            <th>Descrição</th>
+                            <th>Preço original</th>
                             <th>Desconto</th>
-                            <th>Preço</th>
+                            <th>Preço promocional</th>
                             <th>Período</th>
-                            <th colspan="2">Status</th>
+                            <th>Status</th>
+                            <th class="coluna-acao"></th>
+                            <th class="coluna-acao"></th>
                         </tr>
                     </thead>
-                    <tbody id="promo-lista"></tbody>
+                    <tbody id="listaPromocoes">
+                    </tbody>
                 </table>
-                <p id="promo-vazio" class="promo-vazio" hidden>Nenhuma promoção encontrada.</p>
             </div>
-
         </main>
     </div>
 
-    <!-- JavaScript -->
-    <script src="listagem.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/estoque.js"></script>
+    <script src="../../assets/js/login.js"></script>
     <script src="../../assets/js/componentes/cabecalho.js"></script>
     <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <script src="promocoes.js"></script>
 </body>
 
 </html>
