@@ -1,0 +1,53 @@
+/* Duas colunas de campos (uma no celular) */
+.grade-produto {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem 3rem;
+}
+
+/* Campo com botão ao lado (Gerar / Leitor) */
+.campo-com-botao {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.campo-com-botao .form-control {
+	flex: 1;
+	min-width: 0;
+}
+
+.btn-auxiliar {
+	padding: 0 1.25rem;
+	border: none;
+	border-radius: 4px;
+	background-color: #d3d3d3;
+	color: #44505f;
+	font-size: 1rem;
+	cursor: pointer;
+}
+
+.btn-auxiliar:hover {
+	filter: brightness(0.9);
+}
+
+/* O Bootstrap tira a seta do select, aqui ela volta */
+select.form-control {
+	appearance: auto;
+	cursor: pointer;
+}
+
+.form-control[readonly] {
+	background-color: #f1f5f9;
+}
+
+.observacao-estoque {
+	margin: 0;
+	color: #64748b;
+	font-size: 0.95rem;
+}
+
+@media (max-width: 800px) {
+	.grade-produto {
+		grid-template-columns: 1fr;
+	}
+}
