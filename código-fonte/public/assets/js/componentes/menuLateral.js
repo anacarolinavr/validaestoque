@@ -43,7 +43,7 @@ function renderizarMenuLateral() {
                 </a>
                 
                 <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/fornecedores')}" 
-                   href="${basePath}/modulos/fornecedores/fornecedor.html">
+                   href="${basePath}/modulos/fornecedores/index.html">
                     Fornecedores <i class="fa-solid fa-chevron-right"></i>
                 </a>
                 
@@ -51,9 +51,14 @@ function renderizarMenuLateral() {
                    href="${basePath}/modulos/promocoes/index.html">
                     Promoções <i class="fa-solid fa-chevron-right"></i>
                 </a>
+
+                <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/vendasPerdidas')}" 
+                   href="${basePath}/modulos/vendasPerdidas/index.html">
+                    Vendas perdidas <i class="fa-solid fa-chevron-right"></i>
+                </a>
                 
                 <a class="nav-link d-flex justify-content-between align-items-center ${verificaAtivo('/modulos/relatorios')}" 
-                   href="#">
+                   href="${basePath}/modulos/relatorios/index.html">
                     Relatórios <i class="fa-solid fa-chevron-right"></i>
                 </a>
 
