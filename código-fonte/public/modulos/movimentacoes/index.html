@@ -30,7 +30,7 @@
             <!-- Pesquisa e botões -->
             <div class="acoes">
                 <div class="pesquisa">
-                    <input type="text" id="campoPesquisa" placeholder="Pesquisar lote...">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar produto, lote ou responsável...">
                 </div>
 
                 <div class="botoes">
@@ -81,6 +81,10 @@
                 </div>
             </div>
 
+            <!-- Mensagens -->
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+            <div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
             <!-- Mensagem quando não encontrar registros -->
             <div id="mensagem" style="display: none;">
                 Nenhuma movimentação encontrada
@@ -111,6 +115,8 @@
     </div>
 
     <!-- Scripts -->
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
     <script src="../../assets/js/login.js"></script>
     <script src="../../assets/js/componentes/cabecalho.js"></script>
     <script src="../../assets/js/componentes/menuLateral.js"></script>
