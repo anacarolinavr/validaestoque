@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - ValidaEstoque</title>
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="relatorios.css">
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content conteudo">
+            <h2 class="titulo-pagina">Relatórios</h2>
+            <p class="subtitulo">Perdas de estoque e vendas perdidas. Esta página só mostra dados, não altera nada.</p>
+
+            <section class="filtro-periodo" aria-labelledby="tituloFiltro">
+                <h3 id="tituloFiltro" class="titulo-filtro">Período das perdas</h3>
+
+                <div class="linha-filtro">
+                    <div class="campo-data">
+                        <label for="dataInicial">Data inicial</label>
+                        <input type="date" id="dataInicial">
+                    </div>
+                    <div class="campo-data">
+                        <label for="dataFinal">Data final</label>
+                        <input type="date" id="dataFinal">
+                    </div>
+
+                    <div class="atalhos" role="group" aria-label="Atalhos de período">
+                        <button type="button" class="btn-atalho" data-atalho="mes">Este mês</button>
+                        <button type="button" class="btn-atalho" data-atalho="30">Últimos 30 dias</button>
+                        <button type="button" class="btn-atalho" data-atalho="90">Últimos 90 dias</button>
+                        <button type="button" class="btn-atalho" data-atalho="tudo">Tudo</button>
+                    </div>
+
+                    <div class="botoes">
+                        <button type="button" id="btnAtualizar" class="btn-vermelho">Atualizar</button>
+                        <button type="button" id="btnImprimir" class="btn-cinza">
+                            <i class="bi bi-printer"></i> Imprimir
+                        </button>
+                    </div>
+                </div>
+
+                <p id="textoPeriodo" class="texto-periodo"></p>
+                <div id="avisoPeriodo" class="alert alert-warning" role="alert" style="display: none;"></div>
+            </section>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+            <div id="conteudoRelatorio">
+                <section class="secao" aria-labelledby="tituloResumo">
+                    <h3 id="tituloResumo" class="titulo-secao">Resumo do período</h3>
+                    <div class="cards">
+                        <div class="card-resumo card-total">
+                            <span class="card-rotulo">Total perdido</span>
+                            <strong id="cardTotalValor" class="card-valor">-</strong>
+                        </div>
+                        <div class="card-resumo">
+                            <span class="card-rotulo">Itens perdidos</span>
+                            <strong id="cardTotalItens" class="card-valor">-</strong>
+                            <small id="cardTotalProdutos" class="card-detalhe"></small>
+                        </div>
+                        <div class="card-resumo card-vencimento">
+                            <span class="card-rotulo">Perdido por vencimento</span>
+                            <strong id="cardVencimentoValor" class="card-valor">-</strong>
+                            <small id="cardVencimentoItens" class="card-detalhe"></small>
+                        </div>
+                        <div class="card-resumo card-avaria">
+                            <span class="card-rotulo">Perdido por avaria</span>
+                            <strong id="cardAvariaValor" class="card-valor">-</strong>
+                            <small id="cardAvariaItens" class="card-detalhe"></small>
+                        </div>
+                    </div>
+                    <p class="nota">
+                        <i class="bi bi-info-circle"></i>
+                        Perda é a saída por "Descarte por vencimento" ou "Avaria". O valor é estimado pelo preço de
+                        venda atual do produto (quantidade × preço de venda).
+                    </p>
+                    <p id="notaConsumo" class="nota"></p>
+                </section>
+
+                <div class="grade-duas-colunas">
+                    <section class="secao" aria-labelledby="tituloMotivo">
+                        <h3 id="tituloMotivo" class="titulo-secao">Perdas por motivo</h3>
+                        <div id="vazioMotivo" class="mensagem-vazia" style="display: none;">Nenhuma perda no período.</div>
+                        <div id="barrasMotivo" class="barras"></div>
+                        <div class="tabela-container">
+                            <table id="tabelaMotivo">
+                                <thead>
+                                    <tr>
+                                        <th>Motivo</th>
+                                        <th>Quantidade</th>
+                                        <th>Valor</th>
+                                        <th>% do total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listaMotivo"></tbody>
+                                <tfoot id="totalMotivo"></tfoot>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="secao" aria-labelledby="tituloMes">
+                        <h3 id="tituloMes" class="titulo-secao">Perdas por mês</h3>
+                        <div id="vazioMes" class="mensagem-vazia" style="display: none;">Nenhuma perda no período.</div>
+                        <div id="barrasMes" class="barras"></div>
+                    </section>
+                </div>
+
+                <section class="secao" aria-labelledby="tituloVencimento">
+                    <h3 id="tituloVencimento" class="titulo-secao">Produtos com mais perda por vencimento</h3>
+                    <div id="vazioVencimento" class="mensagem-vazia" style="display: none;">
+                        Nenhuma perda por vencimento no período.
+                    </div>
+                    <div class="tabela-container">
+                        <table id="tabelaVencimento">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Produto</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade</th>
+                                    <th>Valor</th>
+                                    <th class="coluna-barra">Comparação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaVencimento"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="secao" aria-labelledby="tituloHistorico">
+                    <h3 id="tituloHistorico" class="titulo-secao">Histórico de perdas</h3>
+                    <div class="pesquisa">
+                        <input type="text" id="campoPesquisa" placeholder="Pesquisar por produto ou lote..."
+                            aria-label="Pesquisar no histórico por produto ou lote">
+                    </div>
+                    <div id="vazioHistorico" class="mensagem-vazia" style="display: none;">Nenhuma perda no período.</div>
+                    <div class="tabela-container">
+                        <table id="tabelaHistorico">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Produto</th>
+                                    <th>Lote</th>
+                                    <th>Motivo</th>
+                                    <th>Quantidade</th>
+                                    <th>Valor</th>
+                                    <th>Responsável</th>
+                                    <th>Observação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaHistorico"></tbody>
+                            <tfoot id="totalHistorico"></tfoot>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="secao" aria-labelledby="tituloVendas">
+                    <h3 id="tituloVendas" class="titulo-secao">Vendas perdidas do mês</h3>
+                    <p class="nota">
+                        <i class="bi bi-info-circle"></i>
+                        Mostra o mês atual inteiro, independente do período escolhido acima.
+                    </p>
+                    <div class="cards">
+                        <div class="card-resumo card-total">
+                            <span class="card-rotulo">Total perdido por falta de itens</span>
+                            <strong id="cardVendasValor" class="card-valor">-</strong>
+                        </div>
+                        <div class="card-resumo">
+                            <span class="card-rotulo">Registros no mês</span>
+                            <strong id="cardVendasRegistros" class="card-valor">-</strong>
+                        </div>
+                        <div class="card-resumo card-avaria">
+                            <span class="card-rotulo">Ainda pendentes</span>
+                            <strong id="cardVendasPendentes" class="card-valor">-</strong>
+                        </div>
+                    </div>
+
+                    <h4 class="titulo-sub">Produtos mais procurados em falta</h4>
+                    <div id="vazioVendas" class="mensagem-vazia" style="display: none;">
+                        Nenhuma venda perdida registrada neste mês.
+                    </div>
+                    <div class="tabela-container">
+                        <table id="tabelaVendas">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Produto</th>
+                                    <th>Quantidade procurada</th>
+                                    <th>Valor estimado</th>
+                                    <th>Registros</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaVendas"></tbody>
+                        </table>
+                    </div>
+
+                    <a href="../vendasPerdidas/index.html" class="link-vendas">
+                        Ver vendas perdidas <i class="bi bi-arrow-right"></i>
+                    </a>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <script src="relatorios.js"></script>
+</body>
+
+</html>
