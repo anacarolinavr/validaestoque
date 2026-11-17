@@ -1,89 +1,104 @@
 <!DOCTYPE html>
-
 <html lang="pt-br">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 	<title>Lotes - ValidaEstoque</title>
 
-	<link rel="stylesheet" href="lotes.css">
-	<link rel="stylesheet" href="../../assets/css/styles.css">
-
+	<!-- FontAwesome -->
 	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<link rel="stylesheet" href="lotes.css">
 </head>
 
 <body>
-	<!-- Cabeçalho -->
+	<!-- Cabeçalho injetado via JS -->
 	<div id="cabecalho-container"></div>
 
 	<div class="layout-container">
 
-		<!-- Menu lateral -->
+		<!-- Menu lateral injetado via JS -->
 		<div id="menu-lateral-container"></div>
 
 		<!-- CONTEÚDO PRINCIPAL -->
 		<main class="main-content conteudo">
-
-			<h2>Lotes</h2>
+			<h2 class="titulo-pagina">Lotes</h2>
 
 			<!-- Pesquisa e botões -->
 			<div class="acoes">
-
 				<div class="pesquisa">
-					<input type="text" id="campoPesquisa" placeholder="Pesquisar lote...">
+					<input type="text" id="campoPesquisa"
+						placeholder="Pesquisar por produto, número do lote ou fornecedor...">
 				</div>
 
 				<div class="botoes">
-
-					<button id="btnAtualizar">
+					<button type="button" id="btnAtualizar" class="btn-vermelho">
 						Atualizar
 					</button>
-
-					<button id="btnCadastrar" class="cad" onclick="window.location.href='lotescadastrar.html'">
+					<button type="button" id="btnCadastrar" class="btn-cinza">
 						+ Cadastrar lote
 					</button>
-
 				</div>
-
 			</div>
 
-			<!-- Mensagem -->
-			<div id="mensagem">
+			<!-- Mensagens -->
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+			<div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
+			<!-- Legenda das cores de validade -->
+			<p class="legenda">
+				Ordem: o lote que vence primeiro fica no topo (os esgotados vão para o fim).
+				<span class="item-legenda"><span class="status-lote status-vencido"></span>Vencido</span>
+				<span class="item-legenda"><span class="status-lote status-critico"></span>Crítico (até 7 dias)</span>
+				<span class="item-legenda"><span class="status-lote status-atencao"></span>Atenção (8 a 30 dias)</span>
+				<span class="item-legenda"><span class="status-lote status-seguro"></span>Seguro (mais de 30 dias)</span>
+				<span class="item-legenda"><span class="status-lote status-esgotado"></span>Esgotado (saldo 0)</span>
+			</p>
+
+			<!-- Mensagem quando não encontrar lotes -->
+			<div id="mensagem" style="display: none;">
 				Nenhum lote encontrado
 			</div>
 
-			<!-- Tabela -->
-			<table>
-
-				<thead>
-					<tr>
-						<th>Produto</th>
-						<th>Lote</th>
-						<th>Quantidade</th>
-						<th>Vencimento</th>
-						<th>Status</th>
-						<th class="coluna-acao"></th>
-						<th class="coluna-acao"></th>
-					</tr>
-				</thead>
-
-				<tbody id="listaLotes">
-					<!-- Lotes inseridos pelo JavaScript -->
-				</tbody>
-
-			</table>
-
+			<!-- Tabela de lotes -->
+			<div class="tabela-rolagem">
+				<table>
+					<thead>
+						<tr>
+							<th>Produto</th>
+							<th>Lote</th>
+							<th>Fornecedor</th>
+							<th>Qtd. de entrada</th>
+							<th>Saldo</th>
+							<th>Entrada</th>
+							<th>Validade</th>
+							<th>Dias para vencer</th>
+							<th>Status</th>
+							<th class="coluna-acao"></th>
+							<th class="coluna-acao"></th>
+						</tr>
+					</thead>
+					<tbody id="listaLotes">
+						<!-- Os lotes serão inseridos pelo JavaScript -->
+					</tbody>
+				</table>
+			</div>
 		</main>
-
 	</div>
 
-	<script src="lotes.js"></script>
+	<!-- Scripts -->
+	<script src="../../assets/js/config.js"></script>
+	<script src="../../assets/js/utils.js"></script>
+	<script src="../../assets/js/estoque.js"></script>
+	<script src="../../assets/js/login.js"></script>
 	<script src="../../assets/js/componentes/cabecalho.js"></script>
 	<script src="../../assets/js/componentes/menuLateral.js"></script>
-	
 
+	<!-- Script específico da tela de listagem -->
+	<script src="lotes.js"></script>
 </body>
 
 </html>

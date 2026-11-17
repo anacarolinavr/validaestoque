@@ -1,246 +1,254 @@
-const API_URL = "http://localhost:3000";
+document.addEventListener("DOMContentLoaded", function () {
+	const listaLotes = document.getElementById("listaLotes");
+	const mensagem = document.getElementById("mensagem");
+	const mensagemErro = document.getElementById("mensagem-erro");
+	const mensagemSucesso = document.getElementById("mensagem-sucesso");
+	const btnAtualizar = document.getElementById("btnAtualizar");
+	const campoPesquisa = document.getElementById("campoPesquisa");
+	const btnCadastrar = document.getElementById("btnCadastrar");
 
-const listaLotes = document.getElementById("listaLotes");
-const mensagem = document.getElementById("mensagem");
-const btnAtualizar = document.getElementById("btnAtualizar");
-const campoPesquisa = document.getElementById("campoPesquisa");
-const btnCadastrar = document.getElementById("btnCadastrar");
+	const ROTULOS_STATUS = {
+		vencido: "Vencido",
+		critico: "Crítico",
+		atencao: "Atenção",
+		seguro: "Seguro",
+		esgotado: "Esgotado"
+	};
 
-let lotesCarregados = [];
-let produtosCarregados = [];
+	let lotesCarregados = [];
+	let produtosCarregados = [];
+	let fornecedoresCarregados = [];
+	let movimentacoesCarregadas = [];
 
-/* =========================
-CARREGAR LOTES
-========================= */
-
-function carregarLotes() {
-	Promise.all([
-		fetch(`${API_URL}/lotes`).then(resposta => resposta.json()),
-		fetch(`${API_URL}/produtos`).then(resposta => resposta.json())
-	]).then(dados => {
-
-		lotesCarregados = dados[0];
-		produtosCarregados = dados[1];
-
-		mostrarLotes(lotesCarregados);
-	}).catch(erro => {
-
-		console.log("Erro ao carregar lotes:", erro);
-
-		mensagem.innerHTML = "Erro ao carregar os lotes.";
-		mensagem.style.display = "block";
+	btnCadastrar.addEventListener("click", function () {
+		window.location.href = "form.html";
 	});
 
-}
-
-/* =========================
-MOSTRAR LOTES NA TABELA
-========================= */
-
-function mostrarLotes(lotes) {
-
-	listaLotes.innerHTML = "";
-
-	if (lotes.length === 0) {
-
-		mensagem.innerHTML = "Nenhum lote encontrado";
-		mensagem.style.display = "block";
-
-		return;
-	}
-
-	mensagem.style.display = "none";
-
-
-	lotes.forEach(lote => {
-
-		// Procura o produto relacionado ao lote
-		const produto = produtosCarregados.find(
-			item => item.id == lote.produtoId
-		);
-
-
-		// Cria uma nova linha na tabela
-		const linha = document.createElement("tr");
-
-
-		linha.innerHTML = `
-        <td> ${produto ? produto.nome : "-"}</td>
-
-        <td>${lote.numeroLote}</td>
-
-        <td>${lote.quantidade}</td>
-
-        <td>${formatarData(lote.dataValidade)}</td>
-
-        <td>${verificarStatus(lote.dataValidade)}</td>
-
-        <td>
-            <button class="btn-editar" onclick="editarLote('${lote.id}')">
-                Editar
-            </button>
-        </td>
-
-        <td>
-            <button class="btn-excluir" onclick="excluirLote('${lote.id}')">
-                X
-            </button>
-        </td>
-    `;
-
-
-		listaLotes.appendChild(linha);
+	btnAtualizar.addEventListener("click", function () {
+		esconderSucesso();
+		carregarLotes();
 	});
 
-}
+	campoPesquisa.addEventListener("input", aplicarFiltro);
 
-/* =========================
-FORMATAR DATA
-========================= */
-
-function formatarData(data) {
-	if (!data) {
-		return "-";
+	function mostrarErro(texto) {
+		mensagemErro.textContent = texto;
+		mensagemErro.style.display = "block";
 	}
 
-	const partes = data.split("-");
-
-	return `${partes[2]} /${partes[1]}/${partes[0]} `;
-}
-
-/* =========================
-VERIFICAR STATUS DO LOTE
-========================= */
-
-function verificarStatus(dataValidade) {
-	if (!dataValidade) {
-		return "-";
+	function esconderErro() {
+		mensagemErro.textContent = "";
+		mensagemErro.style.display = "none";
 	}
 
-	const hoje = new Date();
-
-	hoje.setHours(0, 0, 0, 0);
-
-	const partes = dataValidade.split("-");
-
-	const vencimento = new Date(
-		partes[0],
-		partes[1] - 1,
-		partes[2]
-	);
-
-
-	if (vencimento < hoje) {
-		return "Vencido";
+	function mostrarSucesso(texto) {
+		mensagemSucesso.textContent = texto;
+		mensagemSucesso.style.display = "block";
 	}
 
-	return "Válido";
-}
-
-/* =========================
-EDITAR LOTE
-========================= */
-
-function editarLote(id) {
-	window.location.href = `lotescadastrar.html?id=${id}`;
-}
-
-/* =========================
-EXCLUIR LOTE
-========================= */
-
-function excluirLote(id) {
-
-	const confirmar = confirm(
-		"Deseja realmente excluir este lote?"
-	);
-
-
-	if (!confirmar) {
-		return;
+	function esconderSucesso() {
+		mensagemSucesso.textContent = "";
+		mensagemSucesso.style.display = "none";
 	}
 
+	function buscarJson(caminho) {
+		return fetch(API_BASE + caminho).then(function (resposta) {
+			if (!resposta.ok) throw new Error("Erro ao consultar " + caminho + ": " + resposta.status);
+			return resposta.json();
+		});
+	}
 
-	fetch(`${API_URL} /lotes/${id} `, {
-		method: "DELETE"
-	}).then(resposta => {
+	function mesmoId(a, b) {
+		return String(a) === String(b);
+	}
 
-		if (!resposta.ok) {
-			throw new Error("Erro ao excluir lote");
+	function carregarLotes() {
+		esconderErro();
+		Promise.all([
+			buscarJson("/lotes"),
+			buscarJson("/produtos"),
+			buscarJson("/fornecedores"),
+			buscarJson("/movimentacoes")
+		]).then(function (dados) {
+			lotesCarregados = dados[0] || [];
+			produtosCarregados = dados[1] || [];
+			fornecedoresCarregados = dados[2] || [];
+			movimentacoesCarregadas = dados[3] || [];
+			aplicarFiltro();
+		}).catch(function (erro) {
+			console.error("Erro ao carregar lotes:", erro);
+			lotesCarregados = [];
+			listaLotes.innerHTML = "";
+			mensagem.style.display = "none";
+			mostrarErro("Não foi possível carregar os lotes. Verifique se o JSON Server está rodando e clique em Atualizar.");
+		});
+	}
+
+	function nomeProduto(lote) {
+		const produto = produtosCarregados.find(function (p) { return mesmoId(p.id, lote.produtoId); });
+		return produto ? produto.nome : "";
+	}
+
+	function nomeFornecedor(lote) {
+		const fornecedor = fornecedoresCarregados.find(function (f) { return mesmoId(f.id, lote.fornecedorId); });
+		if (!fornecedor) return "";
+		return fornecedor.ativo === false ? fornecedor.razaoSocial + " (inativo)" : fornecedor.razaoSocial;
+	}
+
+	function textoDias(dias) {
+		if (dias < 0) {
+			const passados = -dias;
+			return "venceu há " + passados + (passados === 1 ? " dia" : " dias");
+		}
+		if (dias === 0) return "vence hoje";
+		return dias + (dias === 1 ? " dia" : " dias");
+	}
+
+	// Esgotado vale mais que a validade
+	function situacao(lote, saldo) {
+		if (saldo <= 0) return "esgotado";
+		if (!lote.dataValidade) return "";
+		return statusValidade(lote.dataValidade).codigo;
+	}
+
+	// PVPS: vence primeiro fica no topo, esgotados no fim
+	function ordenar(itens) {
+		return itens.sort(function (a, b) {
+			const esgotadoA = a.saldo <= 0 ? 1 : 0;
+			const esgotadoB = b.saldo <= 0 ? 1 : 0;
+			if (esgotadoA !== esgotadoB) return esgotadoA - esgotadoB;
+			const validadeA = a.lote.dataValidade || "9999-12-31";
+			const validadeB = b.lote.dataValidade || "9999-12-31";
+			return validadeA.localeCompare(validadeB) ||
+				String(a.lote.numeroLote || "").localeCompare(String(b.lote.numeroLote || ""), "pt-BR");
+		});
+	}
+
+	function criarCelula(texto, classe) {
+		const celula = document.createElement("td");
+		celula.textContent = (texto === undefined || texto === null || texto === "") ? "-" : texto;
+		if (classe) celula.className = classe;
+		return celula;
+	}
+
+	function criarBotao(texto, classe, aoClicar) {
+		const celula = document.createElement("td");
+		const botao = document.createElement("button");
+		botao.type = "button";
+		botao.className = classe;
+		botao.textContent = texto;
+		botao.addEventListener("click", aoClicar);
+		celula.appendChild(botao);
+		return celula;
+	}
+
+	function criarCelulaStatus(codigo) {
+		const celula = document.createElement("td");
+		celula.className = "sem-quebra";
+		if (!codigo) {
+			celula.textContent = "-";
+			return celula;
+		}
+		const bolinha = document.createElement("span");
+		bolinha.className = "status-lote status-" + codigo;
+		bolinha.setAttribute("aria-hidden", "true");
+		celula.appendChild(bolinha);
+		celula.appendChild(document.createTextNode(ROTULOS_STATUS[codigo]));
+		return celula;
+	}
+
+	function mostrarLotes(itens) {
+		listaLotes.innerHTML = "";
+
+		if (!itens || itens.length === 0) {
+			mensagem.style.display = "block";
+			return;
 		}
 
+		mensagem.style.display = "none";
 
-		alert("Lote excluído com sucesso!");
+		itens.forEach(function (item) {
+			const lote = item.lote;
+			const codigo = situacao(lote, item.saldo);
+			const linha = document.createElement("tr");
+			if (codigo === "esgotado") linha.classList.add("lote-esgotado");
 
+			linha.appendChild(criarCelula(nomeProduto(lote)));
+			linha.appendChild(criarCelula(lote.numeroLote, "sem-quebra"));
+			linha.appendChild(criarCelula(nomeFornecedor(lote)));
+			linha.appendChild(criarCelula(lote.quantidade));
+			linha.appendChild(criarCelula(String(item.saldo), "coluna-saldo"));
+			linha.appendChild(criarCelula(formatarData(lote.dataEntrada), "sem-quebra"));
+			linha.appendChild(criarCelula(formatarData(lote.dataValidade), "sem-quebra"));
+			linha.appendChild(criarCelula(lote.dataValidade ? textoDias(diasAte(lote.dataValidade)) : "-", "sem-quebra"));
+			linha.appendChild(criarCelulaStatus(codigo));
 
-		carregarLotes();
-	}).catch(erro => {
+			linha.appendChild(criarBotao("Editar", "btn-editar", function () {
+				window.location.href = "form.html?id=" + encodeURIComponent(lote.id);
+			}));
+			linha.appendChild(criarBotao("Excluir", "btn-excluir", function () {
+				excluirLote(lote);
+			}));
 
-		console.log(
-			"Erro ao excluir lote:",
-			erro
-		);
+			listaLotes.appendChild(linha);
+		});
+	}
 
+	function descreverLote(lote) {
+		const produto = nomeProduto(lote);
+		return produto ? `"${lote.numeroLote}" (${produto})` : `"${lote.numeroLote}"`;
+	}
 
-		alert(
-			"Não foi possível excluir o lote."
-		);
-	});
-}
+	// O JSON Server apaga em cascata: não excluir se o lote tiver movimentações ou promoções
+	function excluirLote(lote) {
+		esconderErro();
+		esconderSucesso();
 
-/* =========================
-PESQUISAR LOTES
-========================= */
+		Promise.all([buscarJson("/movimentacoes"), buscarJson("/promocoes")])
+			.then(function (dados) {
+				const movimentacoes = (dados[0] || []).filter(function (m) { return mesmoId(m.loteId, lote.id); }).length;
+				const promocoes = (dados[1] || []).filter(function (p) { return mesmoId(p.loteId, lote.id); }).length;
 
-campoPesquisa.addEventListener("input", function () {
-	const textoPesquisa =
-		campoPesquisa.value.toLowerCase();
+				const partes = [];
+				if (movimentacoes > 0) partes.push(movimentacoes + " movimentação(ões)");
+				if (promocoes > 0) partes.push(promocoes + " promoção(ões)");
+				if (partes.length > 0) {
+					mostrarErro(`Não é possível excluir o lote ${descreverLote(lote)}: o lote tem ${partes.join(" e ")}. Lote que acabou fica registrado com saldo 0.`);
+					return;
+				}
 
+				const confirmar = confirm(`Deseja realmente excluir o lote ${descreverLote(lote)}?`);
+				if (!confirmar) return;
 
-	const lotesFiltrados = lotesCarregados.filter(lote => {
+				return fetch(`${API_BASE}/lotes/${encodeURIComponent(lote.id)}`, { method: "DELETE" })
+					.then(function (resposta) {
+						if (!resposta.ok) throw new Error("Erro ao excluir: " + resposta.status);
+						mostrarSucesso(`Lote ${descreverLote(lote)} excluído com sucesso.`);
+						carregarLotes();
+					});
+			})
+			.catch(function (erro) {
+				console.error("Erro ao excluir lote:", erro);
+				mostrarErro("Não foi possível excluir o lote. Verifique se o JSON Server está rodando e tente novamente.");
+			});
+	}
 
-		// Procura o produto relacionado ao lote
-		const produto = produtosCarregados.find(
-			item => item.id == lote.produtoId
-		);
+	function aplicarFiltro() {
+		const textoPesquisa = campoPesquisa.value.trim().toLowerCase();
 
+		const itens = lotesCarregados
+			.filter(function (lote) {
+				const campos = [nomeProduto(lote), lote.numeroLote, nomeFornecedor(lote)];
+				return campos.some(function (campo) {
+					return String(campo || "").toLowerCase().includes(textoPesquisa);
+				});
+			})
+			.map(function (lote) {
+				return { lote: lote, saldo: saldoDoLote(lote, movimentacoesCarregadas) };
+			});
 
-		const nomeProduto = produto
-			? produto.nome.toLowerCase()
-			: "";
+		mostrarLotes(ordenar(itens));
+	}
 
-
-		const numeroLote = lote.numeroLote
-			? lote.numeroLote.toLowerCase()
-			: "";
-
-
-		return (
-			nomeProduto.includes(textoPesquisa) ||
-			numeroLote.includes(textoPesquisa)
-		);
-	});
-
-
-	mostrarLotes(lotesFiltrados);
+	carregarLotes();
 });
-
-/* =========================
-BOTÃO ATUALIZAR
-========================= */
-
-btnAtualizar.addEventListener("click", carregarLotes);
-
-/* =========================
-BOTÃO CADASTRAR
-========================= */
-
-btnCadastrar.addEventListener("click", function () {
-	window.location.href = "lotescadastrar.html";
-});
-
-/* =========================
-CARREGAR AO ABRIR A PÁGINA
-========================= */
-
-carregarLotes();
