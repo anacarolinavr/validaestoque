@@ -34,11 +34,11 @@
 						placeholder="Pesquisar por nome, código, código de barras, categoria ou fornecedor...">
 				</div>
 
-				<div class="botoes">
-					<button type="button" id="btnAtualizar" class="btn-vermelho">
+				<div class="botoes col-12 col-md-auto flex-wrap">
+					<button type="button" id="btnAtualizar" class="btn-vermelho flex-fill">
 						Atualizar
 					</button>
-					<button type="button" id="btnCadastrar" class="btn-cinza">
+					<button type="button" id="btnCadastrar" class="btn-cinza flex-fill">
 						+ Cadastrar produto
 					</button>
 				</div>
@@ -54,7 +54,7 @@
 			</div>
 
 			<!-- Tabela de produtos -->
-			<div class="tabela-rolagem">
+			<div class="tabela-rolagem table-responsive">
 				<table>
 					<thead>
 						<tr>
@@ -79,6 +79,9 @@
 	</div>
 
 	<!-- Scripts -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
 	<script src="../../assets/js/config.js"></script>
 	<script src="../../assets/js/utils.js"></script>
 	<script src="../../assets/js/estoque.js"></script>
