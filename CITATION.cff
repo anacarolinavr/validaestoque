@@ -1,31 +1,29 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: 
+title: ValidaEstoque 
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names:
-  - name-suffix: Professor
+  - family-names: Ana
+    given-names: Carolina 
+  - family-names: Pyramo
+    given-names: Henrique 
+  - family-names: Leite 
+    given-names: Lucas 
+  - family-names: Faria
+    given-names: Michael
+  - family-names: Eduarda
+    given-names: Priscilla
+  - family-names: Gabriel 
+    given-names: Wallace 
+  - name-suffix: Professor  
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Maciel 
+    given-names: Wesley
+
 keywords:
-  - 
-  - 
-repository-code: 
+  - Gestão de estoque 
+  - Controle de Validade
+  - ODS 12 
+repository-code: https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel.git
 license: CC-BY-4.0
 version: 1.0.0
-date-released: 2022-07-14
+date-released: 2026-11-29
