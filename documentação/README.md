@@ -44,9 +44,9 @@ Desenvolver uma aplicação web intuitiva para solucionar o problema de controle
 
 ## Justificativa
 
-De acordo com dados do SEBRAE e pesquisas da ABRAS (Associação Brasileira de Supermercados), a perda de produtos por vencimento representa entre 2% e 4% do faturamento bruto de pequenos mercados de bairro. Além disso, a ruptura de estoque causa a perda de até 7% das vendas potenciais, desgastando a relação de confiança com o cliente.
+De acordo com a Pesquisa Abrappe de Perdas no Varejo Brasileiro 2024, as perdas em supermercados convencionais chegaram a 2,50% em 2023 e o vencimento foi responsável por 26,35% das quebras operacionais. Na pesquisa de Eficiência Operacional da ABRAS (2023), o prazo de validade aparece como a principal causa das quebras operacionais, com 43% em 2022. Além disso, a falta de produto na prateleira (ruptura de estoque) faz o cliente deixar de comprar, desgastando a relação de confiança com ele.
 
-A automação simples e visual do saldo e das datas de validade reduz em até 80% as perdas por descarte, viabilizando ações preventivas (como liquidações ou doações). O projeto se justifica pela forte demanda por uma solução acessível, barata e sem a burocracia de sistemas ERP complexos.
+A automação simples e visual do saldo e das datas de validade ajuda a reduzir as perdas por descarte, viabilizando ações preventivas (como liquidações ou doações). O projeto se justifica pela forte demanda por uma solução acessível, barata e sem a burocracia de sistemas ERP complexos.
 
 ## Público-Alvo
 
@@ -762,5 +762,10 @@ npm start
 
 # Referências
 
-* ABRAS - Associação Brasileira de Supermercados. **Pesquisa de Eficiência Operacional e Perdas no Varejo**.
-* SEBRAE. **Gestão de Estoque e Controle de Validade para Pequenos Negócios**.
+* ABRAS. Associação Brasileira de Supermercados. **Pesquisa de Eficiência Operacional 2023** (ano-base 2022). São Paulo: ABRAS, 2023. Disponível em: https://static.abras.com.br/pdf/pesquisa-de-eficiencia-operacional-2023.pdf. Acesso em: 18 set. 2026.
+* ABRAPPE. Associação Brasileira de Prevenção de Perdas. **Pesquisa Abrappe de Perdas no Varejo Brasileiro 2024**. Resultados divulgados por VALIDCODE. [S. l.]: Validcode, [s.d.]. Disponível em: https://www.validcode.com.br/resultados-pesquisa-abrappe-de-perdas-no-varejo-2024/. Acesso em: 18 set. 2026.
+* ONU BRASIL. **ONU: 17% de todos os alimentos disponíveis para consumo são desperdiçados**. Brasília, DF: ONU Brasil, 4 mar. 2021. Disponível em: https://brasil.un.org/pt-br/node/114718. Acesso em: 18 set. 2026.
+* BOOTSTRAP. **Bootstrap 5.3.3**. [S. l.]: Bootstrap, [s.d.]. Disponível em: https://getbootstrap.com/. Acesso em: 18 set. 2026.
+* BOOTSTRAP. **Bootstrap Icons 1.11.3**. [S. l.]: Bootstrap, [s.d.]. Disponível em: https://icons.getbootstrap.com/. Acesso em: 18 set. 2026.
+* FONT AWESOME. **Font Awesome**. [S. l.]: Fonticons, [s.d.]. Disponível em: https://fontawesome.com/. Acesso em: 18 set. 2026.
+* TYPICODE. **JSON Server 0.17.4**. [S. l.]: npm, [s.d.]. Disponível em: https://www.npmjs.com/package/json-server/v/0.17.4. Acesso em: 18 set. 2026.

@@ -2,18 +2,18 @@ cff-version: 1.0.1
 message: Please cite this software using these metadata.
 title: ValidaEstoque 
 authors:
-  - family-names: Ana
-    given-names: Carolina 
+  - family-names: Ribeiro
+    given-names: Ana Carolina Viana
   - family-names: Pyramo
-    given-names: Henrique 
-  - family-names: Leite 
-    given-names: Lucas 
+    given-names: Henrique Marques
+  - family-names: Silva
+    given-names: Lucas Leite
   - family-names: Faria
-    given-names: Michael
-  - family-names: Eduarda
-    given-names: Priscilla
-  - family-names: Gabriel 
-    given-names: Wallace 
+    given-names: Michael de Oliveira
+  - family-names: Costa
+    given-names: Priscilla Eduarda Gonçalves
+  - family-names: Da Silva
+    given-names: Wallace Gabriel Moreira
   - name-suffix: Professor  
     affiliation: PUC Minas
     family-names: Maciel 
