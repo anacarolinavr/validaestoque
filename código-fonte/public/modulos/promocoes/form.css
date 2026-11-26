@@ -1,0 +1,56 @@
+/* Duas colunas de campos (uma no celular) */
+.grade-promocao {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem 3rem;
+}
+
+/* Preços na mesma linha */
+.grade-precos {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 1.5rem;
+}
+
+/* Devolve a seta do select que o Bootstrap tira */
+select.form-control {
+	appearance: auto;
+	cursor: pointer;
+}
+
+.form-control[readonly] {
+	background-color: #f1f5f9;
+	color: #475569;
+	cursor: default;
+}
+
+.form-text {
+	color: #64748b;
+}
+
+.bloco-cancelamento {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	background-color: #f8fafc;
+}
+
+.bloco-cancelamento[hidden] {
+	display: none;
+}
+
+.bloco-cancelamento .form-check-label {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: #475569;
+}
+
+@media (max-width: 800px) {
+	.grade-promocao,
+	.grade-precos {
+		grid-template-columns: 1fr;
+	}
+}

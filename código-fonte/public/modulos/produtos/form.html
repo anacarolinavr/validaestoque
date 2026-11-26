@@ -4,81 +4,120 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Produto - ValidaEstoque</title>
 
-	<title>Cadastrar Produtos - ValidaEstoque</title>
-
-	<link rel="stylesheet" href="cadastrar.css">
-	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<!-- FontAwesome -->
 	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<link rel="stylesheet" href="form.css">
 </head>
 
 <body>
-
-	<!-- Cabeçalho -->
-	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
+	<!-- Cabeçalho injetado via JS -->
 	<div id="cabecalho-container"></div>
 
 	<div class="layout-container">
-		<!-- Container vazio onde o JavaScript vai injetar o menu -->
+
+		<!-- Menu lateral injetado via JS -->
 		<div id="menu-lateral-container"></div>
 
-		<!-- CONTEÚDO PRINCIPAL (Home) -->
-		<main class="main-content conteudo">
-			<h1>Cadastrar Produto</h1>
-			<div class="bar">
-				<input id="busca" placeholder="Pesquisar categoria...">
-				<button class="b red" id="excluir" type="button">Excluir</button>
-				<button class="b dk" id="atualizar" type="button">Atualizar</button>
-				<button class="b cad" id="novo" type="button">+ Cadastrar produto</button>
-			</div>
-			<form id="f" autocomplete="off">
-				<div class="full"><label for="nome">Nome do produto:</label><input id="nome" required></div>
-				<div class="grid">
-					<div class="f"><label for="cod">Código Interno:</label>
-						<div class="with"><input id="cod" required><button type="button" class="sm"
-								id="gerar">Gerar</button></div>
-					</div>
-					<div class="f"><label for="barras">Código de barras:</label>
-						<div class="with"><input id="barras" inputmode="numeric"><button type="button" class="sm"
-								id="leitor">Leitor</button></div>
-					</div>
-					<div class="f"><label for="atual">Estoque atual:</label><input id="atual" type="number" min="0"
-							required></div>
-					<div class="f"><label for="min">Estoque mínimo:</label><input id="min" type="number" min="0"
-							required></div>
-					<div class="f"><label for="cat">Categoria</label><input id="cat" list="cats" required><datalist
-							id="cats"></datalist></div>
-					<div class="f"><label for="preco">Preço de venda:</label><input id="preco" type="number" step="0.01"
-							min="0" required></div>
-					<div class="f"><label for="margem">Margem de lucro:</label><input id="margem" type="number"
-							step="0.1" min="0" placeholder="%"></div>
-					<div class="f"><label for="forn">Fornecedor</label><input id="forn"></div>
+		<!-- CONTEÚDO PRINCIPAL -->
+		<main class="main-content">
+			<h2 class="titulo-pagina" id="titulo-tela">Cadastrar Produto</h2>
+
+			<!-- Mensagens -->
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+			<div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
+			<form id="form-produto" class="formulario-padrao" autocomplete="off" novalidate>
+
+				<div class="form-group">
+					<label for="nome" class="form-label">Nome do produto:</label>
+					<input type="text" id="nome" class="form-control" maxlength="100" required>
 				</div>
-				<div class="acts"><button class="b dk" type="button" id="cancelar">Cancelar</button><button
-						class="b blue" type="submit">Salvar</button></div>
+
+				<div class="grade-produto">
+					<div class="form-group">
+						<label for="codigo" class="form-label">Código interno:</label>
+						<div class="campo-com-botao">
+							<input type="text" id="codigo" class="form-control" readonly
+								title="Gerado automaticamente">
+							<button type="button" class="btn-auxiliar" id="btn-gerar">Gerar</button>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="codigoBarras" class="form-label">Código de barras:</label>
+						<div class="campo-com-botao">
+							<input type="text" id="codigoBarras" class="form-control" inputmode="numeric"
+								maxlength="20" placeholder="Somente números" required>
+							<button type="button" class="btn-auxiliar" id="btn-leitor">Leitor</button>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="unidadeMedida" class="form-label">Unidade de medida:</label>
+						<input type="text" id="unidadeMedida" class="form-control" maxlength="20"
+							placeholder="Ex.: un, kg, l, pct" required>
+					</div>
+
+					<div class="form-group">
+						<label for="estoqueMinimo" class="form-label">Estoque mínimo:</label>
+						<input type="number" id="estoqueMinimo" class="form-control" min="0" step="1" required>
+					</div>
+
+					<div class="form-group">
+						<label for="categoriaId" class="form-label">Categoria:</label>
+						<select id="categoriaId" class="form-control" required>
+							<option value="">Carregando categorias...</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="fornecedorId" class="form-label">Fornecedor:</label>
+						<select id="fornecedorId" class="form-control" required>
+							<option value="">Carregando fornecedores...</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="precoVenda" class="form-label">Preço de venda (R$):</label>
+						<input type="number" id="precoVenda" class="form-control" min="0.01" step="0.01" required>
+					</div>
+
+					<div class="form-group">
+						<label for="margemLucro" class="form-label">Margem de lucro (%):</label>
+						<input type="number" id="margemLucro" class="form-control" min="0" step="0.1" required>
+					</div>
+				</div>
+
+				<p class="observacao-estoque">
+					O estoque não é digitado: ele é calculado pelos lotes e movimentações do produto.
+				</p>
+
+				<!-- Rodapé do formulário -->
+				<div class="form-rodape">
+					<button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar">Cancelar</button>
+					<button type="submit" class="btn-padrao btn-azul btn-largo" id="btn-salvar">Salvar</button>
+				</div>
 			</form>
-			<div class="tbl">
-				<table>
-					<thead>
-						<tr>
-							<th>Nome</th>
-							<th>Código</th>
-							<th>Categoria</th>
-							<th>Estoque</th>
-							<th>Preço</th>
-							<th>Fornecedor</th>
-						</tr>
-					</thead>
-					<tbody id="lista"></tbody>
-				</table>
-			</div>
 		</main>
 	</div>
 
-	<!-- JavaScript -->
-	<script src="cadastrar.js"></script>
+	<!-- Scripts -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script src="../../assets/js/config.js"></script>
+	<script src="../../assets/js/utils.js"></script>
+	<script src="../../assets/js/login.js"></script>
 	<script src="../../assets/js/componentes/cabecalho.js"></script>
 	<script src="../../assets/js/componentes/menuLateral.js"></script>
+
+	<!-- Script específico desta tela -->
+	<script src="form.js"></script>
 </body>
 
 </html>

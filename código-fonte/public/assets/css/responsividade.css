@@ -1,0 +1,33 @@
+/* Ajustes para tablet e celular que as classes do Bootstrap não resolvem */
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+/* Celular */
+@media (max-width: 767.98px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+  /* Painel do menu mais estreito que o padrão do Bootstrap */
+  .sidebar {
+    --bs-offcanvas-width: 280px;
+  }
+
+  .main-content .titulo-pagina {
+    font-size: 1.8rem;
+  }
+
+  .painel-saudacao {
+    font-size: 1.6rem;
+  }
+
+  /* Relatórios: uma coluna só */
+  .main-content .grade-duas-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

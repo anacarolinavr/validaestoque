@@ -4,82 +4,93 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 	<title>Produtos - ValidaEstoque</title>
 
-	<link rel="stylesheet" href="produtos.css">
-	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<!-- FontAwesome -->
 	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<link rel="stylesheet" href="produtos.css">
 </head>
 
 <body>
-
-	<!-- Cabeçalho -->
-	<!-- Container vazio onde o JavaScript vai injetar o cabeçalho -->
+	<!-- Cabeçalho injetado via JS -->
 	<div id="cabecalho-container"></div>
 
 	<div class="layout-container">
-		<!-- Container vazio onde o JavaScript vai injetar o menu -->
+
+		<!-- Menu lateral injetado via JS -->
 		<div id="menu-lateral-container"></div>
 
-		<!-- CONTEÚDO PRINCIPAL (Home) -->
+		<!-- CONTEÚDO PRINCIPAL -->
 		<main class="main-content conteudo">
-			<h2>Produtos</h2>
+			<h2 class="titulo-pagina">Produtos</h2>
 
 			<!-- Pesquisa e botões -->
 			<div class="acoes">
-
 				<div class="pesquisa">
-					<input type="text" id="campoPesquisa" placeholder="Pesquisar produto...">
+					<input type="text" id="campoPesquisa"
+						placeholder="Pesquisar por nome, código, código de barras, categoria ou fornecedor...">
 				</div>
 
-				<div class="botoes">
-					<button id="btnAtualizar">
+				<div class="botoes col-12 col-md-auto flex-wrap">
+					<button type="button" id="btnAtualizar" class="btn-vermelho flex-fill">
 						Atualizar
 					</button>
-
-					<button id="btnCadastrar" onclick="window.location.href='/modulos/produtos/cadastrar.html'">
+					<button type="button" id="btnCadastrar" class="btn-cinza flex-fill">
 						+ Cadastrar produto
 					</button>
 				</div>
-
 			</div>
 
+			<!-- Mensagens -->
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+			<div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
 
 			<!-- Mensagem quando não encontrar produtos -->
-			<div id="mensagem">
+			<div id="mensagem" style="display: none;">
 				Nenhum produto encontrado
 			</div>
 
-
 			<!-- Tabela de produtos -->
-			<table>
-
-				<thead>
-					<tr>
-						<th>Produto</th>
-						<th>Código</th>
-						<th>Categoria</th>
-						<th>Estoque</th>
-						<th>Preço</th>
-						<th>Fornecedor</th>
-						 <th class="coluna-acao"></th>
-                         <th class="coluna-acao"></th>
-					</tr>
-				</thead>
-
-				<tbody id="listaProdutos">
-					<!-- Os produtos serão inseridos pelo JavaScript -->
-				</tbody>
-
-			</table>
+			<div class="tabela-rolagem table-responsive">
+				<table>
+					<thead>
+						<tr>
+							<th>Produto</th>
+							<th>Código</th>
+							<th>Código de barras</th>
+							<th>Categoria</th>
+							<th>Fornecedor</th>
+							<th>Preço</th>
+							<th>Estoque</th>
+							<th>Estoque mínimo</th>
+							<th class="coluna-acao"></th>
+							<th class="coluna-acao"></th>
+						</tr>
+					</thead>
+					<tbody id="listaProdutos">
+						<!-- Os produtos serão inseridos pelo JavaScript -->
+					</tbody>
+				</table>
+			</div>
 		</main>
 	</div>
 
-	<!-- JavaScript -->
-	<script src="produtos.js"></script>
+	<!-- Scripts -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script src="../../assets/js/config.js"></script>
+	<script src="../../assets/js/utils.js"></script>
+	<script src="../../assets/js/estoque.js"></script>
+	<script src="../../assets/js/login.js"></script>
 	<script src="../../assets/js/componentes/cabecalho.js"></script>
 	<script src="../../assets/js/componentes/menuLateral.js"></script>
+
+	<!-- Script específico da tela de listagem -->
+	<script src="produtos.js"></script>
 </body>
 
 </html>

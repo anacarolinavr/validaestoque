@@ -27,17 +27,7 @@
 
 			<h2 class="titulo-pagina" id="titulo-tela">Categoria</h2>
 
-			<!-- Barra de Ações Superior -->
-			<div class="barra-acoes">
-				<div class="pesquisa-box">
-					<input type="text" placeholder="Pesquisar categoria..." class="input-padrao">
-				</div>
-				<div class="botoes-acao">
-					<button type="button" id="btn-excluir" class="btn-padrao btn-vermelho">Excluir</button>
-					<button type="button" class="btn-padrao btn-cinza-escuro">Atualizar</button>
-					<button type="button" class="btn-padrao btn-vermelho">+ Cadastrar categoria</button>
-				</div>
-			</div>
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
 
 			<!-- Formulário -->
 			<form id="form-categoria" class="formulario-padrao">
@@ -70,6 +60,11 @@
 	</div>
 
 	<!-- Scripts de Autenticação e Componentes -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script src="../../assets/js/config.js"></script>
+	<script src="../../assets/js/utils.js"></script>
 	<script src="../../assets/js/login.js"></script>
 	<script src="../../assets/js/componentes/cabecalho.js"></script>
 	<script src="../../assets/js/componentes/menuLateral.js"></script>

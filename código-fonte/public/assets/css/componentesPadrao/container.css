@@ -1,10 +1,11 @@
 .layout-container {
   display: flex;
-  min-height: calc(100vh - 60px); /* Ocupa a tela inteira descontando o header */
+  min-height: calc(100vh - 90px); /* Ocupa a tela inteira descontando o header */
 }
 
 .main-content {
   flex-grow: 1;
+  min-width: 0; /* Deixa as tabelas rolarem dentro do conteúdo */
   padding: 3rem;
   background-color: #ffffff;
 }

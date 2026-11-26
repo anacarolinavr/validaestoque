@@ -1,65 +1,340 @@
-.saudacao {
+/* Importado em todas as páginas: use só classes painel- e farol- */
+
+/* Deixa a tabela rolar dentro da área de conteúdo em vez de alargar a página */
+.main-content.painel {
+  min-width: 0;
+}
+
+/* Topo: saudação e botão Atualizar */
+.painel-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.painel-saudacao {
   font-size: 2rem;
   font-weight: 500;
   color: #334155;
-  margin-bottom: 3rem;
+  margin: 0;
 }
 
-.card-info {
-  background-color: #e2e8f0;
+.painel-btn-atualizar {
+  height: 42px;
+  padding: 0 24px;
+  border: none;
   border-radius: 4px;
-  min-height: 110px;
-  padding: 1.25rem;
+  background-color: #d43838;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.painel-carregando {
+  padding: 12px;
+  margin-bottom: 1rem;
+  color: #475569;
+}
+
+.painel-secao-titulo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 0.5rem;
+}
+
+.painel-ajuda {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+/* Farol: 3 contadores clicáveis */
+.painel-farol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 2.5rem;
+}
+
+.farol-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.farol-card:hover {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.farol-card:focus-visible {
+  outline: 3px solid #1e40af;
+  outline-offset: 2px;
+}
+
+.farol-bola {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.farol-vermelho .farol-bola {
+  background-color: #dc2626;
+}
+
+.farol-amarelo .farol-bola {
+  background-color: #facc15;
+}
+
+.farol-verde .farol-bola {
+  background-color: #16a34a;
+}
+
+.farol-texto {
   display: flex;
   flex-direction: column;
 }
 
-.card-info .card-title {
+.farol-numero {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1f2937;
+}
+
+.farol-rotulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.farol-regra {
+  font-size: 0.8rem;
   color: #64748b;
+}
+
+/* Card ativo */
+.farol-vermelho.farol-ativo {
+  border-color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.farol-amarelo.farol-ativo {
+  border-color: #ca8a04;
+  background-color: #fef9c3;
+}
+
+.farol-verde.farol-ativo {
+  border-color: #16a34a;
+  background-color: #dcfce7;
+}
+
+/* Cards de estoque */
+.painel-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 2.5rem;
+}
+
+.painel-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 110px;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  background-color: #e2e8f0;
+}
+
+.painel-card-alerta {
+  background-color: #fef9c3;
+}
+
+.painel-card-perigo {
+  background-color: #fee2e2;
+}
+
+.painel-card-titulo {
   font-size: 0.9rem;
   font-weight: 400;
+  color: #475569;
   margin-bottom: 6px;
 }
 
-.card-info .card-value {
-  color: #64748b;
-  font-size: 0.95rem;
+.painel-card-valor {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1f2937;
   margin: 0;
 }
 
-.card-info .card-link {
+.painel-card-nota {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.painel-card-link {
+  margin-top: auto;
+  padding-top: 6px;
   font-size: 0.8rem;
-  color: #475569;
+  color: #334155;
   text-decoration: none;
 }
 
-.card-info .card-link:hover {
+.painel-card-link:hover {
   text-decoration: underline;
 }
 
-/* Bolinhas de status na parte inferior */
-.indicadores-container {
-  display: flex;
-  gap: 4rem;
-  margin-top: 5rem;
-  padding-left: 1rem;
-}
-
-.indicador-item {
+/* Tabela */
+.painel-tabela-topo {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
 }
 
-.indicador-item span {
-  font-weight: 600;
+.painel-tabela-topo .painel-secao-titulo {
+  margin: 0;
+}
+
+.painel-filtro-atual {
+  font-size: 0.9rem;
   color: #475569;
-  font-size: 1.2rem;
 }
 
-.indicador-bola {
-  width: 70px;
-  height: 70px;
-  background-color: #e2e8f0;
+.painel-btn-todos {
+  height: 36px;
+  padding: 0 16px;
+  margin-left: auto;
+  border: none;
+  border-radius: 4px;
+  background-color: #4b5968;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.painel-btn-todos:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.painel-vazio {
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #dddddd;
+  background-color: #f9fafb;
+  color: #475569;
+}
+
+.painel-tabela-rolagem {
+  overflow-x: auto;
+}
+
+.painel-tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.painel-tabela thead {
+  background-color: #aaaaaa;
+}
+
+.painel-tabela th {
+  padding: 10px 8px;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #4b5563;
+  border-right: 1px solid #999999;
+}
+
+.painel-tabela td {
+  padding: 10px 8px;
+  text-align: center;
+  color: #222222;
+  background-color: #e5e5e5;
+  border-right: 1px solid #cccccc;
+  border-bottom: 1px solid #cccccc;
+  vertical-align: middle;
+}
+
+.painel-tabela th:last-child,
+.painel-tabela td:last-child {
+  border-right: none;
+}
+
+/* Faixa colorida à esquerda de cada linha, na cor do Farol */
+.painel-linha-vermelho td:first-child {
+  box-shadow: inset 6px 0 0 #dc2626;
+}
+
+.painel-linha-amarelo td:first-child {
+  box-shadow: inset 6px 0 0 #facc15;
+}
+
+.painel-linha-verde td:first-child {
+  box-shadow: inset 6px 0 0 #16a34a;
+}
+
+.painel-sem-quebra {
+  white-space: nowrap;
+}
+
+.painel-coluna-farol {
+  text-align: left !important;
+  padding-left: 16px !important;
+}
+
+.painel-coluna-produto {
+  text-align: left !important;
+  min-width: 140px;
+}
+
+.painel-coluna-produto a {
+  color: #1e3a8a;
+}
+
+.painel-coluna-estoque {
+  font-weight: 700;
+}
+
+.painel-coluna-motivo {
+  text-align: left !important;
+  min-width: 200px;
+}
+
+.painel-bolinha {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.painel-bolinha-vermelho {
+  background-color: #dc2626;
+}
+
+.painel-bolinha-amarelo {
+  background-color: #facc15;
+}
+
+.painel-bolinha-verde {
+  background-color: #16a34a;
 }

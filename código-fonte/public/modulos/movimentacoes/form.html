@@ -11,6 +11,7 @@
 
 	<!-- CSS Global (inclui o CSS padrão de formulário) -->
 	<link rel="stylesheet" href="../../assets/css/styles.css">
+	<link rel="stylesheet" href="form.css">
 </head>
 
 <body>
@@ -30,13 +31,14 @@
 				  form.html      -> nova movimentação
 				  form.html?id=X -> editar a movimentação X
 				A exclusão é feita direto na listagem.
-				A lógica (carregar selects, salvar e atualizar o saldo do lote)
-				fica no script do formulário (form.js), ainda a ser criado.
 			-->
 			<h2 class="titulo-pagina" id="titulo-tela">Movimentação</h2>
 
+			<!-- Mensagem de erro -->
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+
 			<!-- Formulário -->
-			<form id="form-movimentacao" class="formulario-padrao">
+			<form id="form-movimentacao" class="formulario-padrao" novalidate>
 
 				<div class="form-group">
 					<label for="produto" class="form-label">Produto:</label>
@@ -47,9 +49,10 @@
 
 				<div class="form-group">
 					<label for="lote" class="form-label">Lote:</label>
-					<select id="lote" name="loteId" class="form-control" required>
-						<option value="">Selecione um lote</option>
+					<select id="lote" name="loteId" class="form-control" required disabled>
+						<option value="">Selecione primeiro o produto</option>
 					</select>
+					<small class="form-text">Lotes em ordem de validade: o que vence primeiro aparece no topo.</small>
 				</div>
 
 				<div class="form-group">
@@ -63,20 +66,24 @@
 
 				<div class="form-group">
 					<label for="motivo" class="form-label">Motivo:</label>
-					<select id="motivo" name="motivo" class="form-control" required>
-						<option value="">Selecione o motivo</option>
-						<option value="compra">Compra</option>
-						<option value="venda">Venda</option>
-						<option value="descarte_vencimento">Descarte por vencimento</option>
-						<option value="avaria">Avaria</option>
-						<option value="consumo_interno">Consumo interno</option>
+					<select id="motivo" name="motivo" class="form-control" required disabled>
+						<option value="">Selecione primeiro o tipo</option>
 					</select>
 				</div>
 
 				<div class="form-group">
 					<label for="quantidade" class="form-label">Quantidade:</label>
-					<input type="number" id="quantidade" name="quantidade" class="form-control" min="1" required>
+					<input type="number" id="quantidade" name="quantidade" class="form-control" min="1" step="1" required>
 				</div>
+
+				<!-- Saldo do lote -->
+				<div id="painel-saldo" class="painel-saldo" hidden>
+					<div>Saldo atual do lote: <strong id="saldo-atual">-</strong></div>
+					<div>Saldo após salvar: <strong id="saldo-apos">-</strong></div>
+				</div>
+
+				<!-- Aviso de lote vencido -->
+				<div id="mensagem-aviso" class="alert alert-warning" role="status" style="display: none;"></div>
 
 				<div class="form-group">
 					<label for="data" class="form-label">Data:</label>
@@ -84,18 +91,20 @@
 				</div>
 
 				<div class="form-group">
-					<label for="observacao" class="form-label">Observação:</label>
-					<input type="text" id="observacao" name="observacao" class="form-control">
+					<label for="responsavel" class="form-label">Responsável:</label>
+					<select id="responsavel" name="responsavel" class="form-control" required>
+						<option value="">Selecione o responsável</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="observacao" class="form-label">Observação (opcional):</label>
+					<input type="text" id="observacao" name="observacao" class="form-control" maxlength="200">
 				</div>
 
 				<!-- Rodapé do Formulário -->
 				<div class="form-rodape">
-					<button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar"
-						onclick="window.location.href='index.html'">Cancelar</button>
-
-					<!-- Exibir apenas no modo edição (quando a URL tiver ?id=) -->
-					<button type="button" class="btn-padrao btn-vermelho btn-largo" id="btn-excluir" hidden>Excluir</button>
-
+					<button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar">Cancelar</button>
 					<button type="submit" class="btn-padrao btn-azul btn-largo">Salvar</button>
 				</div>
 
@@ -104,9 +113,18 @@
 	</div>
 
 	<!-- Scripts de Autenticação e Componentes -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script src="../../assets/js/config.js"></script>
+	<script src="../../assets/js/utils.js"></script>
+	<script src="../../assets/js/estoque.js"></script>
 	<script src="../../assets/js/login.js"></script>
 	<script src="../../assets/js/componentes/cabecalho.js"></script>
 	<script src="../../assets/js/componentes/menuLateral.js"></script>
+
+	<!-- Script Específico desta tela -->
+	<script src="form.js"></script>
 </body>
 
 </html>

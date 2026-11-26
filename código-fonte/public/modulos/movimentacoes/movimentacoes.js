@@ -1,5 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const API_URL = "http://localhost:3000";
+    const MENSAGENS_SUCESSO = {
+        cadastrada: "Movimentação cadastrada com sucesso.",
+        alterada: "Movimentação alterada com sucesso."
+    };
 
     // Textos exibidos para os valores gravados no db.json
     const NOMES_TIPO = {
@@ -17,6 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const listaMovimentacoes = document.getElementById("listaMovimentacoes");
     const mensagem = document.getElementById("mensagem");
+    const mensagemErro = document.getElementById("mensagem-erro");
+    const mensagemSucesso = document.getElementById("mensagem-sucesso");
     const btnAtualizar = document.getElementById("btnAtualizar");
     const btnCadastrar = document.getElementById("btnCadastrar");
     const campoPesquisa = document.getElementById("campoPesquisa");
@@ -30,14 +35,31 @@ document.addEventListener("DOMContentLoaded", function () {
     let produtosCarregados = [];
     let lotesCarregados = [];
 
+    function mostrarErro(texto) {
+        mensagemSucesso.style.display = "none";
+        mensagemErro.textContent = texto;
+        mensagemErro.style.display = "block";
+    }
+
+    function mostrarSucesso(texto) {
+        mensagemErro.style.display = "none";
+        mensagemSucesso.textContent = texto;
+        mensagemSucesso.style.display = "block";
+    }
+
+    function esconderMensagens() {
+        mensagemErro.style.display = "none";
+        mensagemSucesso.style.display = "none";
+    }
+
     // Busca movimentações, produtos e lotes na API
     async function carregarMovimentacoes() {
         try {
             const [respostaMovimentacoes, respostaProdutos, respostaLotes] =
                 await Promise.all([
-                    fetch(`${API_URL}/movimentacoes`),
-                    fetch(`${API_URL}/produtos`),
-                    fetch(`${API_URL}/lotes`)
+                    fetch(`${API_BASE}/movimentacoes`),
+                    fetch(`${API_BASE}/produtos`),
+                    fetch(`${API_BASE}/lotes`)
                 ]);
 
             if (!respostaMovimentacoes.ok || !respostaProdutos.ok || !respostaLotes.ok) {
@@ -55,11 +77,12 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (erro) {
             console.error("Erro ao carregar movimentações:", erro);
 
+            movimentacoesCarregadas = [];
             listaMovimentacoes.innerHTML = "";
-
-            mensagem.textContent =
-                "Não foi possível carregar as movimentações. Verifique o JSON Server.";
-            mensagem.style.display = "block";
+            mensagem.style.display = "none";
+            mostrarErro(
+                "Não foi possível carregar as movimentações. Verifique se o JSON Server está rodando e clique em Atualizar."
+            );
         }
     }
 
@@ -93,17 +116,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function obterNumeroLote(movimentacao) {
         const lote = obterLote(movimentacao);
         return lote ? lote.numeroLote : "-";
-    }
-
-    // Converte AAAA-MM-DD para DD/MM/AAAA
-    function formatarData(data) {
-        if (!data) return "-";
-
-        const partes = data.split("-");
-
-        if (partes.length !== 3) return data;
-
-        return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
     // Recria as opções de um select, mantendo a opção "Todos"
@@ -167,7 +179,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const filtradas = movimentacoesCarregadas.filter(function (movimentacao) {
             const textoPesquisa = [
                 obterNumeroLote(movimentacao),
-                obterNomeProduto(movimentacao)
+                obterNomeProduto(movimentacao),
+                movimentacao.responsavel || ""
             ].join(" ").toLowerCase();
 
             if (termo && !textoPesquisa.includes(termo)) return false;
@@ -246,11 +259,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             btnExcluir.type = "button";
             btnExcluir.className = "btn-excluir";
-            btnExcluir.textContent = "X";
-            btnExcluir.setAttribute("aria-label", "Excluir movimentação");
+            btnExcluir.textContent = "Excluir";
 
             btnExcluir.addEventListener("click", function () {
-                excluirMovimentacao(movimentacao.id);
+                excluirMovimentacao(movimentacao);
             });
 
             celulaExcluir.appendChild(btnExcluir);
@@ -270,32 +282,96 @@ document.addEventListener("DOMContentLoaded", function () {
         return celula;
     }
 
-    // Exclui uma movimentação após confirmação
-    async function excluirMovimentacao(id) {
-        const confirmar = window.confirm(
-            "Deseja realmente excluir esta movimentação?"
-        );
+    function efeito(movimentacao) {
+        const quantidade = Number(movimentacao.quantidade) || 0;
+        if (movimentacao.tipo === "entrada") return quantidade;
+        if (movimentacao.tipo === "saida") return -quantidade;
+        return 0;
+    }
 
-        if (!confirmar) {
-            return;
+    // No mesmo dia, entradas vêm antes das saídas
+    function primeiroSaldoNegativo(lote, movimentacoes) {
+        let saldo = Number(lote.quantidade) || 0;
+        const doLote = movimentacoes
+            .filter(function (mov) {
+                return String(mov.loteId) === String(lote.id);
+            })
+            .sort(function (a, b) {
+                const porData = String(a.data).localeCompare(String(b.data));
+                if (porData !== 0) return porData;
+                if (a.tipo !== b.tipo) return a.tipo === "entrada" ? -1 : 1;
+                return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+            });
+
+        for (const mov of doLote) {
+            saldo += efeito(mov);
+            if (saldo < 0) return { saldo: saldo, data: mov.data };
         }
+        return null;
+    }
+
+    // Entrada só pode ser excluída se o saldo do lote não ficar negativo
+    async function excluirMovimentacao(movimentacao) {
+        esconderMensagens();
 
         try {
+            if (movimentacao.tipo === "entrada") {
+                const [respostaMovimentacoes, respostaLotes] = await Promise.all([
+                    fetch(`${API_BASE}/movimentacoes`),
+                    fetch(`${API_BASE}/lotes`)
+                ]);
+
+                if (!respostaMovimentacoes.ok || !respostaLotes.ok) {
+                    throw new Error("Erro de comunicação com a API.");
+                }
+
+                const movimentacoes = await respostaMovimentacoes.json();
+                const lotes = await respostaLotes.json();
+                const lote = lotes.find(function (item) {
+                    return String(item.id) === String(movimentacao.loteId);
+                });
+
+                if (lote) {
+                    const restantes = movimentacoes.filter(function (mov) {
+                        return String(mov.id) !== String(movimentacao.id);
+                    });
+                    const negativo = primeiroSaldoNegativo(lote, restantes);
+
+                    if (negativo) {
+                        mostrarErro(
+                            `Não é possível excluir esta entrada: o saldo do lote ${lote.numeroLote || ""} ` +
+                            `ficaria negativo (${negativo.saldo}) em ${formatarData(negativo.data)}, ` +
+                            "porque há saídas registradas que dependem dela."
+                        );
+                        return;
+                    }
+                }
+            }
+
+            const confirmar = window.confirm(
+                "Deseja realmente excluir esta movimentação?"
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
             const resposta = await fetch(
-                `${API_URL}/movimentacoes/${encodeURIComponent(id)}`,
+                `${API_BASE}/movimentacoes/${encodeURIComponent(movimentacao.id)}`,
                 { method: "DELETE" }
             );
 
             if (!resposta.ok) {
-                throw new Error("Não foi possível excluir a movimentação.");
+                throw new Error("Erro ao excluir: " + resposta.status);
             }
 
+            // Se a recarga falhar, o erro substitui esta mensagem
+            mostrarSucesso("Movimentação excluída com sucesso.");
             await carregarMovimentacoes();
-            window.alert("Movimentação excluída com sucesso!");
         } catch (erro) {
             console.error("Erro ao excluir movimentação:", erro);
-            window.alert(
-                "Não foi possível excluir a movimentação. Verifique o servidor."
+            mostrarErro(
+                "Não foi possível excluir a movimentação. Verifique se o JSON Server está rodando e tente novamente."
             );
         }
     }
@@ -313,11 +389,21 @@ document.addEventListener("DOMContentLoaded", function () {
         aplicarFiltros();
     });
 
-    btnAtualizar.addEventListener("click", carregarMovimentacoes);
+    btnAtualizar.addEventListener("click", function () {
+        esconderMensagens();
+        carregarMovimentacoes();
+    });
 
     btnCadastrar.addEventListener("click", function () {
         window.location.href = "form.html";
     });
+
+    // Tira o parâmetro da URL para a mensagem não repetir ao recarregar
+    const sucesso = new URLSearchParams(window.location.search).get("sucesso");
+    if (MENSAGENS_SUCESSO[sucesso]) {
+        mostrarSucesso(MENSAGENS_SUCESSO[sucesso]);
+        window.history.replaceState(null, "", window.location.pathname);
+    }
 
     // Inicializa a tela
     carregarMovimentacoes();

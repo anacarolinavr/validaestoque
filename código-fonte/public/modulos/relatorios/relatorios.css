@@ -1,0 +1,407 @@
+.titulo-pagina {
+    font-size: 2.2rem;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+    color: #64748b;
+    margin-bottom: 1.5rem;
+}
+
+/* Filtro de período */
+.filtro-periodo {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #f9fafb;
+}
+
+.titulo-filtro {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.linha-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.campo-data {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.campo-data label {
+    font-weight: 600;
+    color: #475569;
+}
+
+.campo-data input {
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #9aa9bd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-atalho {
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #9aa9bd;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-atalho.ativo {
+    background-color: #4b5968;
+    border-color: #4b5968;
+    color: #ffffff;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.btn-vermelho,
+.btn-cinza {
+    width: 130px;
+    height: 42px;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-vermelho {
+    background-color: #d43838;
+}
+
+.btn-cinza {
+    background-color: #4b5968;
+}
+
+.texto-periodo {
+    margin: 12px 0 0;
+    color: #475569;
+    font-weight: 600;
+}
+
+.filtro-periodo .alert {
+    margin: 12px 0 0;
+}
+
+/* Seções */
+.secao {
+    margin-bottom: 32px;
+}
+
+.titulo-secao {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 14px;
+}
+
+.titulo-sub {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 20px 0 10px;
+}
+
+.grade-duas-colunas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 0 32px;
+}
+
+.nota {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.mensagem-vazia {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #dddddd;
+    background-color: #f9fafb;
+    color: #475569;
+}
+
+/* Cards do resumo */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid #cbd5e1;
+    border-left: 6px solid #94a3b8;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.card-total {
+    border-left-color: #4b5968;
+}
+
+.card-vencimento {
+    border-left-color: #d43838;
+}
+
+.card-avaria {
+    border-left-color: #f59e0b;
+}
+
+.card-rotulo {
+    font-size: 15px;
+    color: #475569;
+}
+
+.card-valor {
+    font-size: 1.8rem;
+    color: #1e293b;
+}
+
+.card-detalhe {
+    color: #64748b;
+}
+
+/* Gráfico de barras */
+.barras {
+    margin-bottom: 14px;
+}
+
+.barra-item {
+    display: grid;
+    grid-template-columns: 170px 1fr 110px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.barra-rotulo {
+    color: #334155;
+}
+
+.barra-valor {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.barra-trilho {
+    height: 22px;
+    border-radius: 4px;
+    background-color: #e5e7eb;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    border-radius: 4px;
+    background-color: #4b5968;
+}
+
+.barra-empilhada {
+    display: flex;
+    background-color: transparent;
+}
+
+.barra-parte {
+    height: 100%;
+}
+
+.barra-vencimento {
+    background-color: #d43838;
+}
+
+.barra-avaria {
+    background-color: #f59e0b;
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.marcador {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+/* Tabelas */
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #aaaaaa;
+}
+
+th {
+    padding: 12px;
+    font-size: 1rem;
+    text-align: center;
+    color: #4b5563;
+    border-right: 1px solid #999999;
+}
+
+td {
+    padding: 10px 12px;
+    text-align: center;
+    color: #222222;
+    background-color: #e5e5e5;
+    border-right: 1px solid #cccccc;
+    border-bottom: 1px solid #cccccc;
+    vertical-align: middle;
+}
+
+tfoot th {
+    background-color: #d1d5db;
+    color: #1e293b;
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+.coluna-barra {
+    min-width: 160px;
+}
+
+.sem-quebra {
+    white-space: nowrap;
+}
+
+/* Selo do motivo */
+.selo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.selo.barra-avaria {
+    color: #1e293b;
+}
+
+/* Pesquisa do histórico */
+.pesquisa {
+    margin-bottom: 14px;
+}
+
+.pesquisa input {
+    width: 100%;
+    max-width: 480px;
+    height: 42px;
+    padding: 0 15px;
+    border: 1px solid #9aa9bd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.link-vendas {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 600;
+    color: #d43838;
+    text-decoration: none;
+}
+
+.link-vendas:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .barra-item {
+        grid-template-columns: 110px 1fr 90px;
+    }
+
+    .botoes {
+        margin-left: 0;
+    }
+}
+
+/* Impressão */
+@media print {
+    #cabecalho-container,
+    #menu-lateral-container,
+    .atalhos,
+    .botoes,
+    .pesquisa,
+    .link-vendas {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .filtro-periodo {
+        border: none;
+        padding: 0;
+        background: none;
+    }
+
+    .cards,
+    .barras,
+    .titulo-secao {
+        break-inside: avoid;
+    }
+
+    .barra,
+    .barra-parte,
+    .marcador,
+    .selo,
+    thead,
+    td,
+    tfoot th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

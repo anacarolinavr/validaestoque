@@ -15,11 +15,12 @@
       "perfil": "estoquista"
     },
     {
+      "id": "5mUN5uUj7dE",
       "login": "admin",
-      "senha": "admin",
       "nome": "admin",
       "email": "admin@admin.com",
-      "id": "5mUN5uUj7dE"
+      "senha": "admin",
+      "perfil": "administrador"
     }
   ],
   "categorias": [
@@ -40,6 +41,18 @@
       "nome": "Bebidas",
       "descricao": "Sucos, refrigerantes e água",
       "cor": "#EF9F27"
+    },
+    {
+      "id": "4",
+      "nome": "Frutas",
+      "descricao": "Hortifrúti: frutas frescas",
+      "cor": "#2F9E44"
+    },
+    {
+      "id": "5",
+      "nome": "Laticínios",
+      "descricao": "Leite, iogurtes e queijos",
+      "cor": "#4C6EF5"
     }
   ],
   "fornecedores": [
@@ -50,8 +63,10 @@
       "telefone": "(31) 99999-9999",
       "email": "contato@distribuidoraminas.example",
       "categoriasFornecidas": [
-        "1"
-      ]
+        "1",
+        "5"
+      ],
+      "ativo": true
     },
     {
       "id": "2",
@@ -61,7 +76,8 @@
       "email": "contato@padariaexemplo.example",
       "categoriasFornecidas": [
         "2"
-      ]
+      ],
+      "ativo": true
     },
     {
       "id": "3",
@@ -71,256 +87,1088 @@
       "email": "contato@bebidasexemplo.example",
       "categoriasFornecidas": [
         "3"
-      ]
+      ],
+      "ativo": true
+    },
+    {
+      "id": "4",
+      "razaoSocial": "Verdemar Hortifrúti LTDA.",
+      "cnpj": "45.678.901/0001-75",
+      "telefone": "(31) 96666-6666",
+      "email": "contato@verdemar.example",
+      "categoriasFornecidas": [
+        "4"
+      ],
+      "ativo": true
+    },
+    {
+      "id": "5",
+      "razaoSocial": "Pão Brasil Panificadora LTDA.",
+      "cnpj": "56.789.012/0001-00",
+      "telefone": "(31) 95555-5555",
+      "email": "contato@paobrasil.example",
+      "categoriasFornecidas": [
+        "2"
+      ],
+      "ativo": true
+    },
+    {
+      "id": "6",
+      "razaoSocial": "FrutasBrasil Comércio de Frutas LTDA.",
+      "cnpj": "67.890.123/0001-16",
+      "telefone": "(31) 94444-4444",
+      "email": "contato@frutasbrasil.example",
+      "categoriasFornecidas": [
+        "4"
+      ],
+      "ativo": true
+    },
+    {
+      "id": "7",
+      "razaoSocial": "Laticínios Serra Azul LTDA.",
+      "cnpj": "78.901.234/0001-05",
+      "telefone": "(31) 96666-6666",
+      "email": "contato@serraazul.example",
+      "categoriasFornecidas": [
+        "5"
+      ],
+      "ativo": false
     }
   ],
   "produtos": [
     {
+      "id": "1",
       "nome": "Arroz 5kg",
       "codigo": "PRD-O1BO85",
       "codigoBarras": "7891234567890",
-      "estoqueAtual": 12,
+      "unidadeMedida": "pct",
       "estoqueMinimo": 20,
-      "categoria": "cereais",
-      "precoVenda": 6,
+      "categoriaId": "1",
+      "categoria": "Cereais",
+      "precoVenda": 27.9,
       "margemLucro": 12,
       "fornecedorId": "1",
-      "fornecedor": "Distribuidora Minas LTDA.",
-      "id": "1"
+      "fornecedor": "Distribuidora Minas LTDA."
     },
     {
+      "id": "3",
       "nome": "Feijão 1kg",
       "codigo": "PRD-R7LNZD",
       "codigoBarras": "7891111111111",
-      "estoqueAtual": 12326,
+      "unidadeMedida": "pct",
       "estoqueMinimo": 15,
       "categoriaId": "1",
       "categoria": "Cereais",
       "precoVenda": 8.5,
       "margemLucro": 12,
       "fornecedorId": "1",
-      "fornecedor": "Distribuidora Minas LTDA.",
-      "id": "3"
+      "fornecedor": "Distribuidora Minas LTDA."
     },
     {
       "id": "4",
       "nome": "Refrigerante 2L",
-      "categoriaId": 3,
-      "fornecedorId": 1,
+      "codigo": "PRD-K4R2LT",
       "codigoBarras": "7892222222222",
-      "precoCompra": 6,
-      "precoVenda": 9.5,
-      "unidadeMedida": "UN",
+      "unidadeMedida": "un",
       "estoqueMinimo": 10,
-      "ativo": true
+      "categoriaId": "3",
+      "categoria": "Bebidas",
+      "precoVenda": 9.5,
+      "margemLucro": 35,
+      "fornecedorId": "3",
+      "fornecedor": "Bebidas Exemplo LTDA."
     },
     {
+      "id": "VwpxB9a_0M0",
       "nome": "Fardo de Maçã",
       "codigo": "PRD-A8LZKS",
       "codigoBarras": "66377263827",
-      "estoqueAtual": 25,
+      "unidadeMedida": "cx",
       "estoqueMinimo": 10,
+      "categoriaId": "4",
       "categoria": "Frutas",
       "precoVenda": 40,
       "margemLucro": 20,
-      "fornecedor": "Verdemar",
-      "id": "VwpxB9a_0M0"
+      "fornecedorId": "4",
+      "fornecedor": "Verdemar Hortifrúti LTDA."
     },
     {
+      "id": "c1m89mUUpOU",
       "nome": "Pão Integral",
       "codigo": "PRD-D722FF",
       "codigoBarras": "023944532789041",
-      "estoqueAtual": 18,
+      "unidadeMedida": "un",
       "estoqueMinimo": 12,
+      "categoriaId": "2",
       "categoria": "Padaria",
       "precoVenda": 18,
       "margemLucro": 21,
-      "fornecedorId": "Pão Brasil",
-      "fornecedor": "Pão Brasil",
-      "id": "c1m89mUUpOU"
+      "fornecedorId": "5",
+      "fornecedor": "Pão Brasil Panificadora LTDA."
     },
     {
+      "id": "SLWiW5Hh7K4",
       "nome": "Mexerica Ponkan",
       "codigo": "PRD-NHGWOA",
       "codigoBarras": "09890967",
-      "estoqueAtual": 69,
+      "unidadeMedida": "kg",
       "estoqueMinimo": 26,
-      "categoriaId": "Frutas",
+      "categoriaId": "4",
       "categoria": "Frutas",
       "precoVenda": 5.99,
       "margemLucro": 7,
-      "fornecedorId": "FrutasBrasil",
-      "fornecedor": "FrutasBrasil",
-      "id": "SLWiW5Hh7K4"
+      "fornecedorId": "6",
+      "fornecedor": "FrutasBrasil Comércio de Frutas LTDA."
     },
     {
-      "nome": "Teste produto",
-      "codigo": "PRD-NHGWOA",
-      "codigoBarras": "09890967",
-      "estoqueAtual": 69,
-      "estoqueMinimo": 26,
-      "categoriaId": "Frutas",
-      "categoria": "Frutas",
-      "precoVenda": 5.99,
-      "margemLucro": 7,
-      "fornecedorId": "FrutasBrasil",
-      "fornecedor": "FrutasBrasil",
-      "id": "2"
+      "id": "5",
+      "nome": "Leite Integral 1L",
+      "codigo": "PRD-L3T1NT",
+      "codigoBarras": "7896000001016",
+      "unidadeMedida": "l",
+      "estoqueMinimo": 24,
+      "categoriaId": "5",
+      "categoria": "Laticínios",
+      "precoVenda": 5.49,
+      "margemLucro": 15,
+      "fornecedorId": "1",
+      "fornecedor": "Distribuidora Minas LTDA."
+    },
+    {
+      "id": "6",
+      "nome": "Iogurte Natural 170g",
+      "codigo": "PRD-I0GN17",
+      "codigoBarras": "7896000001023",
+      "unidadeMedida": "un",
+      "estoqueMinimo": 20,
+      "categoriaId": "5",
+      "categoria": "Laticínios",
+      "precoVenda": 3.29,
+      "margemLucro": 25,
+      "fornecedorId": "1",
+      "fornecedor": "Distribuidora Minas LTDA."
+    },
+    {
+      "id": "7",
+      "nome": "Queijo Minas Frescal 500g",
+      "codigo": "PRD-Q5MF50",
+      "codigoBarras": "7896000001030",
+      "unidadeMedida": "un",
+      "estoqueMinimo": 8,
+      "categoriaId": "5",
+      "categoria": "Laticínios",
+      "precoVenda": 24.9,
+      "margemLucro": 30,
+      "fornecedorId": "1",
+      "fornecedor": "Distribuidora Minas LTDA."
+    },
+    {
+      "id": "8",
+      "nome": "Suco de Uva Integral 1L",
+      "codigo": "PRD-S8UV1L",
+      "codigoBarras": "7896000001047",
+      "unidadeMedida": "un",
+      "estoqueMinimo": 10,
+      "categoriaId": "3",
+      "categoria": "Bebidas",
+      "precoVenda": 14.9,
+      "margemLucro": 28,
+      "fornecedorId": "3",
+      "fornecedor": "Bebidas Exemplo LTDA."
+    },
+    {
+      "id": "9",
+      "nome": "Biscoito de Polvilho 150g",
+      "codigo": "PRD-B2PV15",
+      "codigoBarras": "7896000001054",
+      "unidadeMedida": "pct",
+      "estoqueMinimo": 10,
+      "categoriaId": "2",
+      "categoria": "Padaria",
+      "precoVenda": 6.5,
+      "margemLucro": 32,
+      "fornecedorId": "2",
+      "fornecedor": "Padaria Exemplo LTDA."
+    },
+    {
+      "id": "10",
+      "nome": "Água Mineral 1,5L",
+      "codigo": "PRD-A9MN15",
+      "codigoBarras": "7896000001061",
+      "unidadeMedida": "un",
+      "estoqueMinimo": 12,
+      "categoriaId": "3",
+      "categoria": "Bebidas",
+      "precoVenda": 3.2,
+      "margemLucro": 40,
+      "fornecedorId": "3",
+      "fornecedor": "Bebidas Exemplo LTDA."
     }
   ],
   "lotes": [
     {
       "id": "1",
-      "produtoId": 1,
-      "fornecedorId": 1,
+      "produtoId": "1",
+      "fornecedorId": "1",
       "numeroLote": "L2026-0501",
       "quantidade": 20,
       "dataEntrada": "2026-05-01",
       "dataValidade": "2026-09-23"
     },
     {
-      "produtoId": "2",
-      "fornecedorId": "1",
-      "numeroLote": "L2026-0810",
-      "quantidade": 10,
+      "id": "2",
+      "produtoId": "SLWiW5Hh7K4",
+      "fornecedorId": "6",
+      "numeroLote": "L2026-1004",
+      "quantidade": 60,
       "dataEntrada": "2026-10-04",
-      "dataValidade": "2026-09-30",
-      "id": "2"
+      "dataValidade": "2026-10-25"
+    },
+    {
+      "id": "3",
+      "produtoId": "1",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-0905",
+      "quantidade": 30,
+      "dataEntrada": "2026-09-05",
+      "dataValidade": "2027-06-30"
+    },
+    {
+      "id": "4",
+      "produtoId": "3",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-0815",
+      "quantidade": 40,
+      "dataEntrada": "2026-08-15",
+      "dataValidade": "2027-02-15"
+    },
+    {
+      "id": "5",
+      "produtoId": "3",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-1101",
+      "quantidade": 24,
+      "dataEntrada": "2026-11-01",
+      "dataValidade": "2027-04-30"
+    },
+    {
+      "id": "6",
+      "produtoId": "4",
+      "fornecedorId": "3",
+      "numeroLote": "L2026-0915",
+      "quantidade": 24,
+      "dataEntrada": "2026-09-15",
+      "dataValidade": "2026-12-08"
+    },
+    {
+      "id": "7",
+      "produtoId": "4",
+      "fornecedorId": "3",
+      "numeroLote": "L2026-1110",
+      "quantidade": 24,
+      "dataEntrada": "2026-11-10",
+      "dataValidade": "2027-03-10"
+    },
+    {
+      "id": "8",
+      "produtoId": "VwpxB9a_0M0",
+      "fornecedorId": "4",
+      "numeroLote": "L2026-1114",
+      "quantidade": 25,
+      "dataEntrada": "2026-11-14",
+      "dataValidade": "2026-12-12"
+    },
+    {
+      "id": "9",
+      "produtoId": "c1m89mUUpOU",
+      "fornecedorId": "5",
+      "numeroLote": "L2026-1110P",
+      "quantidade": 30,
+      "dataEntrada": "2026-11-10",
+      "dataValidade": "2026-11-20"
+    },
+    {
+      "id": "10",
+      "produtoId": "c1m89mUUpOU",
+      "fornecedorId": "5",
+      "numeroLote": "L2026-1120P",
+      "quantidade": 20,
+      "dataEntrada": "2026-11-20",
+      "dataValidade": "2026-11-30"
+    },
+    {
+      "id": "11",
+      "produtoId": "SLWiW5Hh7K4",
+      "fornecedorId": "6",
+      "numeroLote": "L2026-1116",
+      "quantidade": 50,
+      "dataEntrada": "2026-11-16",
+      "dataValidade": "2026-11-26"
+    },
+    {
+      "id": "12",
+      "produtoId": "5",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-1020",
+      "quantidade": 48,
+      "dataEntrada": "2026-10-20",
+      "dataValidade": "2026-12-20"
+    },
+    {
+      "id": "13",
+      "produtoId": "5",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-1118",
+      "quantidade": 36,
+      "dataEntrada": "2026-11-18",
+      "dataValidade": "2027-01-18"
+    },
+    {
+      "id": "14",
+      "produtoId": "6",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-1025",
+      "quantidade": 30,
+      "dataEntrada": "2026-10-25",
+      "dataValidade": "2026-11-20"
+    },
+    {
+      "id": "15",
+      "produtoId": "7",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-1115",
+      "quantidade": 20,
+      "dataEntrada": "2026-11-15",
+      "dataValidade": "2026-12-02"
+    },
+    {
+      "id": "16",
+      "produtoId": "8",
+      "fornecedorId": "3",
+      "numeroLote": "L2026-0920",
+      "quantidade": 36,
+      "dataEntrada": "2026-09-20",
+      "dataValidade": "2027-03-20"
+    },
+    {
+      "id": "17",
+      "produtoId": "9",
+      "fornecedorId": "2",
+      "numeroLote": "L2026-1105",
+      "quantidade": 40,
+      "dataEntrada": "2026-11-05",
+      "dataValidade": "2027-02-05"
+    },
+    {
+      "id": "18",
+      "produtoId": "10",
+      "fornecedorId": "3",
+      "numeroLote": "L2026-1001",
+      "quantidade": 48,
+      "dataEntrada": "2026-10-01",
+      "dataValidade": "2027-10-01"
+    },
+    {
+      "id": "19",
+      "produtoId": "8",
+      "fornecedorId": "3",
+      "numeroLote": "L2026-1112",
+      "quantidade": 12,
+      "dataEntrada": "2026-11-12",
+      "dataValidade": "2027-05-12"
+    },
+    {
+      "id": "20",
+      "produtoId": "5",
+      "fornecedorId": "1",
+      "numeroLote": "L2026-0925",
+      "quantidade": 24,
+      "dataEntrada": "2026-09-25",
+      "dataValidade": "2026-10-25"
     }
   ],
   "movimentacoes": [
     {
       "id": "1",
-      "produtoId": 1,
-      "loteId": 1,
+      "produtoId": "1",
+      "loteId": "1",
       "tipo": "entrada",
       "motivo": "compra",
-      "quantidade": 20,
-      "data": "2026-05-01",
-      "observacao": "Compra inicial"
+      "quantidade": 10,
+      "data": "2026-09-02",
+      "observacao": "Complemento da entrega do lote",
+      "responsavel": "Fernanda Costa"
     },
     {
       "id": "2",
-      "produtoId": 1,
-      "loteId": 1,
+      "produtoId": "1",
+      "loteId": "1",
       "tipo": "saida",
       "motivo": "venda",
-      "quantidade": 5,
+      "quantidade": 15,
       "data": "2026-09-10",
-      "observacao": "Venda balcão"
+      "observacao": "Venda balcão",
+      "responsavel": "Fernanda Costa"
     },
     {
       "id": "3",
-      "produtoId": 2,
-      "loteId": 2,
-      "tipo": "saida",
-      "motivo": "descarte_vencimento",
-      "quantidade": 2,
-      "data": "2026-09-28",
-      "observacao": "Lote vencido, descartado"
-    },
-    {
-      "id": "4",
-      "produtoId": 1,
-      "loteId": 1,
+      "produtoId": "1",
+      "loteId": "1",
       "tipo": "saida",
       "motivo": "avaria",
       "quantidade": 1,
       "data": "2026-09-15",
-      "observacao": "Embalagem danificada"
+      "observacao": "Embalagem danificada",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "4",
+      "produtoId": "1",
+      "loteId": "1",
+      "tipo": "saida",
+      "motivo": "descarte_vencimento",
+      "quantidade": 14,
+      "data": "2026-09-24",
+      "observacao": "Lote vencido, descartado",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "5",
+      "produtoId": "1",
+      "loteId": "3",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 8,
+      "data": "2026-10-02",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "6",
+      "produtoId": "1",
+      "loteId": "3",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 7,
+      "data": "2026-11-05",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "7",
+      "produtoId": "3",
+      "loteId": "4",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 10,
+      "data": "2026-09-20",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "8",
+      "produtoId": "3",
+      "loteId": "4",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 6,
+      "data": "2026-10-18",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "9",
+      "produtoId": "3",
+      "loteId": "4",
+      "tipo": "saida",
+      "motivo": "consumo_interno",
+      "quantidade": 2,
+      "data": "2026-11-10",
+      "observacao": "Uso no refeitório dos funcionários",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "10",
+      "produtoId": "3",
+      "loteId": "5",
+      "tipo": "entrada",
+      "motivo": "compra",
+      "quantidade": 6,
+      "data": "2026-11-03",
+      "observacao": "Complemento da entrega do lote",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "11",
+      "produtoId": "4",
+      "loteId": "6",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 10,
+      "data": "2026-10-10",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "12",
+      "produtoId": "4",
+      "loteId": "6",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 6,
+      "data": "2026-11-12",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "13",
+      "produtoId": "4",
+      "loteId": "6",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 2,
+      "data": "2026-11-15",
+      "observacao": "Garrafas amassadas na descarga",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "14",
+      "produtoId": "4",
+      "loteId": "7",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 4,
+      "data": "2026-11-20",
+      "observacao": "Venda balcão",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "15",
+      "produtoId": "VwpxB9a_0M0",
+      "loteId": "8",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 5,
+      "data": "2026-11-18",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "16",
+      "produtoId": "VwpxB9a_0M0",
+      "loteId": "8",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 3,
+      "data": "2026-11-19",
+      "observacao": "Frutas machucadas no transporte",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "17",
+      "produtoId": "c1m89mUUpOU",
+      "loteId": "9",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 12,
+      "data": "2026-11-12",
+      "observacao": "Vendas do dia",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "18",
+      "produtoId": "c1m89mUUpOU",
+      "loteId": "9",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 8,
+      "data": "2026-11-16",
+      "observacao": "Vendas do dia",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "19",
+      "produtoId": "c1m89mUUpOU",
+      "loteId": "9",
+      "tipo": "saida",
+      "motivo": "descarte_vencimento",
+      "quantidade": 10,
+      "data": "2026-11-21",
+      "observacao": "Lote vencido, descartado",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "20",
+      "produtoId": "c1m89mUUpOU",
+      "loteId": "10",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 8,
+      "data": "2026-11-22",
+      "observacao": "Vendas do dia",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "21",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "2",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 40,
+      "data": "2026-10-10",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "22",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "2",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 12,
+      "data": "2026-10-20",
+      "observacao": "Vendas da promoção",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "23",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "2",
+      "tipo": "saida",
+      "motivo": "descarte_vencimento",
+      "quantidade": 8,
+      "data": "2026-10-26",
+      "observacao": "Frutas passadas, descartadas",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "24",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "11",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 30,
+      "data": "2026-11-20",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "25",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "11",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 4,
+      "data": "2026-11-21",
+      "observacao": "Frutas amassadas na gôndola",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "26",
+      "produtoId": "5",
+      "loteId": "20",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 20,
+      "data": "2026-10-10",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "27",
+      "produtoId": "5",
+      "loteId": "20",
+      "tipo": "saida",
+      "motivo": "descarte_vencimento",
+      "quantidade": 4,
+      "data": "2026-10-26",
+      "observacao": "Lote vencido, descartado",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "28",
+      "produtoId": "5",
+      "loteId": "12",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 20,
+      "data": "2026-11-01",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "29",
+      "produtoId": "5",
+      "loteId": "12",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 10,
+      "data": "2026-11-15",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "30",
+      "produtoId": "5",
+      "loteId": "12",
+      "tipo": "saida",
+      "motivo": "consumo_interno",
+      "quantidade": 2,
+      "data": "2026-11-17",
+      "observacao": "Uso no café dos funcionários",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "31",
+      "produtoId": "6",
+      "loteId": "14",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 22,
+      "data": "2026-11-05",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "32",
+      "produtoId": "6",
+      "loteId": "14",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 6,
+      "data": "2026-11-15",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "33",
+      "produtoId": "6",
+      "loteId": "14",
+      "tipo": "saida",
+      "motivo": "descarte_vencimento",
+      "quantidade": 2,
+      "data": "2026-11-21",
+      "observacao": "Lote vencido, descartado",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "34",
+      "produtoId": "7",
+      "loteId": "15",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 6,
+      "data": "2026-11-18",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "35",
+      "produtoId": "7",
+      "loteId": "15",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 1,
+      "data": "2026-11-20",
+      "observacao": "Embalagem violada",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "36",
+      "produtoId": "8",
+      "loteId": "16",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 8,
+      "data": "2026-10-05",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "37",
+      "produtoId": "8",
+      "loteId": "16",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 6,
+      "data": "2026-11-08",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "38",
+      "produtoId": "8",
+      "loteId": "16",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 1,
+      "data": "2026-11-09",
+      "observacao": "Garrafa quebrada no estoque",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "39",
+      "produtoId": "9",
+      "loteId": "17",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 12,
+      "data": "2026-11-15",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "40",
+      "produtoId": "9",
+      "loteId": "17",
+      "tipo": "saida",
+      "motivo": "consumo_interno",
+      "quantidade": 1,
+      "data": "2026-11-16",
+      "observacao": "Degustação para clientes",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "41",
+      "produtoId": "10",
+      "loteId": "18",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 18,
+      "data": "2026-10-20",
+      "observacao": "Vendas da semana",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "42",
+      "produtoId": "10",
+      "loteId": "18",
+      "tipo": "saida",
+      "motivo": "venda",
+      "quantidade": 12,
+      "data": "2026-11-14",
+      "observacao": "Vendas da semana",
+      "responsavel": "Fernanda Costa"
+    },
+    {
+      "id": "43",
+      "produtoId": "10",
+      "loteId": "18",
+      "tipo": "saida",
+      "motivo": "avaria",
+      "quantidade": 2,
+      "data": "2026-11-16",
+      "observacao": "Fardo rasgado na descarga",
+      "responsavel": "Luciano Pereira"
+    },
+    {
+      "id": "44",
+      "produtoId": "10",
+      "loteId": "18",
+      "tipo": "saida",
+      "motivo": "consumo_interno",
+      "quantidade": 2,
+      "data": "2026-11-22",
+      "observacao": "Água para a equipe",
+      "responsavel": "Fernanda Costa"
     }
   ],
   "promocoes": [
     {
       "id": "1",
-      "produto": "Leite integral",
-      "lote": "L001",
+      "produtoId": "4",
+      "loteId": "6",
+      "descricao": "Refrigerante perto do vencimento",
+      "precoOriginal": 9.5,
       "desconto": 20,
-      "preco": 4.8,
+      "precoPromocional": 7.6,
       "periodo": {
-        "inicio": "2026-09-20",
-        "fim": "2026-12-25"
+        "inicio": "2026-11-20",
+        "fim": "2026-12-04"
       },
-      "status": "Ativa"
+      "cancelada": false
     },
     {
       "id": "2",
-      "produto": "Iogurte natural",
-      "lote": "L002",
-      "desconto": 30,
-      "preco": 3.5,
+      "produtoId": "7",
+      "loteId": "15",
+      "descricao": "Queijo fresco: últimos dias",
+      "precoOriginal": 24.9,
+      "desconto": 25,
+      "precoPromocional": 18.67,
       "periodo": {
-        "inicio": "2026-11-28",
+        "inicio": "2026-11-24",
         "fim": "2026-12-02"
       },
-      "status": "Agendada"
+      "cancelada": false
     },
     {
       "id": "3",
-      "produto": "Arroz integral",
-      "lote": "L003",
-      "desconto": 10,
-      "preco": 15.4,
+      "produtoId": "VwpxB9a_0M0",
+      "loteId": "8",
+      "descricao": "Semana da maçã",
+      "precoOriginal": 40,
+      "desconto": 15,
+      "precoPromocional": 34,
       "periodo": {
-        "inicio": "2026-09-10",
-        "fim": "2026-10-30"
+        "inicio": "2026-12-01",
+        "fim": "2026-12-12"
       },
-      "status": "Ativa"
+      "cancelada": false
     },
     {
       "id": "4",
-      "produto": "Energético 2L",
-      "lote": "L004",
-      "desconto": 25,
-      "preco": 17,
-      "periodo": {
-        "inicio": "2026-10-30",
-        "fim": "2026-11-30"
-      },
-      "status": "Agendada"
-    },
-    {
-      "produtoId": "2",
-      "produto": "Teste produto",
-      "descricao": "promoção Natal",
-      "desconto": 15,
-      "precoOriginal": 100,
-      "precoPromocional": 85,
-      "preco": 85,
-      "periodo": {
-        "inicio": "2026-12-20",
-        "fim": "2026-12-30"
-      },
-      "status": "Agendada",
-      "id": "4Q1KOTItivU"
-    },
-    {
-      "produtoId": "SLWiW5Hh7K4",
-      "produto": "Mexerica Ponkan",
-      "lote": "",
-      "descricao": "promoção Natal",
+      "produtoId": "5",
+      "loteId": "12",
+      "descricao": "Leite em promoção de dezembro",
+      "precoOriginal": 5.49,
       "desconto": 10,
-      "precoOriginal": 100,
-      "precoPromocional": 90,
-      "preco": 90,
+      "precoPromocional": 4.94,
+      "periodo": {
+        "inicio": "2026-12-05",
+        "fim": "2026-12-20"
+      },
+      "cancelada": false
+    },
+    {
+      "id": "5",
+      "produtoId": "c1m89mUUpOU",
+      "loteId": "9",
+      "descricao": "Pão integral do dia",
+      "precoOriginal": 18,
+      "desconto": 30,
+      "precoPromocional": 12.6,
       "periodo": {
         "inicio": "2026-11-15",
-        "fim": "2026-11-16"
+        "fim": "2026-11-20"
       },
-      "status": "Ativa",
-      "id": "2KeHxcd0w1A"
+      "cancelada": false
+    },
+    {
+      "id": "6",
+      "produtoId": "SLWiW5Hh7K4",
+      "loteId": "2",
+      "descricao": "Mexerica da estação",
+      "precoOriginal": 5.99,
+      "desconto": 30,
+      "precoPromocional": 4.19,
+      "periodo": {
+        "inicio": "2026-10-18",
+        "fim": "2026-10-25"
+      },
+      "cancelada": false
+    },
+    {
+      "id": "7",
+      "produtoId": "6",
+      "loteId": "14",
+      "descricao": "Iogurte em oferta",
+      "precoOriginal": 3.29,
+      "desconto": 20,
+      "precoPromocional": 2.63,
+      "periodo": {
+        "inicio": "2026-11-10",
+        "fim": "2026-11-18"
+      },
+      "cancelada": true
     }
   ],
   "vendasPerdidas": [
     {
       "id": "1",
-      "produtoId": 2,
-      "quantidade": 3,
-      "valorEstimado": 26.97,
-      "data": "2026-09-30",
+      "produtoId": "6",
+      "nomeProduto": "Iogurte Natural 170g",
+      "quantidade": 6,
+      "valorEstimado": 19.74,
+      "data": "2026-11-22",
       "motivo": "Produto indisponível",
       "status": "pendente"
+    },
+    {
+      "id": "2",
+      "produtoId": "6",
+      "nomeProduto": "Iogurte Natural 170g",
+      "quantidade": 4,
+      "valorEstimado": 13.16,
+      "data": "2026-11-24",
+      "motivo": "Produto indisponível",
+      "status": "pendente"
+    },
+    {
+      "id": "3",
+      "produtoId": "6",
+      "nomeProduto": "Iogurte Natural 170g",
+      "quantidade": 8,
+      "valorEstimado": 26.32,
+      "data": "2026-11-25",
+      "motivo": "Produto indisponível",
+      "status": "pedido_efetuado"
+    },
+    {
+      "id": "4",
+      "produtoId": "SLWiW5Hh7K4",
+      "nomeProduto": "Mexerica Ponkan",
+      "quantidade": 3,
+      "valorEstimado": 17.97,
+      "data": "2026-10-27",
+      "motivo": "Produto indisponível",
+      "status": "pedido_efetuado"
+    },
+    {
+      "id": "5",
+      "produtoId": "1",
+      "nomeProduto": "Arroz 5kg",
+      "quantidade": 2,
+      "valorEstimado": 55.8,
+      "data": "2026-11-18",
+      "motivo": "Quantidade insuficiente",
+      "status": "pendente"
+    },
+    {
+      "id": "6",
+      "nomeProduto": "Leite sem lactose 1L",
+      "quantidade": 5,
+      "valorEstimado": 34.5,
+      "data": "2026-11-12",
+      "motivo": "Produto fora do catálogo",
+      "status": "pendente"
+    },
+    {
+      "id": "7",
+      "nomeProduto": "Pão de queijo congelado 1kg",
+      "quantidade": 2,
+      "valorEstimado": 59.8,
+      "data": "2026-10-15",
+      "motivo": "Produto fora do catálogo",
+      "status": "pedido_efetuado"
+    },
+    {
+      "id": "8",
+      "nomeProduto": "Requeijão cremoso 200g",
+      "quantidade": 4,
+      "valorEstimado": 31.6,
+      "data": "2026-11-20",
+      "motivo": "Produto fora do catálogo",
+      "status": "pendente"
+    },
+    {
+      "id": "9",
+      "produtoId": "c1m89mUUpOU",
+      "nomeProduto": "Pão Integral",
+      "quantidade": 3,
+      "valorEstimado": 54,
+      "data": "2026-11-21",
+      "motivo": "Produto indisponível",
+      "status": "pedido_efetuado"
+    },
+    {
+      "id": "10",
+      "nomeProduto": "Leite sem lactose 1L",
+      "quantidade": 3,
+      "valorEstimado": 20.7,
+      "data": "2026-11-19",
+      "motivo": "Produto fora do catálogo",
+      "status": "pendente"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

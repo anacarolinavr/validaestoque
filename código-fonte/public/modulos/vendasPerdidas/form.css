@@ -1,0 +1,94 @@
+/* Duas colunas de campos (uma no celular) */
+.grade-venda {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem 3rem;
+}
+
+.grade-venda[hidden],
+.sugestao-catalogo[hidden] {
+	display: none;
+}
+
+/* Produto do catálogo ou item não cadastrado */
+.escolha-origem {
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+.escolha-origem legend {
+	margin-bottom: 0.25rem;
+}
+
+.opcoes-origem {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 2.5rem;
+}
+
+.opcoes-origem .form-check-label {
+	font-size: 1.1rem;
+	color: #334155;
+	cursor: pointer;
+}
+
+.opcoes-origem .form-check-input {
+	cursor: pointer;
+}
+
+/* Devolve a seta do select que o Bootstrap tira */
+select.form-control {
+	appearance: auto;
+	cursor: pointer;
+}
+
+.form-control[readonly] {
+	background-color: #f1f5f9;
+	color: #475569;
+	cursor: default;
+}
+
+.form-control.valor-estimado {
+	font-weight: 700;
+	color: #b91c1c;
+}
+
+.form-control.valor-estimado::placeholder {
+	font-weight: 400;
+	color: #94a3b8;
+}
+
+.form-text {
+	color: #64748b;
+}
+
+.estoque-falta {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.estoque-ok {
+	color: #15803d;
+	font-weight: 600;
+}
+
+/* Sugestão de usar o produto do catálogo */
+.sugestao-catalogo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.sugestao-catalogo .btn-padrao {
+	padding: 0.5rem 1rem;
+}
+
+@media (max-width: 800px) {
+	.grade-venda {
+		grid-template-columns: 1fr;
+	}
+}

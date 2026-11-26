@@ -30,14 +30,14 @@
             <!-- Pesquisa e botões -->
             <div class="acoes">
                 <div class="pesquisa">
-                    <input type="text" id="campoPesquisa" placeholder="Pesquisar lote...">
+                    <input type="text" id="campoPesquisa" placeholder="Pesquisar produto, lote ou responsável...">
                 </div>
 
-                <div class="botoes">
-                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                <div class="botoes col-12 col-md-auto flex-wrap">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho flex-fill">
                         Atualizar
                     </button>
-                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                    <button type="button" id="btnCadastrar" class="btn-cinza flex-fill">
                         + Cadastrar movimentação
                     </button>
                 </div>
@@ -45,7 +45,7 @@
 
             <!-- Filtros -->
             <div class="filtros">
-                <div class="filtro">
+                <div class="filtro col-12 col-md-auto">
                     <label for="filtroTipo">Tipo</label>
                     <select id="filtroTipo">
                         <option value="">Todos</option>
@@ -54,21 +54,21 @@
                     </select>
                 </div>
 
-                <div class="filtro">
+                <div class="filtro col-12 col-md-auto">
                     <label for="filtroProduto">Produto</label>
                     <select id="filtroProduto">
                         <option value="">Todos</option>
                     </select>
                 </div>
 
-                <div class="filtro">
+                <div class="filtro col-12 col-md-auto">
                     <label for="filtroLote">Lote</label>
                     <select id="filtroLote">
                         <option value="">Todos</option>
                     </select>
                 </div>
 
-                <div class="filtro filtro-data">
+                <div class="filtro filtro-data col-12 col-md-auto">
                     <span class="filtro-titulo">Data</span>
                     <div class="filtro-periodo">
                         <label class="rotulo-periodo">
@@ -81,13 +81,17 @@
                 </div>
             </div>
 
+            <!-- Mensagens -->
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+            <div id="mensagem-sucesso" class="alert alert-success" role="status" style="display: none;"></div>
+
             <!-- Mensagem quando não encontrar registros -->
             <div id="mensagem" style="display: none;">
                 Nenhuma movimentação encontrada
             </div>
 
             <!-- Tabela de Movimentações -->
-            <div class="tabela-container">
+            <div class="tabela-container table-responsive">
                 <table>
                     <thead>
                         <tr>
@@ -111,6 +115,11 @@
     </div>
 
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
     <script src="../../assets/js/login.js"></script>
     <script src="../../assets/js/componentes/cabecalho.js"></script>
     <script src="../../assets/js/componentes/menuLateral.js"></script>

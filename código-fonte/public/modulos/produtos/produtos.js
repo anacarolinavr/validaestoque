@@ -1,180 +1,260 @@
-const listaProdutos = document.getElementById("listaProdutos");
-const mensagem = document.getElementById("mensagem");
-const btnAtualizar = document.getElementById("btnAtualizar");
-const campoPesquisa = document.getElementById("campoPesquisa");
-const btnCadastrar = document.getElementById("btnCadastrar");
+// O estoque vem dos lotes e movimentações: produto sem lote tem estoque 0
+document.addEventListener("DOMContentLoaded", function () {
+	const listaProdutos = document.getElementById("listaProdutos");
+	const mensagem = document.getElementById("mensagem");
+	const mensagemErro = document.getElementById("mensagem-erro");
+	const mensagemSucesso = document.getElementById("mensagem-sucesso");
+	const btnAtualizar = document.getElementById("btnAtualizar");
+	const campoPesquisa = document.getElementById("campoPesquisa");
+	const btnCadastrar = document.getElementById("btnCadastrar");
 
-// URL base para o JSON Server
-const API_URL = "http://localhost:3000";
+	const REGEX_COR = /^#[0-9a-fA-F]{6}$/;
 
-let produtosCarregados = [];
-let categoriasCarregadas = [];
-let fornecedoresCarregados = [];
-let lotesCarregados = [];
-let movimentacoesCarregadas = [];
+	let produtosCarregados = [];
+	let categoriasCarregadas = [];
+	let fornecedoresCarregados = [];
+	let lotesCarregados = [];
+	let movimentacoesCarregadas = [];
 
-function carregarProdutos() {
-
-	Promise.all([
-		fetch(`${API_URL}/produtos`).then(resposta => resposta.json()),
-		fetch(`${API_URL}/categorias`).then(resposta => resposta.json()).catch(() => []),
-		fetch(`${API_URL}/fornecedores`).then(resposta => resposta.json()).catch(() => []),
-		fetch(`${API_URL}/lotes`).then(resposta => resposta.json()).catch(() => []),
-		fetch(`${API_URL}/movimentacoes`).then(resposta => resposta.json()).catch(() => [])
-	]).then(dados => {
-
-		produtosCarregados = dados[0] || [];
-		categoriasCarregadas = dados[1] || [];
-		fornecedoresCarregados = dados[2] || [];
-		lotesCarregados = dados[3] || [];
-		movimentacoesCarregadas = dados[4] || [];
-
-		mostrarProdutos(produtosCarregados);
-	}).catch(erro => {
-
-		console.log("Erro ao carregar produtos:", erro);
-
-		mensagem.innerHTML = "Erro ao carregar os produtos.";
-		mensagem.style.display = "block";
+	btnCadastrar.addEventListener("click", function () {
+		window.location.href = "form.html";
 	});
-}
 
-function mostrarProdutos(produtos) {
-
-	listaProdutos.innerHTML = "";
-
-	if (!produtos || produtos.length === 0) {
-		mensagem.innerHTML = "Nenhum produto encontrado";
-		mensagem.style.display = "block";
-		return;
-	}
-
-	mensagem.style.display = "none";
-
-	produtos.forEach(produto => {
-
-		// Busca por relacionamento de ID
-		const categoria = categoriasCarregadas.find(
-			item => item.id == produto.categoriaId
-		);
-
-		const fornecedor = fornecedoresCarregados.find(
-			item => item.id == produto.fornecedorId
-		);
-
-		// Fallback: Exibe a busca por ID ou o texto salvo diretamente no produto
-		const nomeCategoria = categoria
-			? (categoria.nome || categoria.descricao)
-			: (produto.categoria || "-");
-
-		const nomeFornecedor = fornecedor
-			? (fornecedor.razaoSocial || fornecedor.nome)
-			: (produto.fornecedor || "-");
-
-		// Cálculo do Estoque
-		const lotesProduto = lotesCarregados.filter(
-			lote => lote.produtoId == produto.id
-		);
-
-		let estoqueAtual = 0;
-
-		if (lotesProduto.length > 0) {
-			lotesProduto.forEach(lote => {
-				estoqueAtual += Number(lote.quantidade || 0);
-			});
-
-			const saidasProduto = movimentacoesCarregadas.filter(
-				movimentacao =>
-					movimentacao.produtoId == produto.id &&
-					movimentacao.tipo == "saida"
-			);
-
-			saidasProduto.forEach(movimentacao => {
-				estoqueAtual -= Number(movimentacao.quantidade || 0);
-			});
-		} else {
-			// Se não houver lote cadastrado, utiliza o estoque informado no formulário
-			estoqueAtual = Number(produto.estoqueAtual ?? produto.atual ?? 0);
-		}
-
-		const preco = Number(produto.precoVenda ?? produto.preco ?? 0);
-		const codigoExibicao = produto.codigoBarras || produto.codigo || produto.cod || "-";
-
-		const linha = document.createElement("tr");
-
-		// Aspas adicionadas em '${produto.id}' para garantir o funcionamento do botão Editar/Excluir com IDs do tipo string/number
-		linha.innerHTML = `
-            <td>${produto.nome || "-"}</td>
-            <td>${codigoExibicao}</td>
-            <td>${nomeCategoria}</td>
-            <td>${estoqueAtual}</td>
-            <td>R$ ${preco.toFixed(2)}</td>
-            <td>${nomeFornecedor}</td>
-
-            <td>
-                <button class="btn-editar" onclick="editarProduto('${produto.id}')">
-                    Editar
-                </button>
-            </td>
-
-            <td>
-                <button class="btn-excluir" onclick="excluirProduto('${produto.id}')">
-                    X
-                </button>
-            </td>
-        `;
-
-		listaProdutos.appendChild(linha);
-	});
-}
-
-function editarProduto(id) {
-	window.location.href = `form.html?id=${id}`;
-}
-
-function excluirProduto(id) {
-
-	const confirmar = confirm("Deseja realmente excluir este produto?");
-
-	if (!confirmar) {
-		return;
-	}
-
-	fetch(`${API_URL}/produtos/${id}`, {
-		method: "DELETE"
-	}).then(resposta => {
-
-		if (!resposta.ok) {
-			throw new Error("Erro ao excluir produto");
-		}
-
-		alert("Produto excluído com sucesso!");
-
+	btnAtualizar.addEventListener("click", function () {
+		esconderSucesso();
 		carregarProdutos();
-	}).catch(erro => {
-		console.log("Erro ao excluir produto:", erro);
-		alert("Não foi possível excluir o produto.");
-	});
-}
-
-campoPesquisa.addEventListener("input", function () {
-
-	const textoPesquisa = campoPesquisa.value.toLowerCase();
-
-	const produtosFiltrados = produtosCarregados.filter(produto => {
-		const nome = (produto.nome || "").toLowerCase();
-		const codBarras = (produto.codigoBarras || produto.codigo || produto.cod || "").toLowerCase();
-
-		return nome.includes(textoPesquisa) || codBarras.includes(textoPesquisa);
 	});
 
-	mostrarProdutos(produtosFiltrados);
+	campoPesquisa.addEventListener("input", aplicarFiltro);
+
+	function mostrarErro(texto) {
+		mensagemErro.textContent = texto;
+		mensagemErro.style.display = "block";
+	}
+
+	function esconderErro() {
+		mensagemErro.textContent = "";
+		mensagemErro.style.display = "none";
+	}
+
+	function mostrarSucesso(texto) {
+		mensagemSucesso.textContent = texto;
+		mensagemSucesso.style.display = "block";
+	}
+
+	function esconderSucesso() {
+		mensagemSucesso.textContent = "";
+		mensagemSucesso.style.display = "none";
+	}
+
+	function buscarJson(caminho) {
+		return fetch(API_BASE + caminho).then(function (resposta) {
+			if (!resposta.ok) throw new Error("Erro ao consultar " + caminho + ": " + resposta.status);
+			return resposta.json();
+		});
+	}
+
+	function carregarProdutos() {
+		esconderErro();
+		Promise.all([
+			buscarJson("/produtos"),
+			buscarJson("/categorias"),
+			buscarJson("/fornecedores"),
+			buscarJson("/lotes"),
+			buscarJson("/movimentacoes")
+		]).then(function (dados) {
+			produtosCarregados = dados[0] || [];
+			categoriasCarregadas = dados[1] || [];
+			fornecedoresCarregados = dados[2] || [];
+			lotesCarregados = dados[3] || [];
+			movimentacoesCarregadas = dados[4] || [];
+			aplicarFiltro();
+		}).catch(function (erro) {
+			console.error("Erro ao carregar produtos:", erro);
+			produtosCarregados = [];
+			listaProdutos.innerHTML = "";
+			mensagem.style.display = "none";
+			mostrarErro("Não foi possível carregar os produtos. Verifique se o JSON Server está rodando e clique em Atualizar.");
+		});
+	}
+
+	function buscarCategoria(produto) {
+		return categoriasCarregadas.find(function (categoria) {
+			return String(categoria.id) === String(produto.categoriaId);
+		});
+	}
+
+	function nomeCategoria(produto) {
+		const categoria = buscarCategoria(produto);
+		return categoria ? categoria.nome : (produto.categoria || "");
+	}
+
+	function nomeFornecedor(produto) {
+		const fornecedor = fornecedoresCarregados.find(function (item) {
+			return String(item.id) === String(produto.fornecedorId);
+		});
+		return fornecedor ? fornecedor.razaoSocial : (produto.fornecedor || "");
+	}
+
+	function criarCelula(texto) {
+		const celula = document.createElement("td");
+		celula.textContent = (texto === undefined || texto === null || texto === "") ? "-" : texto;
+		return celula;
+	}
+
+	function criarBotao(texto, classe, aoClicar) {
+		const celula = document.createElement("td");
+		const botao = document.createElement("button");
+		botao.type = "button";
+		botao.className = classe;
+		botao.textContent = texto;
+		botao.addEventListener("click", aoClicar);
+		celula.appendChild(botao);
+		return celula;
+	}
+
+	function mostrarProdutos(produtos) {
+		listaProdutos.innerHTML = "";
+
+		if (!produtos || produtos.length === 0) {
+			mensagem.style.display = "block";
+			return;
+		}
+
+		mensagem.style.display = "none";
+
+		produtos.forEach(function (produto) {
+			const linha = document.createElement("tr");
+			const estoque = estoqueDoProduto(produto.id, lotesCarregados, movimentacoesCarregadas);
+			const minimo = Number(produto.estoqueMinimo) || 0;
+			const unidade = produto.unidadeMedida || "";
+
+			linha.appendChild(criarCelula(produto.nome));
+			const celulaCodigo = criarCelula(produto.codigo);
+			celulaCodigo.className = "sem-quebra";
+			linha.appendChild(celulaCodigo);
+			linha.appendChild(criarCelula(produto.codigoBarras));
+
+			// A bolinha só aparece se a cor for #rrggbb válida
+			const celulaCategoria = document.createElement("td");
+			celulaCategoria.className = "sem-quebra";
+			const categoria = buscarCategoria(produto);
+			if (categoria && REGEX_COR.test(categoria.cor || "")) {
+				const bolinha = document.createElement("span");
+				bolinha.className = "bolinha-cor";
+				bolinha.style.backgroundColor = categoria.cor;
+				celulaCategoria.appendChild(bolinha);
+			}
+			celulaCategoria.appendChild(document.createTextNode(nomeCategoria(produto) || "-"));
+			linha.appendChild(celulaCategoria);
+
+			linha.appendChild(criarCelula(nomeFornecedor(produto)));
+			linha.appendChild(criarCelula(formatarMoeda(produto.precoVenda)));
+
+			const celulaEstoque = document.createElement("td");
+			celulaEstoque.textContent = (estoque + " " + unidade).trim();
+			if (estoque <= 0) {
+				linha.classList.add("estoque-zerado");
+				celulaEstoque.appendChild(criarSelo("Sem estoque", "selo-zerado"));
+			} else if (estoque <= minimo) {
+				linha.classList.add("estoque-baixo");
+				celulaEstoque.appendChild(criarSelo("Estoque baixo", "selo-baixo"));
+			}
+			linha.appendChild(celulaEstoque);
+
+			linha.appendChild(criarCelula((minimo + " " + unidade).trim()));
+
+			linha.appendChild(criarBotao("Editar", "btn-editar", function () {
+				window.location.href = "form.html?id=" + encodeURIComponent(produto.id);
+			}));
+			linha.appendChild(criarBotao("Excluir", "btn-excluir", function () {
+				excluirProduto(produto);
+			}));
+
+			listaProdutos.appendChild(linha);
+		});
+	}
+
+	function criarSelo(texto, classe) {
+		const selo = document.createElement("span");
+		selo.className = "selo " + classe;
+		selo.textContent = texto;
+		return selo;
+	}
+
+	// Compara como texto para não depender do tipo do id
+	function contarDependentes(produtoId) {
+		const colecoes = ["lotes", "movimentacoes", "promocoes", "vendasPerdidas"];
+		return Promise.all(colecoes.map(function (colecao) {
+			return buscarJson("/" + colecao);
+		})).then(function (resultados) {
+			const contagem = {};
+			colecoes.forEach(function (colecao, indice) {
+				contagem[colecao] = (resultados[indice] || []).filter(function (registro) {
+					return String(registro.produtoId) === String(produtoId);
+				}).length;
+			});
+			return contagem;
+		});
+	}
+
+	function descreverDependentes(contagem) {
+		const partes = [];
+		if (contagem.lotes > 0) partes.push(contagem.lotes + " lote(s)");
+		if (contagem.movimentacoes > 0) partes.push(contagem.movimentacoes + " movimentação(ões)");
+		if (contagem.promocoes > 0) partes.push(contagem.promocoes + " promoção(ões)");
+		if (contagem.vendasPerdidas > 0) partes.push(contagem.vendasPerdidas + " venda(s) perdida(s)");
+		if (partes.length <= 1) return partes.join("");
+		return partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1];
+	}
+
+	// O JSON Server apaga em cascata: não excluir se o produto tiver dependentes
+	function excluirProduto(produto) {
+		esconderErro();
+		esconderSucesso();
+
+		contarDependentes(produto.id)
+			.then(function (contagem) {
+				const descricao = descreverDependentes(contagem);
+				if (descricao) {
+					mostrarErro(`Não é possível excluir "${produto.nome}": o produto tem ${descricao}.`);
+					return;
+				}
+
+				const confirmar = confirm(`Deseja realmente excluir o produto "${produto.nome}"?`);
+				if (!confirmar) return;
+
+				return fetch(`${API_BASE}/produtos/${encodeURIComponent(produto.id)}`, { method: "DELETE" })
+					.then(function (resposta) {
+						if (!resposta.ok) throw new Error("Erro ao excluir: " + resposta.status);
+						mostrarSucesso(`Produto "${produto.nome}" excluído com sucesso.`);
+						carregarProdutos();
+					});
+			})
+			.catch(function (erro) {
+				console.error("Erro ao excluir produto:", erro);
+				mostrarErro("Não foi possível excluir o produto. Verifique se o JSON Server está rodando e tente novamente.");
+			});
+	}
+
+	function aplicarFiltro() {
+		const textoPesquisa = campoPesquisa.value.trim().toLowerCase();
+
+		const produtosFiltrados = produtosCarregados.filter(function (produto) {
+			const campos = [
+				produto.nome,
+				produto.codigo,
+				produto.codigoBarras,
+				nomeCategoria(produto),
+				nomeFornecedor(produto)
+			];
+			return campos.some(function (campo) {
+				return String(campo || "").toLowerCase().includes(textoPesquisa);
+			});
+		});
+
+		mostrarProdutos(produtosFiltrados);
+	}
+
+	carregarProdutos();
 });
-
-btnAtualizar.addEventListener("click", carregarProdutos);
-
-btnCadastrar.addEventListener("click", function () {
-	window.location.href = "form.html";
-});
-
-carregarProdutos();

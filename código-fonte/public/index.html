@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Home - ValidaEstoque</title>
+	<title>Painel - ValidaEstoque</title>
 
 	<link rel="stylesheet" href="./assets/css/styles.css">
 	<script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
@@ -21,77 +21,141 @@
 		<!-- Container vazio onde o JavaScript vai injetar o menu -->
 		<div id="menu-lateral-container"></div>
 
-		<!-- CONTEÚDO PRINCIPAL (Home) -->
-		<main class="main-content">
-			<h2 class="saudacao" id="mensagem-saudacao">Olá, Usuário!</h2>
-
-			<!-- Primeira linha de Cards -->
-			<div class="row g-4 mb-5">
-				<div class="col-12 col-md-4">
-					<div class="card-info">
-						<h6 class="card-title">Quantidade de produtos no estoque</h6>
-						<p class="card-value">.........</p>
-					</div>
-				</div>
-				<div class="col-12 col-md-4">
-					<div class="card-info">
-						<h6 class="card-title">Sem estoque</h6>
-						<p class="card-value">Nenhum produto</p>
-					</div>
-				</div>
-				<div class="col-12 col-md-4">
-					<div class="card-info">
-						<h6 class="card-title">Estoque mínimo</h6>
-						<p class="card-value mb-1">1 Produto</p>
-						<a href="#" class="card-link mt-auto">Ver detalhes</a>
-					</div>
-				</div>
+		<!-- CONTEÚDO PRINCIPAL (Painel Farol) -->
+		<main class="main-content painel">
+			<div class="painel-topo">
+				<h2 class="painel-saudacao" id="mensagem-saudacao">Olá!</h2>
+				<button type="button" id="btnAtualizar" class="painel-btn-atualizar">Atualizar</button>
 			</div>
 
-			<!-- Segunda linha de Cards -->
-			<div class="row g-4 mb-5">
-				<div class="col-12 col-md-4">
-					<div class="card-info">
-						<h6 class="card-title">Custo total de produtos</h6>
-						<p class="card-value">R$ .....</p>
+			<div id="mensagem-carregando" class="painel-carregando" role="status">Carregando o painel...</div>
+			<div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+			<div id="conteudo-painel" style="display: none;">
+
+				<!-- Farol -->
+				<section aria-labelledby="titulo-farol">
+					<h3 class="painel-secao-titulo" id="titulo-farol">Farol dos produtos</h3>
+					<p class="painel-ajuda">Clique em uma cor para ver só os produtos dela na tabela.</p>
+
+					<div class="painel-farol">
+						<button type="button" class="farol-card farol-vermelho" data-cor="vermelho" aria-pressed="false">
+							<span class="farol-bola" aria-hidden="true"></span>
+							<span class="farol-texto">
+								<span class="farol-numero" id="contador-vermelho">0</span>
+								<span class="farol-rotulo">Produtos críticos</span>
+								<span class="farol-regra">Vencidos, vencendo em até 7 dias ou sem estoque</span>
+							</span>
+						</button>
+						<button type="button" class="farol-card farol-amarelo" data-cor="amarelo" aria-pressed="false">
+							<span class="farol-bola" aria-hidden="true"></span>
+							<span class="farol-texto">
+								<span class="farol-numero" id="contador-amarelo">0</span>
+								<span class="farol-rotulo">Atenção</span>
+								<span class="farol-regra">Vencem em 8 a 30 dias ou estoque no mínimo ou abaixo</span>
+							</span>
+						</button>
+						<button type="button" class="farol-card farol-verde" data-cor="verde" aria-pressed="false">
+							<span class="farol-bola" aria-hidden="true"></span>
+							<span class="farol-texto">
+								<span class="farol-numero" id="contador-verde">0</span>
+								<span class="farol-rotulo">Tudo certo</span>
+								<span class="farol-regra">Validade acima de 30 dias e estoque acima do mínimo</span>
+							</span>
+						</button>
 					</div>
-				</div>
-			</div>
+				</section>
 
-			<!-- Indicadores Inferiores -->
-			<div class="indicadores-container">
-				<div class="indicador-item">
-					<div class="indicador-bola"></div>
-					<span>5 críticos</span>
-				</div>
-				<div class="indicador-item">
-					<div class="indicador-bola"></div>
-					<span>12 atenção</span>
-				</div>
-				<div class="indicador-item">
-					<div class="indicador-bola"></div>
-					<span>8 normais</span>
-				</div>
-			</div>
+				<!-- Cards de estoque -->
+				<section aria-labelledby="titulo-estoque">
+					<h3 class="painel-secao-titulo" id="titulo-estoque">Resumo do estoque</h3>
+					<div class="painel-cards">
+						<div class="painel-card">
+							<h4 class="painel-card-titulo">Produtos cadastrados</h4>
+							<p class="painel-card-valor" id="card-total-produtos">-</p>
+							<a href="modulos/produtos/index.html" class="painel-card-link">Ver produtos</a>
+						</div>
+						<div class="painel-card">
+							<h4 class="painel-card-titulo">Sem estoque</h4>
+							<p class="painel-card-valor" id="card-sem-estoque">-</p>
+							<a href="modulos/produtos/index.html" class="painel-card-link">Ver produtos</a>
+						</div>
+						<div class="painel-card">
+							<h4 class="painel-card-titulo">No estoque mínimo ou abaixo</h4>
+							<p class="painel-card-valor" id="card-estoque-minimo">-</p>
+							<a href="modulos/produtos/index.html" class="painel-card-link">Ver produtos</a>
+						</div>
+						<div class="painel-card">
+							<h4 class="painel-card-titulo">Valor em estoque</h4>
+							<p class="painel-card-valor" id="card-valor-estoque">-</p>
+							<span class="painel-card-nota">Saldo × preço de venda</span>
+						</div>
+						<div class="painel-card painel-card-alerta">
+							<h4 class="painel-card-titulo">Valor em risco de vencimento</h4>
+							<p class="painel-card-valor" id="card-valor-risco">-</p>
+							<span class="painel-card-nota">Lotes que vencem em até 30 dias</span>
+							<a href="modulos/lotes/index.html" class="painel-card-link">Ver lotes</a>
+						</div>
+						<div class="painel-card painel-card-perigo">
+							<h4 class="painel-card-titulo">Valor já vencido</h4>
+							<p class="painel-card-valor" id="card-valor-vencido">-</p>
+							<span class="painel-card-nota">Lotes vencidos que ainda têm saldo</span>
+							<a href="modulos/lotes/index.html" class="painel-card-link">Ver lotes</a>
+						</div>
+						<div class="painel-card">
+							<h4 class="painel-card-titulo">Promoções ativas</h4>
+							<p class="painel-card-valor" id="card-promocoes">-</p>
+							<a href="modulos/promocoes/index.html" class="painel-card-link">Ver promoções</a>
+						</div>
+					</div>
+				</section>
 
+				<!-- Tabela -->
+				<section aria-labelledby="titulo-tabela">
+					<div class="painel-tabela-topo">
+						<h3 class="painel-secao-titulo" id="titulo-tabela">Produtos por urgência</h3>
+						<span class="painel-filtro-atual" id="filtro-atual">Mostrando todos os produtos</span>
+						<button type="button" id="btnMostrarTodos" class="painel-btn-todos" disabled>Mostrar todos</button>
+					</div>
+
+					<div id="mensagem-vazia" class="painel-vazio" style="display: none;">Nenhum produto nesta cor.</div>
+
+					<div class="painel-tabela-rolagem table-responsive">
+						<table class="painel-tabela">
+							<thead>
+								<tr>
+									<th>Farol</th>
+									<th>Produto</th>
+									<th>Categoria</th>
+									<th>Estoque</th>
+									<th>Estoque mínimo</th>
+									<th>Lote mais crítico</th>
+									<th>Validade</th>
+									<th>Dias para vencer</th>
+									<th>Motivo</th>
+								</tr>
+							</thead>
+							<tbody id="lista-painel">
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</div>
 		</main>
 	</div>
 
 	<!-- Scripts dos componentes no final da página -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script src="./assets/js/config.js"></script>
+	<script src="./assets/js/utils.js"></script>
+	<script src="./assets/js/estoque.js"></script>
 	<script src="./assets/js/login.js"></script>
 	<script src="./assets/js/componentes/cabecalho.js"></script>
 	<script src="./assets/js/componentes/menuLateral.js"></script>
-	<script>
-		function initPage() {
-			if (usuarioCorrente && usuarioCorrente.nome) {
-				let primeiroNome = usuarioCorrente.nome.split(' ')[0];
-				document.getElementById('mensagem-saudacao').innerHTML = `Olá, ${primeiroNome}!`;
-			}
-		}
 
-		// Aguarda a tela carregar para executar a substituição
-		window.addEventListener('load', initPage);
-	</script>
+	<script src="./assets/js/painel.js"></script>
 </body>
 
 </html>
