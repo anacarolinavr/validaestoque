@@ -218,8 +218,23 @@ A equipe organizou-se utilizando a metodologia ágil **Scrum**, estruturada da s
 * **Design/UI:** Henrique Marques, Priscilla Eduarda, Wallace Gabriel.
 
 **Quadro Kanban:**
-> **🚨 [PREENCHER AQUI] 🚨**
-Conferir com o professor se realmente não podemos usar o Azure DevOps, ou se podemos usar o Trello que a Priscilla fez
+
+O acompanhamento das tarefas foi feito em um quadro Kanban no GitHub Projects, dentro da organização do curso. O projeto é privado, então os prints e as exportações abaixo registram o quadro.
+
+https://github.com/orgs/ICEI-PUC-Minas-PBR-ADS/projects/182/
+
+* **Colunas:** Recursos (modelos e listas reutilizáveis), Backlog, Para fazer, Fazendo, Controle de qualidade, Feito e Bloqueado (o card precisa ter um comentário dizendo o motivo)
+* **Campos de cada card:** Responsável, Sprint (Concepção, Sprint 1, Sprint 2, Sprint 3 e Entrega final) e data de conclusão
+* **Visões:** Quadro (colunas) e Tabela (lista com todos os campos)
+
+![Quadro Kanban, colunas Recursos, Backlog, Para fazer e Fazendo](imagem/kanban1.png)
+
+![Quadro Kanban, colunas Para fazer, Fazendo, Controle de qualidade, Feito e Bloqueado](imagem/kanban2.png)
+
+Exportações do quadro (texto separado por tabulação):
+
+* [Visão Quadro](arquivo/ValidaEstoque%20-%20Kanban%20-%20Quadro.tsv)
+* [Visão Tabela](arquivo/ValidaEstoque%20-%20Kanban%20-%20Tabela.tsv)
 
 ---
 

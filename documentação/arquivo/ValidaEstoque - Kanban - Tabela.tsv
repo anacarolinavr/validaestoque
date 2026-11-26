@@ -1,0 +1,60 @@
+Title	Status	Responsável	Sprint	Concluído
+README: contexto, discovery, personas e histórias de usuário	Feito	Henrique Pyramo	Concepção	Sep 22, 2026
+User flow	Feito	Wallace	Concepção	Sep 27, 2026
+Wireframes: imagens e seção no README	Feito	Priscilla	Concepção	Sep 27, 2026
+Modelo de card	Recursos		Concepção	
+Layout base: cabeçalho e menu lateral componentizados, Bootstrap geral	Feito	Henrique Pyramo	Sprint 1	Oct 1, 2026
+Home e login	Feito	Henrique Pyramo	Sprint 1	Oct 1, 2026
+Categorias: cadastro, edição e exclusão	Feito	Henrique Pyramo	Sprint 1	Oct 4, 2026
+Produtos: listagem	Feito	Ana Carolina	Sprint 1	Oct 1, 2026
+Produtos: editar e excluir	Feito	Wallace	Sprint 1	Oct 2, 2026
+Produtos: dados de teste e acesso ao cadastro	Feito	Ana Carolina	Sprint 1	Oct 2, 2026
+Produtos: cadastro	Feito	Wallace	Sprint 1	Oct 3, 2026
+Produtos: ajuste dos botões editar, salvar e excluir e do json-server	Feito	Wallace	Sprint 1	Oct 4, 2026
+Lotes: módulo de cadastro	Feito	Michael	Sprint 1	Oct 3, 2026
+Lotes: ajuste dos botões	Feito	Michael	Sprint 1	Oct 4, 2026
+Lotes: listagem	Feito	Priscilla	Sprint 1	Oct 3, 2026
+Categorias: listagem	Feito	Lucas Leite	Sprint 1	Oct 4, 2026
+Fornecedores: módulo e listagem	Feito	Michael	Sprint 2	Oct 19, 2026
+Fornecedores: estrutura de dados da sprint	Feito	Priscilla	Sprint 2	Oct 25, 2026
+Promoções: arquivo de dados (JSON)	Feito	Wallace	Sprint 2	Oct 25, 2026
+Promoções: listagem	Feito	Wallace	Sprint 2	Oct 25, 2026
+Banco de dados: atualização do db.json com as estruturas da sprint	Feito	Henrique Pyramo	Sprint 2	Oct 25, 2026
+Movimentações: listagem e exclusão pela listagem	Feito	Henrique Pyramo	Sprint 2	Oct 26, 2026
+Movimentações: cadastro, edição e exclusão com tabela, pesquisa e ordenação	Feito	Lucas Leite	Sprint 2	Nov 1, 2026
+Promoções: cadastro, edição e exclusão	Feito	Ana Carolina	Sprint 2	Nov 1, 2026
+Fornecedores: cadastro	Feito	Priscilla	Sprint 2	Nov 1, 2026
+Imagens das personas	Feito	Henrique Pyramo	Sprint 3	Nov 9, 2026
+Promoções: listagem passa a usar a API	Feito	Wallace	Sprint 3	Nov 15, 2026
+Base comum: config, utils e regras de saldo, validade e promoção; correção do login	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Banco: limpeza do db.json, dados de demonstração e script de conferência	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Categorias: bloqueio de exclusão e atualização do nome nos produtos (história 9.3)	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Produtos: padronização e critérios da história 9.1	Feito	Wallace	Sprint 3	Nov 16, 2026
+Lotes: cadastro unificado, ordem por validade e status (história 9.2)	Feito	Michael	Sprint 3	Nov 16, 2026
+Fornecedores: telas unificadas e ativo/inativo (história 9.5)	Feito	Priscilla	Sprint 3	Nov 16, 2026
+Movimentações: cadastro ligado à listagem e saldo por lote (história 9.4)	Feito	Lucas Leite	Sprint 3	Nov 16, 2026
+Promoções: status automático e preços calculados (história 9.6)	Feito	Ana Carolina	Sprint 3	Nov 16, 2026
+Painel Farol na página inicial (história 9.8)	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Vendas perdidas: cadastro e listagem (história 9.7)	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Relatórios de perdas	Feito	Henrique Pyramo	Sprint 3	Nov 16, 2026
+Limpeza de arquivos do template e dos comentários do código	Feito	Henrique Pyramo	Sprint 3	Nov 17, 2026
+Documentação: Solução Implementada (funcionalidades, estruturas de dados, módulos e APIs)	Feito	Henrique Pyramo	Sprint 3	Nov 17, 2026
+Responsividade no celular com Bootstrap	Feito	Henrique Pyramo	Sprint 3	Nov 17, 2026
+CITATION.cff preenchido	Fazendo	Priscilla	Entrega final	Nov 26, 2026
+Logo no cabeçalho	Feito	Henrique Pyramo	Entrega final	Nov 26, 2026
+Quadro Kanban: montar no GitHub Projects e colocar link e print no README	Fazendo	Henrique Pyramo	Entrega final	
+Abrir o PR da branch finalizacao para a main	Feito	Henrique Pyramo	Entrega final	Nov 26, 2026
+Prints das 10 telas em documentação/imagem/telas/ e inserir no README	Para fazer		Entrega final	
+Vídeo: gravar e editar	Para fazer	Wallace	Entrega final	
+Vídeo: publicar no YouTube e colocar o link no README	Bloqueado	Wallace	Entrega final	
+Apresentação em PDF no template	Fazendo	Ana Carolina	Entrega final	
+Wireframes que faltam no Figma (movimentações, vendas perdidas) e user flow atualizado	Para fazer		Entrega final	
+README da raiz: corrigir o link docs/README.md para documentação/README.md	Para fazer		Entrega final	
+Renomear reltorio3.jpeg e ajustar a referência no README	Para fazer		Entrega final	
+Referências bibliográficas: incluir ano e link	Para fazer		Entrega final	
+Documentação exportada em PDF	Backlog	Priscilla	Entrega final	
+ZIP do repositório: gerar sem .git e sem node_modules, testar em clone limpo	Backlog	Priscilla	Entrega final	
+ConecTI: resumo estendido e termo assinado (opcional)	Backlog	Priscilla	Entrega final	
+Checklist de entrega final (29/11)	Recursos		Entrega final	
+Subir o site em um servidor (deploy)	Para fazer	Wallace	Entrega final	
+Apresentação do projeto em sala (semana que vem)	Para fazer	Michael	Entrega final	
