@@ -19,7 +19,9 @@ function renderizarCabecalho() {
                     data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menu">
                     <i class="bi bi-list"></i>
                 </button>
-                <div class="logo-box" id="logo-cabecalho" style="cursor: pointer;">Logo</div>
+                <div class="logo-box" id="logo-cabecalho" style="cursor: pointer;">
+                    <img src="${basePath}/assets/img/logo.jpeg" alt="Logo ValidaEstoque" class="logo-imagem">
+                </div>
                 <h1 class="nome-sistema" id="titulo-cabecalho" style="cursor: pointer;">ValidaEstoque</h1>
             </div>
         </header>
