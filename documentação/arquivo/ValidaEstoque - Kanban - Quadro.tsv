@@ -1,0 +1,43 @@
+Title	Concluído	Responsável	Sprint
+Modelo de card		A definir	Concepção
+Checklist de entrega final (29/11)		A definir	Entrega final
+Documentação exportada em PDF		Priscilla	Entrega final
+ZIP do repositório: gerar sem .git e sem node_modules, testar em clone limpo		Priscilla	Entrega final
+ConecTI: resumo estendido e termo assinado (opcional)		Priscilla	Entrega final
+Prints das 10 telas em documentação/imagem/telas/ e inserir no README		A definir	Entrega final
+Vídeo: gravar e editar		Wallace	Entrega final
+Wireframes que faltam no Figma (movimentações, vendas perdidas) e user flow atualizado		A definir	Entrega final
+README da raiz: corrigir o link docs/README.md para documentação/README.md		A definir	Entrega final
+Renomear reltorio3.jpeg e ajustar a referência no README		A definir	Entrega final
+Referências bibliográficas: incluir ano e link		A definir	Entrega final
+Subir o site em um servidor (deploy)		Wallace	Entrega final
+Apresentação do projeto em sala (semana que vem)		Michael	Entrega final
+CITATION.cff preenchido	Nov 26, 2026	Priscilla	Entrega final
+Quadro Kanban: montar no GitHub Projects e colocar link e print no README		Henrique Pyramo	Entrega final
+Apresentação em PDF no template		Ana Carolina	Entrega final
+Layout base: cabeçalho e menu lateral componentizados, Bootstrap geral	Oct 1, 2026	Henrique Pyramo	Sprint 1
+Home e login	Oct 1, 2026	Henrique Pyramo	Sprint 1
+Categorias: cadastro, edição e exclusão	Oct 4, 2026	Henrique Pyramo	Sprint 1
+Produtos: listagem	Oct 1, 2026	Ana Carolina	Sprint 1
+Produtos: editar e excluir	Oct 2, 2026	Wallace	Sprint 1
+Produtos: dados de teste e acesso ao cadastro	Oct 2, 2026	Ana Carolina	Sprint 1
+Produtos: cadastro	Oct 3, 2026	Wallace	Sprint 1
+Produtos: ajuste dos botões editar, salvar e excluir e do json-server	Oct 4, 2026	Wallace	Sprint 1
+Lotes: módulo de cadastro	Oct 3, 2026	Michael	Sprint 1
+Lotes: ajuste dos botões	Oct 4, 2026	Michael	Sprint 1
+Lotes: listagem	Oct 3, 2026	Priscilla	Sprint 1
+Categorias: listagem	Oct 4, 2026	Lucas Leite	Sprint 1
+Fornecedores: módulo e listagem	Oct 19, 2026	Michael	Sprint 2
+Fornecedores: estrutura de dados da sprint	Oct 25, 2026	Priscilla	Sprint 2
+Promoções: arquivo de dados (JSON)	Oct 25, 2026	Wallace	Sprint 2
+Promoções: listagem	Oct 25, 2026	Wallace	Sprint 2
+Banco de dados: atualização do db.json com as estruturas da sprint	Oct 25, 2026	Henrique Pyramo	Sprint 2
+Movimentações: listagem e exclusão pela listagem	Oct 26, 2026	Henrique Pyramo	Sprint 2
+Movimentações: cadastro, edição e exclusão com tabela, pesquisa e ordenação	Nov 1, 2026	Lucas Leite	Sprint 2
+Promoções: cadastro, edição e exclusão	Nov 1, 2026	Ana Carolina	Sprint 2
+Fornecedores: cadastro	Nov 1, 2026	Priscilla	Sprint 2
+Imagens das personas	Nov 9, 2026	Henrique Pyramo	Sprint 3
+Promoções: listagem passa a usar a API	Nov 15, 2026	Wallace	Sprint 3
+Base comum: config, utils e regras de saldo, validade e promoção; correção do login	Nov 16, 2026	Henrique Pyramo	Sprint 3
+Banco: limpeza do db.json, dados de demonstração e script de conferência	Nov 16, 2026	Henrique Pyramo	Sprint 3
+Vídeo: publicar no YouTube e colocar o link no README		Wallace	Entrega final
