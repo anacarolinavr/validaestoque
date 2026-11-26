@@ -1,18 +1,24 @@
 .header-principal {
-  height: 60px;
+  height: 90px;
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* A imagem tem muito espaço em branco em volta; a caixa recorta só a área da logo */
 .logo-box {
-  display: flex;
-  align-items: center;
+  width: 106px;
+  height: 80px;
+  overflow: hidden;
+  position: relative;
 }
 
 .logo-imagem {
-  height: 48px;
+  position: absolute;
+  height: 139px;
   width: auto;
-  display: block;
+  max-width: none;
+  left: -76px;
+  top: -28px;
 }
 
 .nome-sistema {
