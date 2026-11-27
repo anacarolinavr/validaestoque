@@ -185,7 +185,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
   ![Wireframes](imagem/promoções2.jpeg)
   ![Wireframes](imagem/promoções3.jpeg)
   ![Wireframes](imagem/relatorio.jpeg)
-  ![Wireframes](imagem/reltorio3.jpeg)
+  ![Wireframes](imagem/relatorio3.jpeg)
 ### User Flow
 
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
