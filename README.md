@@ -4,7 +4,7 @@ Este projeto consiste em uma aplicação web desenvolvida para auxiliar a gestã
 
 A proposta está alinhada diretamente com os Objetivos de Desenvolvimento Sustentável (ODS) da ONU: **ODS 12** (Consumo e Produção Responsáveis - Meta 12.3) e **ODS 2** (Fome Zero e Agricultura Sustentável), promovendo a eficiência operacional e a redução do desperdício de alimentos.
 
-📄 **[Acesse a documentação completa do projeto na pasta docs](docs/README.md)**
+📄 **[Acesse a documentação completa do projeto na pasta documentação](documentação/README.md)**
 
 ## Alunos integrantes da equipe
 
