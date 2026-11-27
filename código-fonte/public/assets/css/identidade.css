@@ -1,0 +1,302 @@
+/* Identidade visual ValidaEstoque - sem alterar os estilos dos botões */
+:root {
+    --ve-verde-escuro: #06483f;
+    --ve-verde: #16834b;
+    --ve-verde-claro: #eaf3ed;
+    --ve-texto: #263b38;
+    --ve-borda: #dce5e0;
+    --ve-fundo: #f7f9f7;
+}
+
+body {
+    background-color: var(--ve-fundo);
+    color: var(--ve-texto);
+}
+
+/* Cabeçalho compartilhado */
+.header-principal {
+    background-color: #ffffff;
+    border-bottom: 2px solid var(--ve-verde);
+    box-shadow: 0 1px 4px rgba(6, 72, 63, 0.06);
+}
+
+.nome-sistema {
+    color: var(--ve-verde-escuro);
+    font-weight: 600;
+}
+
+/* Menu lateral compartilhado */
+.sidebar {
+    background-color: var(--ve-verde-escuro);
+    border-right: 1px solid #d5e2dc;
+}
+
+.sidebar-header {
+    background-color: var(--ve-verde-escuro);
+    padding: 28px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-title {
+    color: #ffffff;
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link {
+    color: #f4faf6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 14px 20px;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-nav .nav-link span,
+.sidebar-nav .nav-link i {
+    color: #c6ded2;
+}
+
+.sidebar-nav .nav-link:hover {
+    color: #ffffff;
+    background-color: #0b6250;
+}
+
+/* O JavaScript atual marca a página selecionada com text-danger. */
+.sidebar-nav .nav-link.text-danger {
+    color: #ffffff !important;
+    background-color: var(--ve-verde);
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link.text-danger i {
+    color: #ffffff;
+}
+
+.sidebar-footer-box {
+    background-color: var(--ve-verde-escuro);
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Conteúdo dos módulos: painel principal fica preservado */
+.main-content:not(.painel) {
+    background-color: var(--ve-fundo);
+}
+
+.main-content:not(.painel) .titulo-pagina {
+    color: var(--ve-verde-escuro);
+    font-weight: 650;
+    margin-bottom: 1.5rem;
+}
+
+.main-content:not(.painel) h3,
+.main-content:not(.painel) .titulo-secao,
+.main-content:not(.painel) .cartao-titulo,
+.main-content:not(.painel) .titulo-filtro {
+    color: var(--ve-verde-escuro);
+}
+
+/* Campos de pesquisa e formulários */
+.main-content:not(.painel) input:not([type="checkbox"]):not([type="radio"]),
+.main-content:not(.painel) select,
+.main-content:not(.painel) textarea,
+.main-content:not(.painel) .form-control,
+.main-content:not(.painel) .input-padrao {
+    border-color: #cbd9d1;
+    color: var(--ve-texto);
+    background-color: #ffffff;
+    box-shadow: none;
+}
+
+.main-content:not(.painel) input:focus,
+.main-content:not(.painel) select:focus,
+.main-content:not(.painel) textarea:focus,
+.main-content:not(.painel) .form-control:focus,
+.main-content:not(.painel) .input-padrao:focus {
+    border-color: var(--ve-verde);
+    outline: 0;
+    box-shadow: 0 0 0 0.15rem rgba(22, 131, 75, 0.13);
+}
+
+.main-content:not(.painel) .form-label,
+.main-content:not(.painel) .form-group label,
+.main-content:not(.painel) .filtro > label,
+.main-content:not(.painel) .campo-data label {
+    color: #35544b;
+}
+
+/* Tabelas dos módulos: aparência discreta e alinhada à marca */
+.main-content:not(.painel) table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.main-content:not(.painel) table thead {
+    background-color: var(--ve-verde-escuro);
+}
+
+.main-content:not(.painel) table th {
+    background-color: var(--ve-verde-escuro);
+    color: #ffffff;
+    border-color: #1a6658;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 10px;
+}
+
+.main-content:not(.painel) table td {
+    background-color: #ffffff;
+    color: #33443f;
+    border-color: var(--ve-borda);
+    padding: 11px 10px;
+}
+
+.main-content:not(.painel) table tbody tr:nth-child(even) td {
+    background-color: #f5f8f6;
+}
+
+.main-content:not(.painel) table tbody tr:hover td {
+    background-color: var(--ve-verde-claro);
+}
+
+/* Cartões e áreas de filtro dos relatórios */
+.main-content:not(.painel) .filtro-periodo,
+.main-content:not(.painel) .cartao,
+.main-content:not(.painel) .card-resumo,
+.main-content:not(.painel) .mensagem-vazia,
+.main-content:not(.painel) #mensagem {
+    border-color: var(--ve-borda);
+}
+
+.main-content:not(.painel) .filtro-periodo,
+.main-content:not(.painel) .cartao {
+    background-color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    .main-content:not(.painel) {
+        padding: 1.25rem;
+    }
+
+    .sidebar-header {
+        padding: 20px;
+    }
+}
+
+
+/* Ajustes finais da identidade visual ValidaEstoque */
+/* Navegação: nomes e ícones ficam sempre visíveis, sem depender do hover. */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: calc(100vh - 90px);
+    background: #06483f !important;
+    border-right: 0;
+}
+.sidebar-header {
+    padding: 24px 18px !important;
+    background: #06483f !important;
+    border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.sidebar-title {
+    margin: 0;
+    color: #fff !important;
+    font-size: 1.35rem !important;
+    font-weight: 600 !important;
+}
+.sidebar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    padding: 10px 0;
+}
+.sidebar-nav .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 13px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px !important;
+    color: #f5fbf7 !important;
+    font-size: .94rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: normal;
+    visibility: visible !important;
+    opacity: 1 !important;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: transparent;
+}
+.sidebar-nav .nav-link span {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: inherit !important;
+    font-size: .94rem !important;
+}
+.sidebar-nav .nav-link i {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    min-width: 22px;
+    color: #c6e7d5 !important;
+    font-size: 1.08rem;
+}
+.sidebar-nav .nav-link:hover {
+    color: #fff !important;
+    background: #0b6250 !important;
+}
+.sidebar-nav .nav-link.text-danger {
+    color: #fff !important;
+    background: #16834b !important;
+    border-left-color: #a8e4bb;
+}
+.sidebar-nav .nav-link.text-danger i { color: #fff !important; }
+.sidebar-footer-box { background: #06483f !important; border: 0; }
+
+/* Painel: mantém estrutura, dados e botões originais; altera somente a apresentação. */
+.main-content.painel {
+    background: #f8faf8;
+    color: #263b38;
+}
+.painel-saudacao, .painel-secao-titulo {
+    color: #06483f !important;
+}
+.painel-secao-titulo { font-size: 1.16rem; }
+.farol-card {
+    background: #fff;
+    border: 1px solid #dce8e1;
+    border-left-width: 4px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(6,72,63,.045);
+}
+.farol-vermelho { border-left-color: #dc2626; }
+.farol-amarelo { border-left-color: #eab308; }
+.farol-verde { border-left-color: #16834b; }
+.farol-numero, .farol-rotulo { color: #123f35; }
+.painel-card {
+    background: #edf5ef;
+    border: 1px solid #dce9e0;
+    border-radius: 7px;
+}
+.painel-card-alerta { background: #fff8d8; border-color: #f3e8ad; }
+.painel-card-perigo { background: #fde9e7; border-color: #f3d4d0; }
+.painel-card-titulo { color: #35544b; }
+.painel-card-valor { color: #123f35; }
+.painel-card-link { color: #086344; }
+.painel-tabela { background: #fff; border: 1px solid #dce5e0; }
+.painel-tabela thead, .painel-tabela th { background: #086344 !important; color: #fff !important; }
+.painel-tabela th { border-color: #24745c; }
+.painel-tabela td { border-color: #e0e8e3; }
+
+/* O cabeçalho fica enxuto: marca e nome do sistema, sem perfil ou notificações. */
+.header-principal { background: #fff; border-bottom: 1px solid #dce8e1; }
+.nome-sistema { color: #06483f !important; font-weight: 600; }
+
+@media (max-width: 767.98px) {
+    .sidebar { min-height: 100vh; width: 280px; }
+    .sidebar-nav .nav-link { padding: 13px 18px !important; }
+    .main-content.painel { padding: 1.25rem; }
+}

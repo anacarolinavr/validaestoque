@@ -2,18 +2,18 @@ cff-version: 1.0.1
 message: Please cite this software using these metadata.
 title: ValidaEstoque 
 authors:
-  - family-names: Ribeiro
-    given-names: Ana Carolina Viana
+  - family-names: Ana
+    given-names: Carolina 
   - family-names: Pyramo
-    given-names: Henrique Marques
-  - family-names: Silva
-    given-names: Lucas Leite
+    given-names: Henrique 
+  - family-names: Leite 
+    given-names: Lucas 
   - family-names: Faria
-    given-names: Michael de Oliveira
-  - family-names: Costa
-    given-names: Priscilla Eduarda Gonçalves
-  - family-names: Da Silva
-    given-names: Wallace Gabriel Moreira
+    given-names: Michael
+  - family-names: Eduarda
+    given-names: Priscilla
+  - family-names: Gabriel 
+    given-names: Wallace 
   - name-suffix: Professor  
     affiliation: PUC Minas
     family-names: Maciel 
@@ -23,8 +23,6 @@ keywords:
   - Gestão de estoque 
   - Controle de Validade
   - ODS 12 
-  - Desperdício de alimentos
-  - Produtos perecíveis
 repository-code: https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel.git
 license: CC-BY-4.0
 version: 1.0.0

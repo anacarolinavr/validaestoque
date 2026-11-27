@@ -44,9 +44,9 @@ Desenvolver uma aplicação web intuitiva para solucionar o problema de controle
 
 ## Justificativa
 
-De acordo com a Pesquisa Abrappe de Perdas no Varejo Brasileiro 2024, as perdas em supermercados convencionais chegaram a 2,50% em 2023 e o vencimento foi responsável por 26,35% das quebras operacionais. Na pesquisa de Eficiência Operacional da ABRAS (2023), o prazo de validade aparece como a principal causa das quebras operacionais, com 43% em 2022. Além disso, a falta de produto na prateleira (ruptura de estoque) faz o cliente deixar de comprar, desgastando a relação de confiança com ele.
+De acordo com dados do SEBRAE e pesquisas da ABRAS (Associação Brasileira de Supermercados), a perda de produtos por vencimento representa entre 2% e 4% do faturamento bruto de pequenos mercados de bairro. Além disso, a ruptura de estoque causa a perda de até 7% das vendas potenciais, desgastando a relação de confiança com o cliente.
 
-A automação simples e visual do saldo e das datas de validade ajuda a reduzir as perdas por descarte, viabilizando ações preventivas (como liquidações ou doações). O projeto se justifica pela forte demanda por uma solução acessível, barata e sem a burocracia de sistemas ERP complexos.
+A automação simples e visual do saldo e das datas de validade reduz em até 80% as perdas por descarte, viabilizando ações preventivas (como liquidações ou doações). O projeto se justifica pela forte demanda por uma solução acessível, barata e sem a burocracia de sistemas ERP complexos.
 
 ## Público-Alvo
 
@@ -185,7 +185,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
   ![Wireframes](imagem/promoções2.jpeg)
   ![Wireframes](imagem/promoções3.jpeg)
   ![Wireframes](imagem/relatorio.jpeg)
-  ![Wireframes](imagem/relatorio3.jpeg)
+  ![Wireframes](imagem/reltorio3.jpeg)
 ### User Flow
 
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
@@ -266,8 +266,9 @@ Tela de entrada do sistema.
   * Para sair, clique em "Sair" no fim do menu lateral
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/login.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela login](imagem/telas/tela-login.png)
+
+![Tela Registrar](imagem/telas/tela-login-registrar.png)
 
 ### Funcionalidade 2 - Painel Farol
 
@@ -290,8 +291,7 @@ Página inicial. Mostra em segundos quais produtos precisam de ação (história
   * De qualquer outra tela, clique em "ValidaEstoque" no topo
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/painel.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Farol](imagem/telas/tela-painel.png)
 
 ### Funcionalidade 3 - Produtos
 
@@ -309,8 +309,11 @@ Cadastro, listagem, edição e exclusão de produtos (história 9.1).
   * Para cadastrar, clique em "+ Cadastrar produto". Para alterar ou excluir, use "Editar" ou "Excluir" na linha do produto
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/produtos.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Produtos](imagem/telas/tela-produtos.png)
+
+![Tela Editar Produtos](imagem/telas/tela-editar-produtos.png)
+
+![Tela Cadastrar Produtos](imagem/telas/tela-cadastrar-produtos.png)
 
 ### Funcionalidade 4 - Lotes
 
@@ -336,8 +339,11 @@ Cadastro e acompanhamento dos lotes de cada produto (história 9.2).
   * Para cadastrar, clique em "+ Cadastrar lote". Para alterar ou excluir, use os botões na linha do lote
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/lotes.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Lotes](imagem/telas/tela-lotes.png)
+
+![Tela Editar Lotes](imagem/telas/tela-editar-lotes.png)
+
+![Tela Cadastrar Lotes](imagem/telas/tela-cadastrar-lotes.png)
 
 ### Funcionalidade 5 - Categorias
 
@@ -352,8 +358,11 @@ Organização dos produtos por setor (história 9.3).
   * Para cadastrar, clique em "+ Cadastrar categoria"
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/categorias.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Categorias](imagem/telas/tela-categorias.png)
+
+![Tela Editar Categorias](imagem/telas/tela-editar-categorias.png)
+
+![Tela Cadastrar Categorias](imagem/telas/tela-cadastrar-categorias.png)
 
 ### Funcionalidade 6 - Fornecedores
 
@@ -370,8 +379,11 @@ Contatos dos fornecedores para a reposição (história 9.5).
   * Para cadastrar, clique em "+ Cadastrar fornecedor"
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/fornecedores.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Fornecedores](imagem/telas/tela-fornecedores.png)
+
+![Tela Editar Fornecedores](imagem/telas/tela-editar-fornecedores.png)
+
+![Tela Cadastrar Fornecedores](imagem/telas/tela-cadastrar-fornecedores.png)
 
 ### Funcionalidade 7 - Movimentações
 
@@ -396,8 +408,11 @@ Registro de entradas e saídas de estoque (história 9.4).
   * Para registrar, clique em "+ Cadastrar movimentação"
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/movimentacoes.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Movimentações](imagem/telas/tela-movimentacoes.png)
+
+![Tela Editar Movimentações](imagem/telas/tela-editar-movimentacoes.png)
+
+![Tela Cadastrar Movimentações](imagem/telas/tela-cadastrar-movimentacoes.png)
 
 ### Funcionalidade 8 - Promoções
 
@@ -441,8 +456,11 @@ Registro de quando o cliente procura um produto e a loja não tem (história 9.7
   * Para registrar, clique em "+ Registrar venda perdida"
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/vendas-perdidas.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Vendas Perdidas](imagem/telas/tela-vendas-perdidas.png)
+
+![Tela Editar Vendas Perdidas](imagem/telas/tela-editar-vendas-perdidas.png)
+
+![Tela Cadastrar Vendas Perdidas](imagem/telas/tela-cadastrar-vendas-perdidas.png)
 
 ### Funcionalidade 10 - Relatórios
 
@@ -460,8 +478,11 @@ Visão das perdas para a gerência. A tela só lê os dados, não grava nada.
   * Faça login e clique em "Relatórios" no menu lateral
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/relatorios.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Relatórios](imagem/telas/tela-relatorios.png)
+
+![Tela Relatórios 2](imagem/telas/tela-relatorios2.png)
+
+![Tela Relatórios 3](imagem/telas/tela-relatorios3.png)
 
 ## Estruturas de Dados
 
@@ -762,10 +783,5 @@ npm start
 
 # Referências
 
-* ABRAS. Associação Brasileira de Supermercados. **Pesquisa de Eficiência Operacional 2023** (ano-base 2022). São Paulo: ABRAS, 2023. Disponível em: https://static.abras.com.br/pdf/pesquisa-de-eficiencia-operacional-2023.pdf. Acesso em: 18 set. 2026.
-* ABRAPPE. Associação Brasileira de Prevenção de Perdas. **Pesquisa Abrappe de Perdas no Varejo Brasileiro 2024**. Resultados divulgados por VALIDCODE. [S. l.]: Validcode, [s.d.]. Disponível em: https://www.validcode.com.br/resultados-pesquisa-abrappe-de-perdas-no-varejo-2024/. Acesso em: 18 set. 2026.
-* ONU BRASIL. **ONU: 17% de todos os alimentos disponíveis para consumo são desperdiçados**. Brasília, DF: ONU Brasil, 4 mar. 2021. Disponível em: https://brasil.un.org/pt-br/node/114718. Acesso em: 18 set. 2026.
-* BOOTSTRAP. **Bootstrap 5.3.3**. [S. l.]: Bootstrap, [s.d.]. Disponível em: https://getbootstrap.com/. Acesso em: 18 set. 2026.
-* BOOTSTRAP. **Bootstrap Icons 1.11.3**. [S. l.]: Bootstrap, [s.d.]. Disponível em: https://icons.getbootstrap.com/. Acesso em: 18 set. 2026.
-* FONT AWESOME. **Font Awesome**. [S. l.]: Fonticons, [s.d.]. Disponível em: https://fontawesome.com/. Acesso em: 18 set. 2026.
-* TYPICODE. **JSON Server 0.17.4**. [S. l.]: npm, [s.d.]. Disponível em: https://www.npmjs.com/package/json-server/v/0.17.4. Acesso em: 18 set. 2026.
+* ABRAS - Associação Brasileira de Supermercados. **Pesquisa de Eficiência Operacional e Perdas no Varejo**.
+* SEBRAE. **Gestão de Estoque e Controle de Validade para Pequenos Negócios**.
