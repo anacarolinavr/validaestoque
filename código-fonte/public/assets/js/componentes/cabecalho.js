@@ -13,8 +13,15 @@ function renderizarCabecalho() {
 	// Injeta o HTML no container
 	container.innerHTML = `
         <header class="header-principal">
-            <div class="container-fluid h-100 d-flex align-items-center px-4">
-                <div class="logo-box" id="logo-cabecalho" style="cursor: pointer;">Logo</div>
+            <div class="container-fluid h-100 d-flex align-items-center px-3 px-md-4">
+                <!-- Botão do menu, só aparece no celular -->
+                <button type="button" class="btn border-0 p-1 me-2 fs-2 lh-1 d-md-none" data-bs-toggle="offcanvas"
+                    data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="logo-box" id="logo-cabecalho" style="cursor: pointer;">
+                    <img src="${basePath}/assets/img/logo.jpeg" alt="Logo ValidaEstoque" class="logo-imagem">
+                </div>
                 <h1 class="nome-sistema" id="titulo-cabecalho" style="cursor: pointer;">ValidaEstoque</h1>
             </div>
         </header>

@@ -1,155 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-br">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Desenvolvimento de Interfaces Web | Login de Usuário</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-		integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-		crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValidaEstoque | Acesso ao sistema</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="login.css">
 </head>
+<body class="login-page">
+    <main class="login-layout">
+        <aside class="login-brand-panel">
+            <div class="brand-decoration brand-decoration-one"></div>
+            <div class="brand-decoration brand-decoration-two"></div>
+            <div class="brand-logo-wrap">
+                <img src="../../assets/img/logo-login.png" alt="ValidaEstoque" class="brand-logo">
+            </div>
+            <div class="brand-message">
+                <h1>ValidaEstoque</h1>
+                <span class="brand-eyebrow">CONTROLE • ORGANIZAÇÃO • EFICIÊNCIA</span>
+                <h1>Gestão eficiente<br>para o seu negócio.</h1>
+                <p>Mais controle sobre seus produtos, estoques e prazos de validade.</p>
+            </div>
+            <div class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><i class="bi bi-check-lg"></i></div>
+        </aside>
 
-<body class="">
-	<div id="login">
-		<div class="container">
-			<div id="login-row" class="row justify-content-center align-items-center bg-secondary m-5 p-5">
-				<div id="login-column" class="col-md-6">
-					<div id="login-box" class="col-md-12">
-						<form id="login-form" class="form" method="post">
-							<h3 class="text-center text-light">Identificação de Usuário</h3>
-							<div class="form-group">
-								<label for="username" class="text-info text-light">E-mail</label><br>
-								<input type="email" name="username" id="username" class="form-control">
-							</div>
-							<div class="form-group">
-								<label for="password" class="text-info text-light">Senha</label><br>
-								<input type="password" name="password" id="password" class="form-control">
-							</div>
-							<div class="form-group text-center mt-3">
-								<button type="button" class="btn btn-primary text-light" data-toggle="modal"
-									data-target="#loginModal">Registrar</button>
-								<input type="submit" name="submit" class="btn btn-primary text-light" value="Login">
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+        <section class="login-content">
+            <div class="login-content-inner">
+                <div class="login-card">
+                    <div class="login-heading">
+                        <span class="login-kicker">SEJA BEM-VINDO(A)</span>
+                        <h2>Acesse sua conta</h2>
+                        <p>Entre com seus dados para continuar.</p>
+                    </div>
 
-	<!-- Modal -->
-	<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel"
-		aria-hidden="true">
-		<div class="modal-dialog" role="document">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="loginModalLabel">Login App</h5>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-					<div id="login-box" class="col-md-12">
-						<form id="registration-form" class="form" method="post">
-							<h3 class="text-center text-info">Novo usuário</h3>
-							<div class="form-group">
-								<label for="login" class="text-info">Usuário</label><br>
-								<input type="text" name="txt_login" id="txt_login" class="form-control">
-							</div>
-							<div class="form-group">
-								<label for="nome" class="text-info">Nome completo</label><br>
-								<input type="text" name="txt_nome" id="txt_nome" class="form-control">
-							</div>
-							<div class="form-group">
-								<label for="email" class="text-info">email</label><br>
-								<input type="text" name="txt_email" id="txt_email" class="form-control">
-							</div>
-							<div class="form-group">
-								<label for="senha" class="text-info">Senha</label><br>
-								<input type="password" name="txt_senha" id="txt_senha" class="form-control">
-							</div>
-							<div class="form-group">
-								<label for="senha2" class="text-info">Confirmação de Senha</label><br>
-								<input type="password" name="txt_senha2" id="txt_senha2" class="form-control">
-							</div>
-						</form>
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-					<button type="button" id="btn_salvar" class="btn btn-info">Salvar</button>
-				</div>
-			</div>
-		</div>
-	</div>
+                    <form id="login-form" class="login-form" method="post">
+                        <div class="form-group">
+                            <label for="username">E-mail</label>
+                            <div class="input-with-icon">
+                                <i class="bi bi-envelope" aria-hidden="true"></i>
+                                <input type="email" name="username" id="username" class="form-control" placeholder="seuemail@exemplo.com" autocomplete="username" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Senha</label>
+                            <div class="input-with-icon password-input-wrap">
+                                <i class="bi bi-lock" aria-hidden="true"></i>
+                                <input type="password" name="password" id="password" class="form-control" placeholder="Digite sua senha" autocomplete="current-password" required>
+                                <button type="button" class="password-toggle" id="toggle-password" aria-label="Mostrar senha"><i class="bi bi-eye-slash" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <div class="login-actions">
+                            <button type="submit" class="btn btn-primary btn-login">Entrar</button>
+                            <button type="button" class="btn btn-outline-primary btn-register" id="btn-abrir-cadastro">Registrar</button>
+                        </div>
+                        <div id="mensagem-login" class="alert alert-danger mt-3 d-none" role="alert"></div>
+                    </form>
+                </div>
+                <p class="login-footer"><span></span>Sistema de gestão de validade e controle de estoque<span></span></p>
+            </div>
+        </section>
+    </main>
 
-	<script src="../../assets/js/login.js"></script>
-	<script>
+    <!-- Cadastro de usuário: estrutura e identificadores preservados para a integração existente. -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Cadastro de usuário</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="registro-box">
+                        <form id="registration-form" method="post">
+                            <h3 class="text-center">Novo usuário</h3>
+                            <div class="form-group">
+                                <label for="txt_login">Usuário</label>
+                                <input type="text" name="txt_login" id="txt_login" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txt_nome">Nome completo</label>
+                                <input type="text" name="txt_nome" id="txt_nome" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txt_email">E-mail</label>
+                                <input type="email" name="txt_email" id="txt_email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txt_senha">Senha</label>
+                                <input type="password" name="txt_senha" id="txt_senha" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="txt_senha2">Confirmação de senha</label>
+                                <input type="password" name="txt_senha2" id="txt_senha2" class="form-control" required>
+                            </div>
+                            <div id="mensagem-cadastro" class="alert alert-danger mt-3 d-none" role="alert"></div>
+                            <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true">Salvar cadastro</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" id="btn_salvar" form="registration-form" class="btn btn-info">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-		// Declara uma função para processar o formulário de login
-		function processaFormLogin(event) {
-			// Cancela a submissão do formulário para tratar sem fazer refresh da tela
-			event.preventDefault();
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/login.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginForm = document.getElementById("login-form");
+            const registrationForm = document.getElementById("registration-form");
+            const modalElement = document.getElementById("loginModal");
+            const modalCadastro = bootstrap.Modal.getOrCreateInstance(modalElement);
+            const botaoSalvar = document.getElementById("btn_salvar");
 
-			// Obtem os dados de login e senha a partir do formulário de login
-			var username = document.getElementById('username').value;
-			var password = document.getElementById('password').value;
+            function mostrarMensagem(idElemento, texto, tipo) {
+                const elemento = document.getElementById(idElemento);
+                elemento.textContent = texto;
+                elemento.className = "alert alert-" + tipo + " mt-3";
+            }
 
-			// Valida login e se estiver ok, redireciona para tela inicial da aplicação
-			resultadoLogin = loginUser(username, password);
-			if (resultadoLogin) {
-				window.location.href = RETURN_URL;
-			}
-			else { // Se login falhou, avisa ao usuário
-				alert('Usuário ou senha incorretos');
-			}
-		}
+            function esconderMensagem(idElemento) {
+                const elemento = document.getElementById(idElemento);
+                elemento.textContent = "";
+                elemento.className = "alert d-none";
+            }
 
-		function salvaLogin(event) {
-			// Cancela a submissão do formulário para tratar sem fazer refresh da tela
-			event.preventDefault();
+            document.getElementById("btn-abrir-cadastro").addEventListener("click", function () {
+                esconderMensagem("mensagem-cadastro");
+                modalCadastro.show();
+            });
 
-			// Obtem os dados do formulário
-			let login = document.getElementById('txt_login').value;
-			let nome = document.getElementById('txt_nome').value;
-			let email = document.getElementById('txt_email').value;
-			let senha = document.getElementById('txt_senha').value;
-			let senha2 = document.getElementById('txt_senha2').value;
-			if (senha != senha2) {
-				alert('As senhas informadas não conferem.');
-				return
-			}
+            document.getElementById("toggle-password").addEventListener("click", function () {
+                const campo = document.getElementById("password");
+                const icone = this.querySelector("i");
+                const mostrar = campo.type === "password";
+                campo.type = mostrar ? "text" : "password";
+                icone.className = mostrar ? "bi bi-eye" : "bi bi-eye-slash";
+                this.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+            });
 
-			// Adiciona o usuário no banco de dados
-			addUser(nome, login, senha, email);
-			alert('Usuário salvo com sucesso. Proceda com o login para ');
+            loginForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                esconderMensagem("mensagem-login");
+                const username = document.getElementById("username").value.trim();
+                const password = document.getElementById("password").value;
 
-			// Oculta a div modal do login
-			//document.getElementById ('loginModal').style.display = 'none';
-			$('#loginModal').modal('hide');
-		}
+                carregarUsuarios(function () {
+                    if (loginUser(username, password)) {
+                        window.location.href = RETURN_URL;
+                    } else {
+                        mostrarMensagem("mensagem-login", "Usuário ou senha incorretos.", "danger");
+                    }
+                }, function () {
+                    mostrarMensagem("mensagem-login", "Não foi possível conectar ao servidor. Verifique se o JSON Server está rodando e tente novamente.", "danger");
+                });
+            });
 
-		// Associa a funçao processaFormLogin  formulário adicionado um manipulador do evento submit
-		document.getElementById('login-form').addEventListener('submit', processaFormLogin);
+            registrationForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                esconderMensagem("mensagem-cadastro");
 
+                const login = document.getElementById("txt_login").value.trim();
+                const nome = document.getElementById("txt_nome").value.trim();
+                const email = document.getElementById("txt_email").value.trim();
+                const senha = document.getElementById("txt_senha").value;
+                const senha2 = document.getElementById("txt_senha2").value;
 
-		// Associar salvamento ao botao
-		document.getElementById('btn_salvar').addEventListener('click', salvaLogin);        
-	</script>
+                if (!login || !nome || !email || !senha || !senha2) {
+                    mostrarMensagem("mensagem-cadastro", "Preencha todos os campos.", "danger");
+                    return;
+                }
+                if (senha !== senha2) {
+                    mostrarMensagem("mensagem-cadastro", "As senhas informadas não conferem.", "danger");
+                    return;
+                }
 
-	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-		integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-		crossorigin="anonymous"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-		integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-		crossorigin="anonymous"></script>
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-		integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-		crossorigin="anonymous"></script>
+                botaoSalvar.disabled = true;
+                carregarUsuarios(function () {
+                    const emailJaExiste = db_usuarios.some(function (usuario) {
+                        return String(usuario.email).toLowerCase() === email.toLowerCase();
+                    });
+                    if (emailJaExiste) {
+                        mostrarMensagem("mensagem-cadastro", "Já existe um usuário com este e-mail.", "danger");
+                        botaoSalvar.disabled = false;
+                        return;
+                    }
+
+                    addUser(nome, login, senha, email)
+                        .then(function () {
+                            registrationForm.reset();
+                            modalCadastro.hide();
+                            mostrarMensagem("mensagem-login", "Usuário cadastrado com sucesso. Faça o login para continuar.", "success");
+                        })
+                        .catch(function (erro) {
+                            console.error("Erro ao cadastrar usuário:", erro);
+                            mostrarMensagem("mensagem-cadastro", "Não foi possível salvar o usuário. Verifique se o JSON Server está rodando e tente novamente.", "danger");
+                        })
+                        .finally(function () {
+                            botaoSalvar.disabled = false;
+                        });
+                }, function () {
+                    mostrarMensagem("mensagem-cadastro", "Não foi possível conectar ao servidor. Verifique se o JSON Server está rodando e tente novamente.", "danger");
+                    botaoSalvar.disabled = false;
+                });
+            });
+
+            modalElement.addEventListener("hidden.bs.modal", function () {
+                registrationForm.reset();
+                esconderMensagem("mensagem-cadastro");
+                botaoSalvar.disabled = false;
+            });
+        });
+    </script>
 </body>
-
 </html>

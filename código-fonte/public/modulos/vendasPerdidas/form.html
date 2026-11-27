@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda perdida - ValidaEstoque</title>
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="../../assets/css/identidade.css">
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <h2 class="titulo-pagina" id="titulo-tela">Venda perdida</h2>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+            <form id="form-venda" class="formulario-padrao" autocomplete="off" novalidate>
+
+                <fieldset class="form-group escolha-origem">
+                    <legend class="form-label">O cliente procurou:</legend>
+                    <div class="opcoes-origem">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="origem" id="origem-catalogo"
+                                value="catalogo" checked>
+                            <label class="form-check-label" for="origem-catalogo">Produto do catálogo</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="origem" id="origem-item" value="item">
+                            <label class="form-check-label" for="origem-item">Item não cadastrado</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="bloco-catalogo" class="grade-venda">
+                    <div class="form-group">
+                        <label for="produto" class="form-label">Produto:</label>
+                        <select id="produto" class="form-control">
+                            <option value="">Selecione um produto</option>
+                        </select>
+                        <small class="form-text" id="info-estoque"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precoCatalogo" class="form-label">Preço unitário (R$):</label>
+                        <input type="text" id="precoCatalogo" class="form-control" readonly tabindex="-1"
+                            placeholder="Escolha o produto">
+                        <small class="form-text">Preço de venda cadastrado no produto.</small>
+                    </div>
+                </div>
+
+                <div id="bloco-item" class="grade-venda" hidden>
+                    <div class="form-group">
+                        <label for="nomeItem" class="form-label">Nome do item:</label>
+                        <input type="text" id="nomeItem" class="form-control" maxlength="120"
+                            placeholder="Ex.: Leite sem lactose 1L">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precoItem" class="form-label">Preço unitário (R$):</label>
+                        <input type="number" id="precoItem" class="form-control" min="0.01" step="0.01"
+                            inputmode="decimal" placeholder="Preço estimado de venda">
+                    </div>
+                </div>
+
+                <div id="sugestao-catalogo" class="alert alert-warning sugestao-catalogo" role="status" hidden>
+                    <span id="texto-sugestao"></span>
+                    <button type="button" class="btn-padrao btn-cinza-escuro" id="btn-usar-catalogo">Usar o produto do
+                        catálogo</button>
+                </div>
+
+                <div class="grade-venda">
+                    <div class="form-group">
+                        <label for="quantidade" class="form-label">Quantidade procurada:</label>
+                        <input type="number" id="quantidade" class="form-control" min="1" step="1" inputmode="numeric"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorEstimado" class="form-label">Valor estimado perdido:</label>
+                        <input type="text" id="valorEstimado" class="form-control valor-estimado" readonly tabindex="-1"
+                            placeholder="Quantidade × preço unitário">
+                    </div>
+                </div>
+
+                <div id="mensagem-aviso" class="alert alert-warning" role="status" style="display: none;"></div>
+
+                <div class="grade-venda">
+                    <div class="form-group">
+                        <label for="motivo" class="form-label">Motivo:</label>
+                        <select id="motivo" class="form-control" required>
+                            <option value="Produto indisponível">Produto indisponível</option>
+                            <option value="Quantidade insuficiente">Quantidade insuficiente</option>
+                            <option value="Produto fora do catálogo">Produto fora do catálogo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data" class="form-label">Data:</label>
+                        <input type="date" id="data" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-rodape">
+                    <button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-padrao btn-azul btn-largo" id="btn-salvar">Salvar</button>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/estoque.js"></script>
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <script src="form.js"></script>
+</body>
+
+</html>

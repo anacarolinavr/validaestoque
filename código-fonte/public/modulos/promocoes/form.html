@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoção - ValidaEstoque</title>
+
+    <script src="https://kit.fontawesome.com/ec3a3fcdd8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="../../assets/css/identidade.css">
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <div id="cabecalho-container"></div>
+
+    <div class="layout-container">
+
+        <!-- Menu lateral -->
+        <div id="menu-lateral-container"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <h2 class="titulo-pagina" id="titulo-tela">Promoção</h2>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+            <form id="form-promocao" class="formulario-padrao" autocomplete="off" novalidate>
+
+                <div class="grade-promocao">
+                    <div class="form-group">
+                        <label for="produto" class="form-label">Produto:</label>
+                        <select id="produto" class="form-control" required>
+                            <option value="">Selecione um produto</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lote" class="form-label">Lote:</label>
+                        <select id="lote" class="form-control" required disabled>
+                            <option value="">Selecione primeiro o produto</option>
+                        </select>
+                        <small class="form-text">Só lotes com saldo e dentro da validade, do que vence primeiro para o último.</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao" class="form-label">Descrição:</label>
+                    <input type="text" id="descricao" class="form-control" maxlength="120" required
+                        placeholder="Ex.: Leite perto do vencimento">
+                </div>
+
+                <div class="form-group">
+                    <div class="grade-precos">
+                        <div class="form-group">
+                            <label for="precoOriginal" class="form-label">Preço original (R$):</label>
+                            <input type="text" id="precoOriginal" class="form-control" readonly tabindex="-1"
+                                placeholder="Escolha o produto">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="desconto" class="form-label">Desconto (%):</label>
+                            <input type="number" id="desconto" class="form-control" min="0.01" max="99.99" step="0.01"
+                                inputmode="decimal" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="precoPromocional" class="form-label">Preço promocional (R$):</label>
+                            <input type="number" id="precoPromocional" class="form-control" min="0.01" step="0.01"
+                                inputmode="decimal" required>
+                        </div>
+                    </div>
+                    <small class="form-text dica-precos">O preço original é o preço de venda do produto. Digite o desconto
+                        ou o preço promocional: o outro é calculado na hora.</small>
+                </div>
+
+                <div id="mensagem-aviso" class="alert alert-warning" role="status" style="display: none;"></div>
+
+                <div class="grade-promocao">
+                    <div class="form-group">
+                        <label for="dataInicio" class="form-label">Data de início:</label>
+                        <input type="date" id="dataInicio" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataFim" class="form-label">Data de término:</label>
+                        <input type="date" id="dataFim" class="form-control" required>
+                    </div>
+                </div>
+
+                <div id="bloco-cancelamento" class="bloco-cancelamento" hidden>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="cancelada">
+                        <label class="form-check-label" for="cancelada">Promoção cancelada</label>
+                    </div>
+                    <small class="form-text">Marque para cancelar a promoção ou desmarque para reativá-la. A mudança vale
+                        ao clicar em Salvar.</small>
+                </div>
+
+                <div class="form-rodape">
+                    <button type="button" class="btn-padrao btn-cinza-escuro btn-largo" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-padrao btn-azul btn-largo" id="btn-salvar">Salvar</button>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/estoque.js"></script>
+    <script src="../../assets/js/login.js"></script>
+    <script src="../../assets/js/componentes/cabecalho.js"></script>
+    <script src="../../assets/js/componentes/menuLateral.js"></script>
+
+    <script src="form.js"></script>
+</body>
+
+</html>

@@ -5,6 +5,7 @@
 @import url("./componentesPadrao/menuLateral.css");
 @import url("./paginas/home.css");
 @import url("./componentesPadrao/formulario.css");
+@import url("./responsividade.css");
 
 
 * {

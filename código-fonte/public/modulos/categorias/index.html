@@ -12,6 +12,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../../assets/css/styles.css">
     <link rel="stylesheet" href="categorias.css">
+    <link rel="stylesheet" href="../../assets/css/identidade.css">
 </head>
 
 <body>
@@ -25,24 +26,26 @@
 
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content conteudo">
-            <h2 class="titulo-pagina">Categoria</h2>
+            <h2 class="titulo-pagina">Categorias</h2>
 
             <!-- Pesquisa e botões -->
-            <div class="acoes">
+            <div class="acoes flex-wrap">
                 <div class="pesquisa">
                     <input type="text" id="campoPesquisa" placeholder="Pesquisar categoria...">
                 </div>
 
-                <div class="botoes">
-                    <button type="button" id="btnAtualizar" class="btn-vermelho">
+                <div class="botoes col-12 col-md-auto flex-wrap">
+                    <button type="button" id="btnAtualizar" class="btn-vermelho flex-fill">
                         Atualizar
                     </button>
                     <!-- Redireciona para o formulário de categorias criado na etapa anterior -->
-                    <button type="button" id="btnCadastrar" class="btn-cinza">
+                    <button type="button" id="btnCadastrar" class="btn-cinza flex-fill">
                         + Cadastrar categoria
                     </button>
                 </div>
             </div>
+
+            <div id="mensagem-erro" class="alert alert-danger" role="alert" style="display: none;"></div>
 
             <!-- Mensagem quando não encontrar registros -->
             <div id="mensagem" style="display: none;">
@@ -50,24 +53,31 @@
             </div>
 
             <!-- Tabela de Categorias -->
-            <table>
-                <thead>
-                    <tr>
-                        <th>Categoria</th>
-                        <th>Descrição</th>
-                        <th>Cor</th>
-                        <th class="coluna-acao"></th>
-                        <th class="coluna-acao"></th>
-                    </tr>
-                </thead>
-                <tbody id="listaCategorias">
-                    <!-- As categorias serão inseridas pelo JavaScript -->
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                            <th>Cor</th>
+                            <th class="coluna-acao"></th>
+                            <th class="coluna-acao"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaCategorias">
+                        <!-- As categorias serão inseridas pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
         </main>
     </div>
 
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
     <script src="../../assets/js/login.js"></script>
     <script src="../../assets/js/componentes/cabecalho.js"></script>
     <script src="../../assets/js/componentes/menuLateral.js"></script>

@@ -1,0 +1,44 @@
+/* Duas colunas de campos (uma no celular) */
+.grade-lote {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem 3rem;
+}
+
+/* O Bootstrap tira a seta do select, aqui ela volta */
+select.form-control {
+	appearance: auto;
+	cursor: pointer;
+}
+
+select.form-control:disabled {
+	background-color: #f1f5f9;
+	cursor: not-allowed;
+}
+
+.form-text {
+	color: #64748b;
+}
+
+/* Saldo do lote (edição) */
+.painel-saldo {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	padding: 1rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	background-color: #f8fafc;
+	font-size: 1.1rem;
+	color: #475569;
+}
+
+.painel-saldo[hidden] {
+	display: none;
+}
+
+@media (max-width: 800px) {
+	.grade-lote {
+		grid-template-columns: 1fr;
+	}
+}
