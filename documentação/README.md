@@ -4,6 +4,7 @@ Informações básicas do projeto.
 
 * **Projeto:** ValidaEstoque - Sistema de Gestão de Validade e Controle de Estoque
 * **Repositório GitHub:** [https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel](https://github.com/ICEI-PUC-Minas-PBR-ADS/pbr-ads-2026-2-p1-tiaw-t1-722101-pbr-ads-2026-2-p1-tiaw-t1-7-eduarda345priscilla-pixel)
+* **Solução publicada:** [https://validaestoque.devwgms.com.br/modulos/login/login.html](https://validaestoque.devwgms.com.br/modulos/login/login.html)
 * **Membros da equipe:**
   * Ana Carolina Viana Ribeiro
   * Henrique Marques Pyramo
@@ -185,7 +186,7 @@ O público-alvo são gestores, proprietários e colaboradores (auxiliares de est
   ![Wireframes](imagem/promoções2.jpeg)
   ![Wireframes](imagem/promoções3.jpeg)
   ![Wireframes](imagem/relatorio.jpeg)
-  ![Wireframes](imagem/reltorio3.jpeg)
+  ![Wireframes](imagem/relatorio3.jpeg)
 ### User Flow
 
 * **Fluxo do Usuário:** Mapeamento da navegação do usuário pelas funcionalidades do sistema.
@@ -246,7 +247,7 @@ Esta seção mostra o que foi implementado: o vídeo, as telas, as estruturas de
 
 O vídeo apresenta o problema das perdas por vencimento e por falta de produto e mostra o ValidaEstoque em uso, seguindo a rotina das personas.
 
-Link do vídeo: (inserir o link do YouTube)
+Link do vídeo: [https://youtu.be/QIfGwgYVx5A](https://youtu.be/QIfGwgYVx5A)
 
 ## Funcionalidades
 
@@ -437,8 +438,11 @@ Promoções para vender os lotes que estão perto do vencimento (história 9.6).
   * Para cadastrar, clique em "+ Cadastrar promoção". Para cancelar, clique em "Editar" e marque "Promoção cancelada"
 * **Tela da funcionalidade:**
 
-<!-- Print da tela: salvar em imagem/telas/promocoes.png e trocar esta linha pela imagem -->
-_Print da tela a inserir._
+![Tela Promoções](imagem/telas/tela-promocoes.png)
+
+![Tela Editar Promoções](imagem/telas/tela-editar-promocoes.png)
+
+![Tela Cadastrar Promoções](imagem/telas/tela-cadastrar-promocoes.png)
 
 ### Funcionalidade 9 - Vendas perdidas
 
